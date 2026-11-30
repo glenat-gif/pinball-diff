@@ -41,12 +41,16 @@ class Built(unittest.TestCase):
 
 
 class SiteTests(Built):
-    def test_every_page_builds_and_links_every_venue_to_pinball_map(self):
+    def test_every_page_builds_and_every_venue_leads_to_its_pinball_map_listing(self):
         dist = site.build(on=dt.date(2026, 10, 3))
         home = (dist / "index.html").read_text()
         for s in SUBS:
             if s["submission_type"] != "confirm_location":
-                self.assertIn(f"https://pinballmap.com/map?by_location_id={s['location_id']}", home)
+                # one click on: the venue's name opens its page here, and that page leads with its listing
+                vslug = site.VENUE_PAGES[s["location_id"]]
+                self.assertIn(f'href="/venues/{vslug}/"', home)
+                venue = (dist / "venues" / vslug / "index.html").read_text()
+                self.assertIn(f'class="cta" href="https://pinballmap.com/map?by_location_id={s["location_id"]}"', venue)
         for page in ["about/index.html", "issues/index.html", "zone/vic/index.html",
                      "zone/nsw/index.html", "feed.xml", "style.css", ".nojekyll"]:
             self.assertTrue((dist / page).exists(), page)
@@ -149,23 +153,23 @@ class VenueTests(Built):
         self.assertNotIn("near me", index.lower())                                     # ranked by activity, never by distance
         self.assertIn("/venues/railway-hotel-south-melbourne/", (dist / "sitemap.xml").read_text())
 
-    def test_change_rows_open_the_venue_page_and_keep_the_listing_link(self):
+    def test_change_rows_open_the_venue_page(self):
         home = (site.build(on=dt.date(2026, 10, 3)) / "index.html").read_text()
         row = home.split('href="/venues/railway-hotel-south-melbourne/"', 1)[1].split("</li>", 1)[0]
-        self.assertRegex(row, r'href="https://pinballmap\.com/map\?by_location_id=\d+"[^>]*>Pinball Map listing</a>')
+        self.assertNotIn("by_location_id", row)             # the listing is one click on, leading the venue's page
 
     def test_machine_pages_and_comps_go_to_the_venue_page_first(self):
         dist = site.build(on=dt.date(2026, 10, 3))
         page = (dist / "machines" / "cactus-canyon" / "index.html").read_text()
         row = page.split('href="/venues/railway-hotel-south-melbourne/"', 1)[1].split("</li>", 1)[0]
-        self.assertRegex(row, r'by_location_id=\d+"[^>]*>Pinball Map listing</a>')    # and the listing is still on the row
+        self.assertNotIn("by_location_id", row)
         with mock.patch.dict(site.VENUE_PAGES, {77: "some-pub"}, clear=True):
             comp = {"name": "Monthly Meet", "venue": "Some Pub", "city": "Fitzroy", "zone": "vic", "pbm_id": 77, "event": "",
                     "website": "https://example.org/e", "format": "", "link": "https://example.org/i", "start": "2026-10-08",
                     "end": "", "type": "Tournament"}
             row = site.comp_row(comp)
             self.assertIn('<a href="/venues/some-pub/">Some Pub</a>', row)
-            self.assertIn('by_location_id=77" title="See the machines here on Pinball Map">Pinball Map listing</a>', row)
+            self.assertNotIn("by_location_id", row)
             row = site.comp_row({**comp, "pbm_id": 78})                                # a venue with no page keeps its direct link
             self.assertIn('by_location_id=78" title="See the machines here on Pinball Map">Some Pub</a>', row)
 
