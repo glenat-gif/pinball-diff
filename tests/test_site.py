@@ -134,6 +134,15 @@ class LeadArtTests(unittest.TestCase):
             self.assertEqual(len(mail.art_for(self.ITEM)), 1)                              # the row still shows Foo Fighters
 
 
+class CalendarTests(unittest.TestCase):
+    def test_weeks_that_are_over_are_left_out(self):
+        grid = site._month_grid(2026, 11, {}, dt.date(2026, 11, 30))
+        self.assertEqual(grid.count("<tr>"), 2)                      # the heading row, and the week holding the 30th
+        self.assertIn('data-iso="2026-11-30"', grid)
+        self.assertNotIn('data-iso="2026-11-16"', grid)
+        self.assertEqual(site._month_grid(2026, 12, {}, dt.date(2026, 11, 30)).count("<tr>"), 6)   # December whole
+
+
 class FestivalTests(Built):
     LIST = [{"name": "Dated Fest", "venue": "The Hall", "town": "Adelaide", "state": "SA", "last": ["2026-07-03", "2026-07-05"],
              "next": ["2027-07-08", "2027-07-11"], "expected": "", "link": "https://example.org/dated",

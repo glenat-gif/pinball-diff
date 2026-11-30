@@ -212,6 +212,8 @@ def _month_grid(year, month, comps_by_day, today):
     cal = calendar.Calendar(firstweekday=0)
     rows = []
     for week in cal.monthdatescalendar(year, month):
+        if week[-1] < today:                      # a week that is over has nothing left to show
+            continue
         cells = []
         for d in week:
             iso = d.isoformat()
@@ -285,6 +287,10 @@ def comps_page(comps, on):
                 '<script>(function(){var d=new Date(),iso=d.getFullYear()+"-"+("0"+(d.getMonth()+1)).slice(-2)+"-"+("0"+d.getDate()).slice(-2);'
                 'document.querySelectorAll("td.day[data-iso]").forEach(function(td){var i=td.dataset.iso;'
                 'td.classList.toggle("past",i<iso);td.classList.toggle("today",i===iso)});'
+                # weeks that are over, and a month with none left, drop out even if this page was built yesterday
+                'document.querySelectorAll(".cal tbody tr").forEach(function(tr){var d=[].slice.call(tr.querySelectorAll("td.day"));'
+                'if(d.length&&d.every(function(td){return td.classList.contains("past")}))tr.hidden=true});'
+                'document.querySelectorAll(".month").forEach(function(m){if(!m.querySelector("tbody tr:not([hidden])"))m.hidden=true});'
                 'document.querySelectorAll(".dayblock").forEach(function(b){if(b.id.slice(2)<iso)b.remove()});})();</script>'
                 '<script>(function(){var bs=[].slice.call(document.querySelectorAll("[data-pick]"));'
                 'function pick(s){bs.forEach(function(b){b.setAttribute("aria-pressed",String(b.dataset.pick===s))});'
