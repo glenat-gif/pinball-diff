@@ -432,6 +432,12 @@ blockquote.said { margin: 0.35rem 0 0; padding-left: 0.75rem; border-left: 3px s
 .moves .ed { font-weight: 650; }
 .moves .ed.rare { color: var(--plasma-text); }
 .moves .d { display: block; color: var(--muted); font-size: 0.86rem; }
+.vmoves li { grid-template-columns: 4.3rem 1fr; padding: 0.55rem 0; border-bottom: 1px solid var(--line); }
+.vmoves blockquote.said { margin: 0.25rem 0 0.15rem; }
+.vlanded { margin-top: 1.4rem; }
+.vlanded img { width: 96px; height: 60px; }
+.venue-row .sub.fault { color: var(--red); }
+.title-row.venue-row .thumb { height: 60px; object-fit: cover; grid-row: 1 / span 4; }
 .now { margin: 0.55rem 0 0; font-size: 0.95rem; }
 .now a { font-weight: 600; }
 

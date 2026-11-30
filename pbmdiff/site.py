@@ -44,6 +44,10 @@ def absolute(path):
 
 # machine id and full name -> the machine's page slug; filled in by build() before any page is written
 MACHINE_PAGES = {"ids": {}, "names": {}}
+VENUE_PAGES = {}            # location id -> slug, for the venues that have a page of their own
+VENUE_PAGE_DAYS = 365       # a venue has a page while something has changed there in the last year
+VENUE_INDEX_DAYS = 90       # and is on the venues index while something has changed in the last three months
+FAULT_DAYS = 120            # a fault report older than this is too stale to call open
 # Pinball Map venue id -> [(machine name, image, slug)] for machines that landed there in the last year
 # and have not left since; filled in by build()
 VENUE_ARRIVALS = {}
@@ -143,11 +147,15 @@ def change(item):
     city_html = f' <span class="city">{e(city)}</span>' if city else ""
     by = item.get("by") or []
     credit = f" · via {e(render.join(by))}" if by else ""
+    vslug = VENUE_PAGES.get(item.get("location_id"))
+    pbm = f'<a href="{e(item["link"])}" title="See or update this listing at Pinball Map">'
+    name = (f'<a href="{u("/venues/" + vslug + "/")}">{e(item["location_name"])}</a>' if vslug
+            else f'{pbm}{e(item["location_name"])}</a>')
+    listing = f' · {pbm}Pinball Map listing</a>' if vslug else ""
     return (f'<li class="change"><span class="tag {render.tone(item)}">{e(render.label(item))}</span>'
-            f'<div><div class="venue"><a href="{e(item["link"])}" '
-            f'title="See or update this listing at Pinball Map">{e(item["location_name"])}</a>{city_html}</div>'
+            f'<div><div class="venue">{name}{city_html}</div>'
             f'<div class="what">{what(item)}</div>{art_strip(item)}</div>'
-            f'<div class="meta">{e(render.day(item["date"]))}{credit}</div></li>')
+            f'<div class="meta">{e(render.day(item["date"]))}{credit}{listing}</div></li>')
 
 
 def zone_block(z, heading_link=True, when=True, more=False, tucked=False):
@@ -508,7 +516,7 @@ def page(title, body, *, path, description, box_extra="", nav="", current=None, 
 <body>
 <header class="mast"><div class="wrap">
 <div class="dmd-panel{" big" if dmd else ""}">{wm}{dmd}</div>
-<nav class="sections" aria-label="Site"><a href="{u('/')}"{cur('home')}>This week</a><a href="{u('/comps/')}"{cur('comps')}>Comps</a><a href="{u('/festivals/')}"{cur('festivals')}>Festivals</a><a href="{u('/machines/')}"{cur('machines')}>Machines</a><a href="{u('/podcasts/')}"{cur('podcasts')}>Podcasts</a><a href="{u('/issues/')}"{cur('issues')}>Emails</a><a href="{u('/about/')}"{cur('about')}>About</a></nav>
+<nav class="sections" aria-label="Site"><a href="{u('/')}"{cur('home')}>This week</a><a href="{u('/comps/')}"{cur('comps')}>Comps</a><a href="{u('/festivals/')}"{cur('festivals')}>Festivals</a><a href="{u('/venues/')}"{cur('venues')}>Venues</a><a href="{u('/machines/')}"{cur('machines')}>Machines</a><a href="{u('/podcasts/')}"{cur('podcasts')}>Podcasts</a><a href="{u('/issues/')}"{cur('issues')}>Emails</a><a href="{u('/about/')}"{cur('about')}>About</a></nav>
 </div></header>
 <main><div class="wrap">
 {intro}
@@ -1306,6 +1314,201 @@ def about_page():
                 box_extra=box, current="about")
 
 
+# ---------- venues ----------
+# Not a place to find somewhere to play: Pinball Map is that, and its terms say so. These pages are the
+# history of a venue (what came, what went, what was reported) and an index ranked by activity, never by
+# distance. Every venue page leads with the link to its Pinball Map listing for what is there now.
+
+def venue_groups(events, until):
+    """Each venue where something has changed in the last year, with everything recorded there, newest first."""
+    by = {}
+    for ev in events.values():
+        if ev["date"] <= until and ev.get("location_id"):
+            by.setdefault(ev["location_id"], []).append(ev)
+    cutoff = (dt.date.fromisoformat(until) - dt.timedelta(days=VENUE_PAGE_DAYS)).isoformat()
+    out = []
+    for lid, evs in by.items():
+        real = sorted((x for x in evs if x["type"] != "venue_confirmed"), key=lambda x: (x["date"], x["id"]), reverse=True)
+        newest = max(evs, key=lambda x: (x["date"], x["id"]))
+        zone = areas.zone_of(newest["lat"], newest["lon"])
+        if not real or real[0]["date"] < cutoff or not zone:
+            continue
+        out.append({"id": lid, "name": newest["location_name"], "city": newest["city"] or "", "lat": newest["lat"], "lon": newest["lon"],
+                    "zone": zone, "state": areas.state_code(zone, newest["lat"], newest["lon"]), "events": real,
+                    "first": real[-1]["date"], "latest": real[0]["date"], "link": digest.ATTRIB.format(id=lid)})
+    taken = {}
+    for g in sorted(out, key=lambda g: g["id"]):          # a name used twice gets its town, then its id
+        for cand in (slug(g["name"]), slug(f'{g["name"]} {g["city"]}'), slug(f'{g["name"]} {g["city"]} {g["id"]}')):
+            if cand not in taken:
+                break
+        taken[cand] = g["id"]
+        g["slug"] = cand
+    return out
+
+
+def open_faults(g, until):
+    """Notes here whose machine's latest word is a fault: no fix reported since, and the machine not taken off."""
+    last_move, last_note = {}, {}
+    for ev in sorted(g["events"], key=lambda x: (x["date"], x["id"])):
+        key = ev.get("machine_id") or ev.get("machine")
+        if ev["type"] in ("machine_added", "machine_removed"):
+            last_move[key] = ev
+        elif ev["type"] == "condition":
+            last_note[key] = ev
+    cutoff = (dt.date.fromisoformat(until) - dt.timedelta(days=FAULT_DAYS)).isoformat()
+    out = []
+    for key, note in last_note.items():
+        mv = last_move.get(key)
+        gone = mv and mv["type"] == "machine_removed" and (mv["date"], mv["id"]) > (note["date"], note["id"])
+        if digest.status_of(note["comment"]) == "amber" and note["date"] >= cutoff and not gone:
+            out.append(note)
+    return sorted(out, key=lambda x: (x["date"], x["id"]), reverse=True)
+
+
+def _venue_place(g):
+    town = g["city"] if g["city"] and g["city"].lower() not in g["name"].lower() else ""
+    return ", ".join(x for x in (town, g["state"]) if x)
+
+
+def _venue_row(ev):
+    """One line of a venue's history."""
+    who = f' · via {e(ev["user"])}' if ev.get("user") else ""
+    d = f'<span class="d">{e(render.day(ev["date"]))}{who}</span>'
+    if ev["type"] == "venue_added":
+        return f'<li><span class="tag venue">New</span><div>Added to Pinball Map.{d}</div></li>'
+    name = machine(ev["machine"], {"ids": {ev["machine"]: ev.get("machine_id")}})
+    if ev["type"] == "machine_added":
+        return f'<li><span class="tag new">In</span><div>{name}{d}</div></li>'
+    if ev["type"] == "machine_removed":
+        return f'<li><span class="tag gone">Out</span><div>{name}{d}</div></li>'
+    st = digest.status_of(ev["comment"])
+    label, tone = {"amber": ("Fault", "trouble"), "green": ("Fixed", "good"), "note": ("Note", "note")}[st]
+    return (f'<li><span class="tag {tone}">{label}</span><div>{name}'
+            f'<blockquote class="said">{e(ev["comment"])}</blockquote>{d}</div></li>')
+
+
+def venue_page(g, comps, until):
+    n = len(g["events"])
+    place = _venue_place(g)
+    by_year = {}
+    for ev in g["events"]:
+        by_year.setdefault(ev["date"][:4], []).append(ev)
+    years = "".join(f'<section class="year"><h2>{y}</h2><ul class="moves vmoves">{"".join(_venue_row(ev) for ev in evs)}</ul></section>'
+                    for y, evs in by_year.items())
+    landed = VENUE_ARRIVALS.get(g["id"]) if SITE.get("machine_art") else None
+    strip = ""
+    if landed:
+        tiles = "".join(
+            (f'<a href="{u("/machines/" + ms + "/")}" title="{e(name)}">' if ms else f'<span title="{e(name)}">')
+            + f'<img src="{e(img)}" alt="{e(name)}" width="96" height="60" loading="lazy" decoding="async">'
+            + ("</a>" if ms else "</span>") for name, img, ms in landed)
+        strip = f'<div class="landed vlanded"><span class="lbl">Landed here lately</span><div class="tiles">{tiles}</div></div>'
+    faults = open_faults(g, until)
+    fault_html = ""
+    if faults:
+        fault_html = ('<section class="zone"><header><h2>Faults reported, no fix logged</h2></header>'
+                      f'<ul class="moves vmoves">{"".join(_venue_row(ev) for ev in faults)}</ul>'
+                      f'<p class="fest-note">Been fixed? Say so on <a href="{e(g["link"])}">its Pinball Map listing</a> '
+                      'and it shows here the next morning.</p></section>')
+    here = [c for c in comps if c.get("pbm_id") == g["id"]]
+    comps_html = (f'<section class="zone comps-zone"><header><h2>Comps here</h2></header>'
+                  f'<ul class="comps">{"".join(comp_row(c, show_zone=False) for c in here[:8])}</ul></section>') if here else ""
+    since = render.month(g["first"])
+    box = (f'<p class="wordmark" style="font-size:clamp(1.5rem,6vw,2.6rem)">{e(g["name"])}</p>'
+           f'<p class="lede">{e(", ".join(x for x in (g["city"], g["state"]) if x))}. What has come and gone here.'
+           f'<small>{n} change{"s" if n != 1 else ""} logged on Pinball Map since {e(since)}. '
+           'This page is the history; for what is on the floor right now, use the Pinball Map listing.</small></p>'
+           f'<p><a class="cta" href="{e(g["link"])}">See what is here now, on Pinball Map</a></p>')
+    body = f'<p class="more"><a href="{u("/venues/")}">All venues</a></p>{strip}{fault_html}{comps_html}{years}'
+    moves = [ev for ev in g["events"] if ev["type"] in ("machine_added", "machine_removed")]
+    dmd = display(n, plural(n, "change"), f"since {since}", [move_line(ev) for ev in moves[:40]] or [g["name"].upper()])
+    title = f'Pinball at {g["name"]}' + (f', {place}' if place else "")
+    return page(title, body, path=f"/venues/{g['slug']}/",
+                description=f"What has come and gone at {g['name']}: machines in and out, fault reports and comps.",
+                box_extra=box, current="venues", dmd=dmd)
+
+
+def _venue_summary(g, until):
+    """What has been happening at a venue in the last three months, for the index."""
+    since = (dt.date.fromisoformat(until) - dt.timedelta(days=VENUE_INDEX_DAYS)).isoformat()
+    recent = [ev for ev in g["events"] if ev["date"] >= since]
+    moves = [ev for ev in recent if ev["type"] in ("machine_added", "machine_removed")]
+    new = next((ev for ev in recent if ev["type"] == "venue_added"), None)
+    notes = [ev for ev in recent if ev["type"] == "condition"]
+    return {"moves": moves, "new": new, "notes": notes, "faults": open_faults(g, until), "any": bool(moves or new or notes)}
+
+
+def venues_page(groups, until, catalogue=None):
+    rows = []
+    for g in groups:
+        a = _venue_summary(g, until)
+        if a["any"]:
+            rows.append((g, a))
+    rows.sort(key=lambda r: (len(r[1]["moves"]) + (1 if r[1]["new"] else 0), r[0]["latest"]), reverse=True)
+    items = []
+    for i, (g, a) in enumerate(rows):
+        bits = []
+        if a["new"]:
+            bits.append(f'New on the map {render.day(a["new"]["date"])}')
+        if a["moves"]:
+            m = a["moves"][0]
+            verb = "landed" if m["type"] == "machine_added" else "left"
+            bits.append(f'{len(a["moves"])} machine change{"s" if len(a["moves"]) != 1 else ""}')
+            bits.append(f'Latest: {render.split_machine(m["machine"])[0]} {verb}, {render.day(m["date"])}')
+        elif a["notes"] and not a["new"]:
+            bits.append(f'{len(a["notes"])} player note{"s" if len(a["notes"]) != 1 else ""}')
+        fault = (f'<span class="sub fault">{len(a["faults"])} fault report{"s" if len(a["faults"]) != 1 else ""} with no fix logged</span>'
+                 if a["faults"] else "")
+        img = ""
+        if SITE.get("machine_art") and catalogue:
+            for m in a["moves"]:
+                pic = (catalogue.get(str(m.get("machine_id"))) or {}).get("img") if m["type"] == "machine_added" else None
+                if pic:
+                    img = f'<img class="thumb" src="{e(pic)}" alt="" width="96" height="60" loading="lazy" decoding="async">'
+                    break
+        fold = i >= FOLD_TITLES
+        items.append(f'<li class="title-row venue-row{" has-art" if img else ""}"{" hidden" if fold else ""} data-zone="{e(g["zone"])}">{img}'
+                     f'<a href="{u("/venues/" + g["slug"] + "/")}"><span class="t">{e(g["name"])}</span></a>'
+                     f'<span class="mk">{e(_venue_place(g))}</span>'
+                     f'<span class="sub">{e(" · ".join(bits))}</span>{fault}</li>')
+    zones = [z for z in issue.zone_order()]
+    picks = ('<nav class="states picks" aria-label="State"><button type="button" data-st="" aria-pressed="true">All states</button>'
+             + "".join(f'<button type="button" data-st="{z}" aria-pressed="false">{e(short(z))}</button>' for z in zones) + "</nav>")
+    data = json.dumps({"labels": {z: areas.LABELS[z] for z in zones}, "fold": FOLD_TITLES}, ensure_ascii=False)
+    n = len(items)
+    body = (picks +
+            f'<p class="count" id="count">{n} venue{"s" if n != 1 else ""} have had a change in the last three months. Busiest first.</p>'
+            f'<ul class="title-list" id="venues">{"".join(items)}</ul>'
+            + (f'<button type="button" class="near-more" id="unfold">Show all {n} venues</button>' if n > FOLD_TITLES else "")
+            + '<p class="quiet" id="none" hidden>Nothing has changed at a venue there in the last three months.</p>'
+            f'<script>var VENUES={data};</script>' + VENUES_SCRIPT)
+    box = ('<p class="wordmark" style="font-size:clamp(1.6rem,6vw,2.6rem)">Venues</p>'
+           '<p class="lede">Where the machines are moving: venues ranked by what has changed in the last three months.'
+           '<small>Each one opens its history here: what came, what went, and what players reported. This is not a list of places to play. '
+           'For that, and for what is at a venue right now, use <a href="https://pinballmap.com">Pinball Map</a>.</small></p>')
+    lines = [f'{g["name"].upper()}  {len(a["moves"])} {plural(len(a["moves"]), "CHANGE")}' for g, a in rows[:40] if a["moves"]]
+    return page("Pinball venues in Australia: what has changed", body, path="/venues/",
+                description="Australian pinball venues ranked by recent activity: machines in and out, new venues and fault reports.",
+                box_extra=box, current="venues", dmd=display(n, plural(n, "venue"), "last three months", lines))
+
+
+VENUES_SCRIPT = r"""<script>(function(){
+var L=VENUES.labels,FOLD=VENUES.fold,st="",open=false,ul=document.getElementById("venues"),c=[].slice.call(ul.children),
+k=document.getElementById("count"),k0=k.textContent,u=document.getElementById("unfold"),none=document.getElementById("none"),
+sb=[].slice.call(document.querySelectorAll(".picks button")),score=document.querySelector(".score"),
+sn=score&&score.querySelector("b"),ss=score&&score.querySelector(".span"),s0=ss&&ss.textContent,n0=sn&&sn.textContent;
+function show(){var n=0;c.forEach(function(x){var h=!st||x.dataset.zone===st;x.hidden=!h||(!open&&n>=FOLD);if(h)n++});
+k.textContent=st?n+" venue"+(n==1?" in "+L[st]+" has":"s in "+L[st]+" have")+" had a change in the last three months. Busiest first.":k0;
+k.hidden=n===0;none.hidden=n>0;if(u){u.hidden=open||n<=FOLD;u.textContent="Show all "+n+" venues"}
+if(sn){sn.textContent=st?n:n0;ss.textContent=st?L[st]:s0}}
+sb.forEach(function(b){b.addEventListener("click",function(){st=b.dataset.st;
+sb.forEach(function(y){y.setAttribute("aria-pressed",String(y===b))});try{localStorage.setItem("comps-state",st)}catch(e){}show()})});
+if(u)u.addEventListener("click",function(){open=true;show()});
+var q0=(location.search.match(/state=(\w+)/)||[])[1],s1=q0;if(s1===undefined){try{s1=localStorage.getItem("comps-state")||""}catch(e){s1=""}}
+var b0=sb.filter(function(b){return b.dataset.st===s1})[0];if(b0&&s1)b0.click();
+})();</script>"""
+
+
 def feed(dates):
     entries = []
     for d in dates[:20]:
@@ -1355,6 +1558,7 @@ def llms_txt():
              f"- [This week]({absolute('/')}): every change across Australia in the last week, by state, plus a suburb search",
              f"- [Comps]({absolute('/comps/')}): upcoming IFPA tournaments and leagues, with calendar feeds",
              f"- [Festivals]({absolute('/festivals/')}): Australia's pinball festivals and expos, with dates as organisers announce them",
+             f"- [Venues]({absolute('/venues/')}): venues ranked by recent change, each with its history; not a place finder, Pinball Map is that",
              f"- [Machines]({absolute('/machines/')}): every machine that has landed somewhere or left, with where it is now",
              f"- [Podcasts]({absolute('/podcasts/')}): Australian pinball podcasts and their latest episodes",
              f"- [Emails]({absolute('/issues/')}): the Thursday email, every issue",
@@ -1403,6 +1607,9 @@ def build(on=None):
     VENUE_ARRIVALS.update(venue_arrivals(events, catalogue, until))
     CATALOGUE.clear()
     CATALOGUE.update(catalogue or {})
+    venues = venue_groups(events, until)
+    VENUE_PAGES.clear()
+    VENUE_PAGES.update({g["id"]: g["slug"] for g in venues})
     weeks = [issue.week(events, z, until) for z in issue.zone_order()]
     counts = {w["zone"]: len(w["items"]) for w in weeks}
     if DIST.exists():
@@ -1434,6 +1641,9 @@ def build(on=None):
     write("/machines/", machines_page(groups, catalogue))
     for g in groups:
         write(f"/machines/{g['slug']}/", title_page(g, catalogue))
+    write("/venues/", venues_page(venues, until, catalogue))
+    for g in venues:
+        write(f"/venues/{g['slug']}/", venue_page(g, upcoming, until), lastmod=g["latest"])
     write("/podcasts/", podcasts_page(podcasts.load()))
     write("/about/", about_page())
     write("/play/", play_page())

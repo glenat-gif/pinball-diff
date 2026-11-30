@@ -134,6 +134,39 @@ class LeadArtTests(unittest.TestCase):
             self.assertEqual(len(mail.art_for(self.ITEM)), 1)                              # the row still shows Foo Fighters
 
 
+class VenueTests(Built):
+    def test_venues_have_history_pages_and_an_activity_index(self):
+        dist = site.build(on=dt.date(2026, 10, 3))
+        page = (dist / "venues" / "railway-hotel-south-melbourne" / "index.html").read_text()
+        self.assertIn("See what is here now, on Pinball Map", page)                    # the listing leads the page
+        self.assertRegex(page, r'class="cta" href="https://pinballmap\.com/map\?by_location_id=\d+"')
+        self.assertIn('class="tag new">In<', page)
+        self.assertIn('class="tag gone">Out<', page)
+        index = (dist / "venues" / "index.html").read_text()
+        self.assertIn('href="/venues/railway-hotel-south-melbourne/"', index)
+        self.assertIn("This is not a list of places to play", index)
+        self.assertIn("Busiest first", index)
+        self.assertNotIn("near me", index.lower())                                     # ranked by activity, never by distance
+        self.assertIn("/venues/railway-hotel-south-melbourne/", (dist / "sitemap.xml").read_text())
+
+    def test_change_rows_open_the_venue_page_and_keep_the_listing_link(self):
+        home = (site.build(on=dt.date(2026, 10, 3)) / "index.html").read_text()
+        row = home.split('href="/venues/railway-hotel-south-melbourne/"', 1)[1].split("</li>", 1)[0]
+        self.assertRegex(row, r'href="https://pinballmap\.com/map\?by_location_id=\d+"[^>]*>Pinball Map listing</a>')
+
+    def test_open_faults_are_the_latest_word_on_a_machine(self):
+        base = {"location_id": 9, "location_name": "Test Bar", "city": "Fitzroy", "lat": -37.8, "lon": 144.98, "user": "x"}
+        fault = {**base, "id": 1, "date": "2026-10-19", "type": "condition", "machine_id": 5, "machine": "Deadpool (Pro) (Stern, 2018)",
+                 "comment": "Left flipper not working"}
+        fixed = {**fault, "id": 2, "date": "2026-10-28", "comment": "Issues fixed."}
+        gone = {**base, "id": 3, "date": "2026-10-30", "type": "machine_removed", "machine_id": 5, "machine": fault["machine"], "comment": ""}
+        g = lambda evs: {"events": evs}
+        self.assertEqual(len(site.open_faults(g([fault]), "2026-11-29")), 1)
+        self.assertEqual(site.open_faults(g([fault, fixed]), "2026-11-29"), [])          # someone said it was fixed
+        self.assertEqual(site.open_faults(g([fault, gone]), "2026-11-29"), [])           # or the machine has gone
+        self.assertEqual(site.open_faults(g([fault]), "2027-06-01"), [])                 # or the report is too old to trust
+
+
 class CalendarTests(unittest.TestCase):
     def test_weeks_that_are_over_are_left_out(self):
         grid = site._month_grid(2026, 11, {}, dt.date(2026, 11, 30))
