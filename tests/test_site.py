@@ -154,6 +154,21 @@ class VenueTests(Built):
         row = home.split('href="/venues/railway-hotel-south-melbourne/"', 1)[1].split("</li>", 1)[0]
         self.assertRegex(row, r'href="https://pinballmap\.com/map\?by_location_id=\d+"[^>]*>Pinball Map listing</a>')
 
+    def test_machine_pages_and_comps_go_to_the_venue_page_first(self):
+        dist = site.build(on=dt.date(2026, 10, 3))
+        page = (dist / "machines" / "cactus-canyon" / "index.html").read_text()
+        row = page.split('href="/venues/railway-hotel-south-melbourne/"', 1)[1].split("</li>", 1)[0]
+        self.assertRegex(row, r'by_location_id=\d+"[^>]*>Pinball Map listing</a>')    # and the listing is still on the row
+        with mock.patch.dict(site.VENUE_PAGES, {77: "some-pub"}, clear=True):
+            comp = {"name": "Monthly Meet", "venue": "Some Pub", "city": "Fitzroy", "zone": "vic", "pbm_id": 77, "event": "",
+                    "website": "https://example.org/e", "format": "", "link": "https://example.org/i", "start": "2026-10-08",
+                    "end": "", "type": "Tournament"}
+            row = site.comp_row(comp)
+            self.assertIn('<a href="/venues/some-pub/">Some Pub</a>', row)
+            self.assertIn('by_location_id=77" title="See the machines here on Pinball Map">Pinball Map listing</a>', row)
+            row = site.comp_row({**comp, "pbm_id": 78})                                # a venue with no page keeps its direct link
+            self.assertIn('by_location_id=78" title="See the machines here on Pinball Map">Some Pub</a>', row)
+
     def test_open_faults_are_the_latest_word_on_a_machine(self):
         base = {"location_id": 9, "location_name": "Test Bar", "city": "Fitzroy", "lat": -37.8, "lon": 144.98, "user": "x"}
         fault = {**base, "id": 1, "date": "2026-10-19", "type": "condition", "machine_id": 5, "machine": "Deadpool (Pro) (Stern, 2018)",

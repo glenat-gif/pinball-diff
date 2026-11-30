@@ -177,14 +177,20 @@ def comp_row(c, show_zone=True):
     kind = render.comp_kind(c)
     kind_html = f' <span class="pill">{e(kind)}</span>' if kind else ""
     sub = f' <span class="city">{e(c["event"])}</span>' if c["event"] else ""
-    venue = e(c["venue"])
+    venue, listing = e(c["venue"]), ""
     if c.get("pbm_id"):
-        venue = (f'<a href="https://pinballmap.com/map?by_location_id={c["pbm_id"]}" '
-                 f'title="See the machines here on Pinball Map">{venue}</a>')
+        pbm = (f'<a href="https://pinballmap.com/map?by_location_id={c["pbm_id"]}" '
+               'title="See the machines here on Pinball Map">')
+        vslug = VENUE_PAGES.get(c["pbm_id"])
+        if vslug:                                 # the venue's page here first; its listing stays one tap away
+            venue = f'<a href="{u("/venues/" + vslug + "/")}">{venue}</a>'
+            listing = f' · {pbm}Pinball Map listing</a>'
+        else:
+            venue = f'{pbm}{venue}</a>'
     where = ", ".join(x for x in (venue, e(c["city"])) if x)
     st = c["zone"] or "other"
     zone = f' <span class="st st-{e(st)}">{e(short(c["zone"]) if c["zone"] else "Elsewhere")}</span>' if show_zone else ""
-    more = f' · <a href="{e(c["website"])}">Event page</a>' if c["website"] else ""
+    more = (f' · <a href="{e(c["website"])}">Event page</a>' if c["website"] else "") + listing
     fmt = f'<span class="d">{e(c["format"])}</span>' if c["format"] else ""
     strip = ""
     landed = VENUE_ARRIVALS.get(c.get("pbm_id")) if SITE.get("machine_art") else None
@@ -848,7 +854,8 @@ def highlights_strip(weeks, limit=8):
         mid, img, name, _, _, _ = art
         label, tone = mail.headline_label(text)
         slug = machine_page_for(name, item)       # the card is the machine, so it opens the machine's page
-        href = u("/machines/" + slug + "/") if slug else item["link"]
+        vslug = VENUE_PAGES.get(item.get("location_id"))
+        href = u("/machines/" + slug + "/") if slug else u("/venues/" + vslug + "/") if vslug else item["link"]
         cards.append(f'<a class="hl" href="{e(href)}"><img src="{e(img)}" alt="{e(name)}" loading="lazy" decoding="async">'
                      f'<span class="hl-tag"><span class="tag {tone}">{e(label)}</span></span>'
                      f'<strong>{e(text)}</strong><span class="hl-state">{e(areas.SHORT[item["zone"]])}'
@@ -1086,13 +1093,17 @@ def _move_row(ev):
     rare = " rare" if tone == "new" and any(f != "New release" for f in digest.flags(ev["machine"])) else ""
     zone = areas.zone_of(ev["lat"], ev["lon"])
     where = f' <span class="city">{e(ev["city"])}{", " + e(short(zone)) if zone else ""}</span>'
-    link = f"https://pinballmap.com/map?by_location_id={ev['location_id']}"
+    pbm = (f'<a href="https://pinballmap.com/map?by_location_id={ev["location_id"]}" '
+           'title="See or update this listing at Pinball Map">')
+    vslug = VENUE_PAGES.get(ev["location_id"])
+    venue = (f'<a href="{u("/venues/" + vslug + "/")}">{e(ev["location_name"])}</a>' if vslug
+             else f'{pbm}{e(ev["location_name"])}</a>')
+    listing = f' · {pbm}Pinball Map listing</a>' if vslug else ""
     return (f'<li data-ed="{e(_edition(ev["machine"]))}" data-state="{e(zone or "other")}">'
             f'<span class="tag {tone}">{"In" if tone == "new" else "Out"}</span><div>'
             f'<span class="ed{rare}">{e(_edition(ev["machine"]))}</span>{pills} '
-            f'{"at" if tone == "new" else "from"} '
-            f'<a href="{e(link)}" title="See or update this listing at Pinball Map">{e(ev["location_name"])}</a>{where}'
-            f'<span class="d">{e(render.day(ev["date"]))}</span></div></li>')
+            f'{"at" if tone == "new" else "from"} {venue}{where}'
+            f'<span class="d">{e(render.day(ev["date"]))}{listing}</span></div></li>')
 
 
 def _art(g, catalogue):
