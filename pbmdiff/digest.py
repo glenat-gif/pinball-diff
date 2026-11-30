@@ -78,11 +78,34 @@ def _ids(evs):
     return {e["machine"]: e["machine_id"] for e in evs if e.get("machine_id")}
 
 
-def build(events):
+LOOKBACK_DAYS = 30      # how far back a machine's last move at a venue still explains this week's
+
+
+def _key(e):
+    return (str(e["location_id"]), e.get("machine_id") or e["machine"])
+
+
+def _days_between(earlier, later):
+    import datetime as _dt
+    return (_dt.date.fromisoformat(later) - _dt.date.fromisoformat(earlier)).days
+
+
+def build(events, history=()):
+    """The week's changes, venue by venue. `history` is what happened before the week began; it is only
+    used to recognise a correction: a machine put back soon after it was taken off never really left,
+    and an edition swapped soon after it was added was listed wrongly the first time."""
     by_venue = defaultdict(list)
     for e in sorted(events, key=lambda e: e["id"]):
         by_venue[str(e["location_id"])].append(e)
     items, confirmations = [], 0
+    prior = {}                                  # a machine's latest earlier move at a venue
+    for e in sorted(history, key=lambda e: e["id"]):
+        if e["type"] in ("machine_added", "machine_removed") and e.get("machine"):
+            prior[_key(e)] = e
+
+    def recent(e, kind):
+        p = prior.get(_key(e))
+        return p if p and p["type"] == kind and 0 <= _days_between(p["date"], e["date"]) <= LOOKBACK_DAYS else None
 
     for lid, evs in by_venue.items():
         venue = {"location_id": evs[0]["location_id"], "location_name": evs[0]["location_name"],
@@ -107,11 +130,21 @@ def build(events):
                     removed.remove(r)
                     added.remove(a)
                     break
+        back = [a for a in added if recent(a, "machine_removed")]
+        if back:                               # put back soon after being taken off: it is still here, not newly landed
+            items.append({**venue, "kind": "returned", "rank": 3.5, "date": max(a["date"] for a in back),
+                          "machines": [_label(a) for a in back],
+                          "gone_since": min(recent(a, "machine_removed")["date"] for a in back),
+                          "by": sorted({a["user"] for a in back if a["user"]})})
+            added = [a for a in added if a not in back]
         for r in list(removed):
             for a in list(added):
                 if base_title(r["machine"]) == base_title(a["machine"]):
-                    items.append({**venue, "kind": "swap", "rank": 2, "date": a["date"],
-                                  "out": _label(r), "in": _label(a), "by": sorted({x for x in (a["user"], r["user"]) if x})})
+                    item = {**venue, "kind": "swap", "rank": 2, "date": a["date"],
+                            "out": _label(r), "in": _label(a), "by": sorted({x for x in (a["user"], r["user"]) if x})}
+                    if recent(r, "machine_added"):     # the edition that arrived days ago was the wrong one
+                        item.update(correction=True, rank=3.6)
+                    items.append(item)
                     removed.remove(r)
                     added.remove(a)
                     break
@@ -130,7 +163,12 @@ def build(events):
         latest = {}
         for c in sorted(kinds["condition"], key=lambda e: e["id"]):
             latest[c["machine_id"]] = c         # keep the newest note per machine
+        last_move = {}                          # a note about a machine since taken off the listing is about nothing
+        for m in sorted(kinds["machine_added"] + kinds["machine_removed"], key=lambda e: e["id"]):
+            last_move[m.get("machine_id")] = m["type"]
         for c in latest.values():
+            if last_move.get(c["machine_id"]) == "machine_removed":
+                continue
             s = status_of(c["comment"])
             items.append({**venue, "kind": "condition", "status": s, "rank": 5 if s == "amber" else 6,
                           "date": c["date"], "machine": _label(c), "comment": c["comment"], "user": c["user"],
@@ -167,8 +205,12 @@ def to_markdown(digest, label, period):
         if i["kind"] == "new_venue":
             what = f" with {_join(i['machines'])}" if i["machines"] else ""
             lines.append(f"- **New venue:** {v}{what}.")
+        elif i["kind"] == "swap" and i.get("correction"):
+            lines.append(f"- **Correction:** {v} has {i['in']}, not {i['out']}.")
         elif i["kind"] == "swap":
             lines.append(f"- **Swap:** {v} replaced {i['out']} with {i['in']}.")
+        elif i["kind"] == "returned":
+            lines.append(f"- **Back on the map:** {v} still has {_join(i['machines'])}; taken off the listing on {i['gone_since']}.")
         elif i["kind"] == "added":
             n = len(i["machines"])
             head = "**New machine:**" if n == 1 else f"**{n} new machines:**"

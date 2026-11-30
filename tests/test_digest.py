@@ -156,6 +156,36 @@ class DigestTests(unittest.TestCase):
         self.assertEqual([i["kind"] for i in items], ["swap"])
         self.assertEqual((items[0]["out"], items[0]["in"]), ("Godzilla (Pro) (Stern, 2021)", "Godzilla (Premium) (Stern, 2021)"))
 
+    def test_a_machine_put_back_soon_after_removal_never_left(self):
+        base = {"location_id": 5, "location_name": "Kingpin Melbourne", "city": "Melbourne", "lat": -37.8, "lon": 144.96, "comment": ""}
+        off = {**base, "id": 10, "date": "2026-11-25", "type": "machine_removed", "machine_id": 4615,
+               "machine": "Pokémon (Pro) (Stern, 2026)", "user": "dylmcil"}
+        on = {**base, "id": 20, "date": "2026-11-27", "type": "machine_added", "machine_id": 4615,
+              "machine": "Pokémon (Pro) (Stern, 2026)", "user": "gommy"}
+        items = digest.build([on], [off])["items"]
+        self.assertEqual([(i["kind"], i["machines"], i["gone_since"]) for i in items],
+                         [("returned", ["Pokémon (Pro) (Stern, 2026)"], "2026-11-25")])
+        self.assertFalse(items[0].get("flags"))                       # a new release coming back is not a new arrival
+        self.assertEqual(digest.build([on])["items"][0]["kind"], "added")              # with no history it is an arrival
+        long_ago = {**off, "date": "2026-09-01"}
+        self.assertEqual(digest.build([on], [long_ago])["items"][0]["kind"], "added")  # gone two months: a real return
+
+    def test_an_edition_changed_days_after_it_arrived_is_a_correction(self):
+        base = {"location_id": 5, "location_name": "Kingpin Melbourne", "city": "Melbourne", "lat": -37.8, "lon": 144.96, "comment": ""}
+        first = {**base, "id": 10, "date": "2026-11-25", "type": "machine_added", "machine_id": 2924,
+                 "machine": "Iron Maiden: Legacy of the Beast (Premium) (Stern, 2018)", "user": "dylmcil"}
+        fix = [{**base, "id": 20, "date": "2026-11-26", "type": "machine_removed", "machine_id": 2924,
+                "machine": "Iron Maiden: Legacy of the Beast (Premium) (Stern, 2018)", "user": "j_coolstar"},
+               {**base, "id": 21, "date": "2026-11-26", "type": "machine_added", "machine_id": 2923,
+                "machine": "Iron Maiden: Legacy of the Beast (Pro) (Stern, 2018)", "user": "j_coolstar"}]
+        item = digest.build(fix, [first])["items"][0]
+        self.assertEqual((item["kind"], item.get("correction")), ("swap", True))
+        note = {**base, "id": 11, "date": "2026-11-25", "type": "condition", "machine_id": 2924, "user": "dylmcil",
+                "machine": "Iron Maiden: Legacy of the Beast (Premium) (Stern, 2018)", "comment": "Machine located upstairs."}
+        kinds = [i["kind"] for i in digest.build([first, note] + fix)["items"]]
+        self.assertEqual(kinds, ["added"])                    # all in one week: the Pro landed, and the Premium's note goes with it
+        self.assertFalse(digest.build(fix)["items"][0].get("correction"))              # an ordinary swap otherwise
+
     def test_grouped_additions_credit_contributors(self):
         extra = [{"id": 9001 + n, "type": "machine_added", "date": "2026-10-01", "location_id": 1, "location_name": "Test Bar",
                   "city": "Fitzroy", "lat": -37.8, "lon": 144.98, "machine_id": n, "machine": f"Game {n} (Stern, 2025)",

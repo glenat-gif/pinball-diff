@@ -26,7 +26,10 @@ def week(events, zone, until, days=7):
     until = until if isinstance(until, str) else until.isoformat()
     since = (dt.date.fromisoformat(until) - dt.timedelta(days=days - 1)).isoformat()
     picked = [e for e in store.between(events, since, until) if areas.zone_of(e["lat"], e["lon"]) == zone]
-    d = digest.build(picked)
+    start = dt.date.fromisoformat(since)
+    before = store.between(events, (start - dt.timedelta(days=digest.LOOKBACK_DAYS)).isoformat(),
+                           (start - dt.timedelta(days=1)).isoformat())
+    d = digest.build(picked, [e for e in before if areas.zone_of(e["lat"], e["lon"]) == zone])
     return {"zone": zone, "label": areas.LABELS[zone], "since": since, "until": until, **d}
 
 

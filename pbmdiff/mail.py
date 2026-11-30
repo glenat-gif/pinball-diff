@@ -65,6 +65,8 @@ def _headline(item, zone, local):
         # another new venue when it opens with something rare on the floor.
         place = f"{item['location_name']} in {where}" if item.get("city") else venue
         return (f"New venue: {place}", (14 if local else 13) + (weight(flagged[0]) if flagged else 0))
+    if item.get("correction"):                 # a listing put right is a line in the list, never the news
+        return None
     if k in ("added", "rotation", "swap"):
         lead = lead_machine(item)
         name = title(lead) if lead else None
@@ -161,8 +163,12 @@ def line(item):
     k = item["kind"]
     if k == "new_venue":
         what = f"New to the map with {_machines(item['machines'], item)}." if item["machines"] else "New to the map."
+    elif k == "swap" and item.get("correction"):
+        what = f"Now listed as {_machine(item['in'], item)}, not {item['out']}."
     elif k == "swap":
         what = f"Swapped {item['out']} for {_machine(item['in'], item)}."
+    elif k == "returned":
+        what = f"{_machines(item['machines'], item)} still here. Taken off the listing on {render.day(item['gone_since'])}, now back."
     elif k == "rotation":
         what = f"In: {_machines(item['machines'], item)}. Out: {_machines(item['out'])}."
     elif k == "added":
@@ -250,8 +256,12 @@ def _h_what(item):
     j = lambda names: render.join(_h_machine(n, item) for n in names)
     if k == "new_venue":
         return f"New to the map with {j(item['machines'])}." if item["machines"] else "New to the map."
+    if k == "swap" and item.get("correction"):
+        return f"Now listed as {_h_machine(item['in'], item)}, not {_h_machine(item['out'])}."
     if k == "swap":
         return f"Swapped {_h_machine(item['out'])} for {_h_machine(item['in'], item)}."
+    if k == "returned":
+        return f"{j(item['machines'])} still here. Taken off the listing on {_e(render.day(item['gone_since']))}, now back."
     if k == "rotation":
         return f"In: {j(item['machines'])}. Out: {j(item['out'])}."
     if k == "added":

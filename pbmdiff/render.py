@@ -11,7 +11,7 @@ import re
 from .areas import SHORT as SHORT_NAMES
 
 KIND_LABEL = {"new_venue": "New venue", "swap": "Swap", "rotation": "Rotation", "added": "Landed",
-              "removed": "Gone", "condition": None}
+              "removed": "Gone", "condition": None, "returned": "Back on the map"}
 STATUS_LABEL = {"amber": "Needs a tech", "green": "Good news", "note": "Note"}
 
 _MAKER = re.compile(r"^(.*?)\s*\(([^()]*?,\s*\d{4})\)\s*$")
@@ -25,6 +25,8 @@ def split_machine(name):
 def label(item):
     if item["kind"] == "condition":
         return STATUS_LABEL[item["status"]]
+    if item.get("correction"):
+        return "Correction"
     return KIND_LABEL[item["kind"]]
 
 
@@ -32,7 +34,10 @@ def tone(item):
     """A single word the page uses to colour the label."""
     if item["kind"] == "condition":
         return {"amber": "trouble", "green": "good", "note": "note"}[item["status"]]
-    return {"new_venue": "venue", "added": "new", "swap": "swap", "rotation": "swap", "removed": "gone"}[item["kind"]]
+    if item.get("correction"):
+        return "note"
+    return {"new_venue": "venue", "added": "new", "swap": "swap", "rotation": "swap", "removed": "gone",
+            "returned": "good"}[item["kind"]]
 
 
 def join(names):

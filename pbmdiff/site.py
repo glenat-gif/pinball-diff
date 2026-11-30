@@ -91,8 +91,13 @@ def what(item):
     k = item["kind"]
     if k == "new_venue":
         return f"New to the map with {machines(item['machines'], item)}." if item["machines"] else "New to the map."
+    if k == "swap" and item.get("correction"):
+        return f"Now listed as {machine(item['in'], item)}, not {machine(item['out'], item)}."
     if k == "swap":
         return f"Swapped {machine(item['out'], item)} for {machine(item['in'], item)}."
+    if k == "returned":
+        return (f"{machines(item['machines'], item)} still here. Taken off the listing on "
+                f"{e(render.day(item['gone_since']))}, now back.")
     if k == "rotation":
         return (f'<span class="io"><b>In</b>{machines(item["machines"], item)}</span>'
                 f'<span class="io"><b>Out</b>{machines(item["out"], item)}</span>')
@@ -902,6 +907,8 @@ def attract_line(i, zone):
         return f"{where} NOW HAS {' AND '.join(names)}{more}"
     if k == "removed":
         return f"{where} HAS LOST {title(i['machines'][0])}"
+    if k == "returned":
+        return f"{where} STILL HAS {title(i['machines'][0])}"
     status = {"amber": "NEEDS A TECH", "green": "IS FIXED", "note": "NOTE"}[i["status"]]
     return f"{where}  {title(i['machine'])} {status}"
 

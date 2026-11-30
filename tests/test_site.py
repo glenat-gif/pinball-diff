@@ -88,6 +88,30 @@ class SiteTests(Built):
         self.assertLess(home.index('id="near-ask"'), home.index('class="states"'))   # the state strip leads the state sections
 
 
+class CorrectionTests(unittest.TestCase):
+    BACK = {"kind": "returned", "location_name": "Kingpin Melbourne", "city": "Melbourne", "lat": -37.8, "lon": 144.96,
+            "link": "https://pinballmap.com/map?by_location_id=5", "date": "2026-11-27", "gone_since": "2026-11-25",
+            "machines": ["Pokémon (Pro) (Stern, 2026)"], "by": ["gommy"]}
+    FIX = {"kind": "swap", "correction": True, "location_name": "Kingpin Melbourne", "city": "Melbourne", "lat": -37.8, "lon": 144.96,
+           "link": "https://pinballmap.com/map?by_location_id=5", "date": "2026-11-26", "by": ["j_coolstar"],
+           "in": "Iron Maiden: Legacy of the Beast (Pro) (Stern, 2018)", "out": "Iron Maiden: Legacy of the Beast (Premium) (Stern, 2018)"}
+
+    def test_corrections_are_never_the_headline(self):
+        self.assertIsNone(mail._headline(self.BACK, "vic", True))
+        self.assertIsNone(mail._headline(self.FIX, "vic", True))
+        self.assertEqual(mail.ranked({"zones": [{"zone": "vic", "items": [self.BACK, self.FIX]}]}), [])
+
+    def test_corrections_read_as_corrections_everywhere(self):
+        self.assertEqual((render.label(self.BACK), render.tone(self.BACK)), ("Back on the map", "good"))
+        self.assertEqual((render.label(self.FIX), render.tone(self.FIX)), ("Correction", "note"))
+        self.assertIn("still here. Taken off the listing on", site.what(self.BACK))
+        self.assertIn("Now listed as", site.what(self.FIX))
+        self.assertIn("still here", mail._h_what(self.BACK))
+        self.assertIn("Now listed as", mail._h_what(self.FIX))
+        self.assertIn("STILL HAS POKÉMON", site.attract_line(self.BACK, "vic"))
+        self.assertIn("still here", mail.line(self.BACK))
+
+
 class LeadArtTests(unittest.TestCase):
     ITEM = {"kind": "added", "location_name": "The Bearded Tit", "city": "Redfern", "lat": -33.892, "lon": 151.2,
             "machines": ["Foo Fighters (Pro) (Stern, 2023)", "Black Knight: Sword of Rage (LE) (Stern, 2019)"],
