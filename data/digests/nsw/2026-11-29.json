@@ -1,0 +1,28 @@
+{
+ "items": [
+  {
+   "location_id": 13033,
+   "location_name": "Quarrymans Hotel",
+   "city": "Pyrmont",
+   "link": "https://pinballmap.com/map?by_location_id=13033",
+   "lat": -33.8710652,
+   "lon": 151.1949862,
+   "ids": {
+    "Foo Fighters (Pro) (Stern, 2023)": 3673,
+    "Star Wars (Pro) (Stern, 2017)": 2843
+   },
+   "kind": "removed",
+   "rank": 4,
+   "date": "2026-11-29",
+   "machines": [
+    "Foo Fighters (Pro) (Stern, 2023)",
+    "Star Wars (Pro) (Stern, 2017)"
+   ],
+   "by": [
+    "freddyvseddie"
+   ],
+   "flags": {}
+  }
+ ],
+ "confirmations": 0
+}
