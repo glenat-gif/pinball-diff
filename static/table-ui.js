@@ -82,7 +82,7 @@
       wire = { out: out, bands: bands, lfo: lfo, lfo2: lfo2 };
     }
     var t = a.currentTime, pitch = 0.78 + 0.4 * Math.min(1, speed / 780);
-    wire.out.gain.setTargetAtTime(on ? 0.42 : 0, t, on ? 0.07 : 0.09);
+    wire.out.gain.setTargetAtTime(on ? 0.2 : 0, t, on ? 0.25 : 0.35);
     if (on) {
       wire.bands.forEach(function (b) { b.bp.frequency.setTargetAtTime(b.f * pitch, t, 0.05); });
       wire.lfo.frequency.setTargetAtTime(30 + 40 * Math.min(1, speed / 780), t, 0.05);
