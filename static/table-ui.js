@@ -184,9 +184,10 @@
   }
   function poly(g, pts) { g.beginPath(); pts.forEach(function (p, i) { if (i) g.lineTo(p[0], p[1]); else g.moveTo(p[0], p[1]); }); g.closePath(); }
   function arrowPath(g, s) {
-    var rot = s.key === "orbitL" ? -0.12 : s.key === "orbitR" ? 0.12 : 0;
-    g.save(); g.translate(s.ax, s.ay); g.rotate(rot);
-    g.beginPath(); g.moveTo(0, -12); g.lineTo(9, 8); g.lineTo(0, 3.5); g.lineTo(-9, 8); g.closePath(); g.restore();
+    // the orbit arrows are slimmer: they sit in a narrow lane mouth, between the wall and the ramp wire
+    var w = s.key.indexOf("orbit") === 0 ? 7.5 : 9;
+    g.save(); g.translate(s.ax, s.ay);
+    g.beginPath(); g.moveTo(0, -12); g.lineTo(w, 8); g.lineTo(0, 3.5); g.lineTo(-w, 8); g.closePath(); g.restore();
   }
   function envelopePath(g) { g.beginPath(); g.rect(176, 323, 22, 14); g.moveTo(176, 323); g.lineTo(187, 332); g.lineTo(198, 323); }
   function plastic(g, draw, tint) {
@@ -215,10 +216,11 @@
     // the fan: a ray from the flippers to each shot
     SHOTS.forEach(function (s) {
       var ox = 187, oy = 628, dx = s.ax - ox, dy = s.ay - oy, len = Math.hypot(dx, dy), px = -dy / len, py = dx / len;
-      var ray = g.createLinearGradient(ox, oy, s.ax, s.ay);
-      ray.addColorStop(0, rgba(s.hue, 0)); ray.addColorStop(0.55, rgba(s.hue, 0.1)); ray.addColorStop(1, rgba(s.hue, 0.34));
+      // each ray brightens toward its shot, then fades out past the arrow instead of stopping square
+      var orbit = s.key.indexOf("orbit") === 0, ext = orbit ? 22 : 40, hw = orbit ? 12 : 19;
+      var ray = g.createLinearGradient(ox, oy, s.ax + dx / len * ext, s.ay + dy / len * ext), at = len / (len + ext);
+      ray.addColorStop(0, rgba(s.hue, 0)); ray.addColorStop(0.55 * at, rgba(s.hue, 0.1)); ray.addColorStop(at, rgba(s.hue, 0.32)); ray.addColorStop(1, rgba(s.hue, 0));
       g.fillStyle = ray;
-      var ext = s.key.indexOf("orbit") === 0 ? 0 : 34, hw = s.key.indexOf("orbit") === 0 ? 13 : 19;
       poly(g, [[ox + px * 4, oy + py * 4], [s.ax + px * hw, s.ay + py * hw], [s.ax + dx / len * ext + px * hw, s.ay + dy / len * ext + py * hw], [s.ax + dx / len * ext - px * hw, s.ay + dy / len * ext - py * hw], [s.ax - px * hw, s.ay - py * hw], [ox - px * 4, oy - py * 4]]);
       g.fill();
     });
@@ -402,8 +404,9 @@
         a = 0.2 + 0.5 * (0.5 + 0.5 * Math.sin(t * (fast ? 16 : 4.2) - i * 0.9)); if (fast) a = Math.min(1, a + 0.3);
       }
       if (a > 0.05) {
-        glow(s.ax, s.ay, 22, s.hue, 0.5 * a);
+        glow(s.ax, s.ay, i === 0 || i === 4 ? 17 : 22, s.hue, 0.5 * a);
         arrowPath(g, s); g.fillStyle = rgba(s.hue, 0.25 + 0.75 * a); g.fill();
+        g.strokeStyle = "rgba(14,8,26," + (0.75 * a) + ")"; g.lineWidth = 1; g.lineJoin = "round"; g.stroke();
         if (a > 0.8) { g.save(); g.translate(s.ax, s.ay); g.scale(0.5, 0.5); g.translate(-s.ax, -s.ay); arrowPath(g, s); g.fillStyle = "rgba(255,255,255,0.75)"; g.fill(); g.restore(); }
       }
     }

@@ -12,11 +12,11 @@
   var TAU = Math.PI * 2;
 
   var SHOTS = [
-    { key: "orbitL", name: "NEW VENUE", base: 4000, hue: "#58d68d", ax: 30, ay: 366 },
+    { key: "orbitL", name: "NEW VENUE", base: 4000, hue: "#58d68d", ax: 33.5, ay: 374 },
     { key: "rampL", name: "LANDED", base: 6000, hue: "#4cc3ff", ax: 98, ay: 326 },
     { key: "scoop", name: "SWAP", base: 8000, hue: "#c79bff", ax: 187, ay: 293 },
     { key: "rampR", name: "GONE", base: 6000, hue: "#ff6b5a", ax: 276, ay: 326 },
-    { key: "orbitR", name: "FIXED", base: 4000, hue: "#ffc94a", ax: 344, ay: 366 }
+    { key: "orbitR", name: "FIXED", base: 4000, hue: "#ffc94a", ax: 340.5, ay: 374 }
   ];
   var LANES = [143, 187, 231], LANE_Y = 72;
   var BUMPERS = [[163, 166], [211, 166], [187, 124]], BUMP_R = 13;
