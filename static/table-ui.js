@@ -67,23 +67,26 @@
       for (var i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
       var src = a.createBufferSource(); src.buffer = buf; src.loop = true;
       var out = a.createGain(); out.gain.value = 0;
-      var am = a.createGain(); am.gain.value = 0.62;
-      var lfo = a.createOscillator(), depth = a.createGain(); lfo.type = "sawtooth"; lfo.frequency.value = 36; depth.gain.value = 0.38;
+      var am = a.createGain(); am.gain.value = 0.46;
+      var lfo = a.createOscillator(), depth = a.createGain(); lfo.type = "sawtooth"; lfo.frequency.value = 46; depth.gain.value = 0.44;
       lfo.connect(depth); depth.connect(am.gain);
-      var bands = [[2350, 16, 1], [3620, 22, 0.8], [5400, 14, 0.5]].map(function (f) {
+      var lfo2 = a.createOscillator(), depth2 = a.createGain(); lfo2.type = "square"; lfo2.frequency.value = 17; depth2.gain.value = 0.2;   // an uneven second knock
+      lfo2.connect(depth2); depth2.connect(am.gain); lfo2.start();
+      var bands = [[2950, 18, 1], [4550, 24, 0.85], [6900, 16, 0.6]].map(function (f) {
         var bp = a.createBiquadFilter(), g = a.createGain(); bp.type = "bandpass"; bp.frequency.value = f[0]; bp.Q.value = f[1]; g.gain.value = f[2];
         src.connect(bp); bp.connect(g); g.connect(am); return { bp: bp, f: f[0] };
       });
       var air = a.createBiquadFilter(), airG = a.createGain(); air.type = "highpass"; air.frequency.value = 6500; airG.gain.value = 0.035;
       src.connect(air); air.connect(airG); airG.connect(am);
       am.connect(out); out.connect(master); src.start(); lfo.start();
-      wire = { out: out, bands: bands, lfo: lfo };
+      wire = { out: out, bands: bands, lfo: lfo, lfo2: lfo2 };
     }
     var t = a.currentTime, pitch = 0.78 + 0.4 * Math.min(1, speed / 780);
-    wire.out.gain.setTargetAtTime(on ? 1.25 : 0, t, on ? 0.03 : 0.05);
+    wire.out.gain.setTargetAtTime(on ? 1.5 : 0, t, on ? 0.03 : 0.05);
     if (on) {
       wire.bands.forEach(function (b) { b.bp.frequency.setTargetAtTime(b.f * pitch, t, 0.05); });
-      wire.lfo.frequency.setTargetAtTime(22 + 30 * Math.min(1, speed / 780), t, 0.05);
+      wire.lfo.frequency.setTargetAtTime(30 + 40 * Math.min(1, speed / 780), t, 0.05);
+      wire.lfo2.frequency.setTargetAtTime(11 + 13 * Math.min(1, speed / 780), t, 0.05);
     }
   }
   function notes(type, list, gap, dur, vol) { list.forEach(function (f, i) { tone(type, f, 0, dur, vol, i * gap); }); }
@@ -309,7 +312,7 @@
       var path = sim.ramps[side], pts = path.p, m = side ? mir : function (x) { return x; }, hue = side ? SHOTS[3].hue : SHOTS[1].hue, i;
       // One centre line from the mouth to the inlane, with a half-width at each point: wide for the
       // plastic, narrowing through a funnel to the wire, so the ramp's edges run on as the two rails.
-      var c = [[m(98), 304, 15.5]], WIRE = 4.6, FUN = 8;
+      var c = [[m(98), 304, 15.5]], WIRE = 4.2, FUN = 8;
       for (i = 0; i <= path.plastic; i++) c.push([pts[i][0], pts[i][1], 15.5]);
       var from = c.length - 1;
       for (i = 1; i <= FUN; i++) { var u = i / FUN, e = u * u * (3 - 2 * u); c.push([m(80 - 26 * u), 240, 15.5 - (15.5 - WIRE) * e]); }
@@ -338,14 +341,14 @@
         else { a.moveTo(L[i][0], L[i][1]); b.moveTo(R[i][0], R[i][1]); }
         if (i >= funnel && run >= next) {
           ties.moveTo(c[i][0] + (L[i][0] - c[i][0]) * 1.25, c[i][1] + (L[i][1] - c[i][1]) * 1.25); ties.lineTo(c[i][0] + (R[i][0] - c[i][0]) * 1.25, c[i][1] + (R[i][1] - c[i][1]) * 1.25);
-          next = run + 44;
+          next = run + 62;
         }
       }
       var end = c[c.length - 1], stop = new Path2D();
-      stop.moveTo(end[0] - 4.6, end[1]); stop.quadraticCurveTo(end[0] - 4.6, end[1] + 9, end[0], end[1] + 9); stop.quadraticCurveTo(end[0] + 4.6, end[1] + 9, end[0] + 4.6, end[1]);
-      [a, b, ties, stop].forEach(function (w) { g.save(); g.translate(3, 7); g.strokeStyle = "rgba(20,10,30,0.2)"; g.lineWidth = 2.4; g.stroke(w); g.restore(); });
-      [a, b, ties, stop].forEach(function (w) { g.strokeStyle = "#241c30"; g.lineWidth = 3; g.stroke(w); });
-      [a, b, ties, stop].forEach(function (w) { g.strokeStyle = "#e6ebf0"; g.lineWidth = 1.3; g.stroke(w); });
+      stop.moveTo(end[0] - WIRE, end[1]); stop.quadraticCurveTo(end[0] - WIRE, end[1] + 9, end[0], end[1] + 9); stop.quadraticCurveTo(end[0] + WIRE, end[1] + 9, end[0] + WIRE, end[1]);
+      [a, b, stop].forEach(function (w) { g.save(); g.translate(3, 7); g.strokeStyle = "rgba(20,10,30,0.13)"; g.lineWidth = 2; g.stroke(w); g.restore(); });
+      [a, b, ties, stop].forEach(function (w) { g.strokeStyle = "rgba(40,32,54,0.85)"; g.lineWidth = w === ties ? 1.8 : 2.2; g.stroke(w); });
+      [a, b, ties, stop].forEach(function (w) { g.strokeStyle = "#eef2f5"; g.lineWidth = w === ties ? 0.7 : 1; g.stroke(w); });
     });
     // apron: the outlanes run past it, open to the bottom
     var ap = [[40, 613.5], [120, 634.5], [123, 654], [152, 694], [187, 704], [222, 694], [251, 654], [254, 634.5], [334, 613.5], [334, H], [40, H]];
@@ -556,8 +559,8 @@
     k = nk; wing = nw;
     [cv, base, top].forEach(function (c) { c.width = Math.round((W + 2 * wing) * k); c.height = Math.round(H * k); });
     // the more room beside the cabinet, the further the ramps reach out over the page
-    var out = wing - 8, cl = function (v) { return Math.max(12, Math.min(59, v)); };
-    sim.setRamps(cl((12 + out) / 2), cl((38 + out) / 2));
+    var out = wing - 8;
+    sim.setRamps(Math.max(12, Math.min(59, (12 + out) / 2)), Math.max(18, Math.min(40, (80 + out) / 4.6)));
     repaint();
   }
   function repaint() {

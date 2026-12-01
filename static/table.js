@@ -89,21 +89,31 @@
     return { walls: walls, drops: drops, plunger: plunger };
   }
 
-  // A ramp climbs its mouth, turns outward, winds one and three-quarter turns round a helix and
-  // drops down a wire to its own inlane. r0 is the helix's inner radius: the page gives it more
-  // when there is room beside the table, and the helix then hangs out past the cabinet.
-  function rampPath(side, r0) {
+  // A ramp climbs its mouth, turns outward, rides a wire out past the cabinet and drops home to its
+  // own inlane. The left wire is a helix, one and three-quarter turns, opening as it goes. The right
+  // is a figure-eight: two rings with the wire crossing itself between them. r sets the size: the page
+  // gives it more when there is room beside the table.
+  function rampPath(side, r) {
     var m = side ? function (x) { return 374 - x; } : function (x) { return x; };
     var p = [[m(98), 262], [m(98), 258]], i, a;
+    function sweep(cx, cy, rad, a0, a1, grow) {
+      var n = Math.max(4, Math.ceil(Math.abs(a1 - a0) / 0.09));
+      for (var q = 0; q <= n; q++) { var t = a0 + (a1 - a0) * q / n, rr = rad + (grow || 0) * q / n; p.push([m(cx + rr * Math.cos(t)), cy + rr * Math.sin(t)]); }
+    }
     for (i = 1; i <= 8; i++) { a = -Math.PI / 2 * i / 8; p.push([m(80 + 18 * Math.cos(a)), 258 + 18 * Math.sin(a)]); }
-    var plastic = p.length - 1;
-    var grow = 24.5, cx = 54 - r0 - grow, cy = 240 - r0, n = 96;
-    for (i = 0; i <= n; i++) { a = Math.PI / 2 + 3.5 * Math.PI * i / n; var r = r0 + grow * i / n; p.push([m(cx + r * Math.cos(a)), cy + r * Math.sin(a)]); }
+    var plastic = p.length - 1, cy = 240 - r, PI = Math.PI;
+    if (!side) sweep(54 - r - 24.5, cy, r, PI / 2, 4 * PI, 24.5);
+    else {
+      var d = 2.6 * r, ax = 54 - r, bx = ax - d, beta = Math.asin(2 * r / d);
+      sweep(ax, cy, r, PI / 2, PI / 2 + beta);                    // near ring, as far as the crossing
+      sweep(bx, cy, r, beta - PI / 2, -1.5 * PI - beta);          // over the cross, round the far ring the other way
+      sweep(ax, cy, r, 1.5 * PI - beta, 2 * PI);                  // back over the cross and round to the drop
+    }
     p.push([m(54), 505]);
     var len = [0];
     for (i = 1; i < p.length; i++) len.push(len[i - 1] + Math.hypot(p[i][0] - p[i - 1][0], p[i][1] - p[i - 1][1]));
     var total = len[len.length - 1];
-    return { p: p, len: len, total: total, plastic: plastic, r0: r0, speed: clamp(total / 1.55, 430, 780), cx: m(cx), cy: cy };
+    return { p: p, len: len, total: total, plastic: plastic, speed: clamp(total / 1.55, 430, 780) };
   }
   function along(path, d) {
     var p = path.p, len = path.len, i = 1;
@@ -120,7 +130,7 @@
     this.rnd = function () { seed = (seed * 1664525 + 1013904223) >>> 0; return seed / 4294967296; };
     var t = build();
     this.walls = t.walls; this.drops = t.drops; this.plunger = t.plunger;
-    this.ramps = [rampPath(0, 12.5), rampPath(1, 25.5)];
+    this.ramps = [rampPath(0, 12), rampPath(1, 20)];
     this.flippers = [
       { px: 123, py: 642, len: 52, rest: 0.52, up: -0.5, a: 0.52, w: 0, sign: -1, on: false },
       { px: 251, py: 642, len: 52, rest: Math.PI - 0.52, up: Math.PI + 0.5, a: Math.PI - 0.52, w: 0, sign: 1, on: false }
