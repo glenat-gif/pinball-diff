@@ -76,6 +76,31 @@ a:hover { text-decoration-thickness: 2px; }
 .dmd-panel { position: relative; }
 .table-wrap { margin-top: 1.4rem; display: flex; justify-content: center; }
 #table { border-radius: 12px; box-shadow: inset 0 0 0 1px #2a1a12, 0 2px 0 #3a2a22, 0 14px 34px rgba(0,0,0,0.4); touch-action: none; display: block; }
+/* The table out the back: its own score display on top, the playfield under it. */
+.pin { margin: 1.2rem 0 0; display: flex; flex-direction: column; align-items: center; scroll-margin-top: 6px; }
+.pin-box {
+  box-sizing: border-box; max-width: 100%; padding: 0.5rem 0.75rem 0.45rem; border-radius: 12px 12px 0 0;
+  background: #0d0604; background-image: radial-gradient(rgba(255, 122, 26, 0.13) 0.9px, transparent 1.3px); background-size: 4px 4px;
+  box-shadow: inset 0 0 0 1px #2a1a12, inset 0 0 28px rgba(255, 90, 0, 0.18);
+  color: var(--plasma); font: 900 0.7rem/1 var(--display); letter-spacing: 0.06em; text-transform: uppercase;
+  text-shadow: 0 0 9px var(--glow);
+}
+.pin-row { display: flex; align-items: baseline; justify-content: space-between; gap: 0.5rem; white-space: nowrap; }
+.pin-row span { flex: 1 1 0; }
+.pin-row span:last-child { text-align: right; }
+.pin-score { font-size: 1.9rem; letter-spacing: 0.03em; text-shadow: 0 0 16px var(--glow), 0 0 2px #fff5; }
+.pin-msg { margin-top: 0.4rem; min-height: 1em; text-align: center; white-space: nowrap; overflow: hidden; }
+.pin-zone {
+  width: 100%; display: flex; justify-content: center;
+  -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent;
+}
+.pin-zone { touch-action: manipulation; }
+.pin.live .pin-zone { touch-action: none; }
+.pin-table { display: block; border-radius: 0 0 16px 16px; box-shadow: 0 2px 0 #3a2a22, 0 14px 34px rgba(0, 0, 0, 0.4); cursor: pointer; }
+.pin-foot { margin: 0.7rem 0 0; }
+.pin-snd { font: 600 0.85rem/1 var(--head); letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); background: none; border: 1.5px solid var(--line); border-radius: 4px; padding: 0.4rem 0.7rem; cursor: pointer; }
+.pin-snd:hover { color: var(--ink); border-color: var(--ink); }
+@media (max-width: 420px) { .pin-box { font-size: 0.62rem; } .pin-score { font-size: 1.6rem; } }
 .keys { margin: 1rem 0 0.3rem; font-size: 0.95rem; }
 .contact { margin: 1.2rem 0 0; padding: 0.8rem 1rem; border: 1.5px solid var(--ink); border-radius: 4px; background: var(--surface); font-size: 0.98rem; }
 .keys b { font-family: var(--head); text-transform: uppercase; letter-spacing: 0.05em; font-weight: 700; }

@@ -24,6 +24,7 @@ from .config import ROOT, SITE
 DIST = ROOT / "dist"
 CSS_VERSION = __import__("hashlib").sha1((ROOT / "static" / "style.css").read_bytes()).hexdigest()[:8]
 JS_VERSION = __import__("hashlib").sha1((ROOT / "static" / "pinball.js").read_bytes()).hexdigest()[:8]
+TABLE_VERSION = __import__("hashlib").sha1(b"".join((ROOT / "static" / f).read_bytes() for f in ("table.js", "table-ui.js"))).hexdigest()[:8]
 e = html.escape
 FONTS = ("https://fonts.googleapis.com/css2?family=Doto:wght@900"
          "&family=Instrument+Sans:wght@400;600;700&family=Barlow+Condensed:wght@600;700&display=swap")
@@ -1304,6 +1305,21 @@ def play_page():
                 current="play")
 
 
+def table_page():
+    """The new table, at an address nothing links to, until it replaces the one at /play/."""
+    body = ('<div class="pin" id="pin"></div>'
+            '<p class="keys"><b>Flippers</b> left and right arrows, Z and /, or the shift keys. <b>Launch</b> hold space, then let go. '
+            'On a phone, press the left or right side of the table. Hold and let go to launch.</p>'
+            '<p class="muted">Five shots: two orbits, two ramps and the centre. Make all five, then shoot the centre for Thursday Multiball. '
+            'The M, A and P lanes at the top raise the bonus. Three balls, no saver.</p>'
+            f'<script src="{u("/table.js")}?v={TABLE_VERSION}"></script>'
+            f'<script src="{u("/table-ui.js")}?v={TABLE_VERSION}"></script>')
+    html = page("Out the back", body, path="/play/new/", description="A pinball table. Two orbits, two ramps, three pops and a multiball.",
+                box_extra='<p class="wordmark">Out the back</p><p class="lede">You found the machine. Three balls. Your best score stays in this browser.</p>',
+                current="play")
+    return html.replace("<head>", '<head>\n<meta name="robots" content="noindex">', 1)
+
+
 def about_page():
     counted = (' Page views are counted with <a href="https://www.goatcounter.com">GoatCounter</a>: no cookies, '
                'and nothing that identifies you.' if SITE.get("goatcounter") else "")
@@ -1656,6 +1672,10 @@ def build(on=None):
     write("/about/", about_page())
     write("/play/", play_page())
     shutil.copy(ROOT / "static" / "pinball.js", DIST / "pinball.js")
+    write("/play/new/", table_page())
+    PAGES.pop("/play/new/", None)        # not in the sitemap: nothing links to it yet
+    for name in ("table.js", "table-ui.js"):
+        shutil.copy(ROOT / "static" / name, DIST / name)
     write("/feed.xml", feed(dates))
     write("/sitemap.xml", sitemap(on))
     write("/robots.txt", ROBOTS.replace("SITEMAP", absolute("/sitemap.xml")))

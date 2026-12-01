@@ -543,6 +543,17 @@ class MachineTests(Built):
         self.assertTrue((dist / "pinball.js").exists())
         self.assertIn('href="/play/"', (dist / "index.html").read_text())
 
+    def test_the_new_table_is_built_but_stays_out_of_sight(self):
+        dist = site.build(on=ON)
+        new = (dist / "play" / "new" / "index.html").read_text()
+        self.assertIn('<div class="pin" id="pin">', new)
+        self.assertIn('<meta name="robots" content="noindex">', new)
+        for name in ("table.js", "table-ui.js"):
+            self.assertIn(f'src="/{name}?v=', new)
+            self.assertTrue((dist / name).exists())
+        self.assertNotIn("/play/new/", (dist / "sitemap.xml").read_text())      # nothing points at it
+        self.assertNotIn("/play/new/", (dist / "index.html").read_text())
+
     def test_slugs_drop_accents(self):
         self.assertEqual(site.slug("Pokémon"), "pokemon")
         self.assertEqual(site.slug("Elvira's House of Horrors"), "elvira-s-house-of-horrors")
