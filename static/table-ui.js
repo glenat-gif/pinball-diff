@@ -307,25 +307,39 @@
     g.lineCap = "round"; g.lineJoin = "round";
     [0, 1].forEach(function (side) {
       var path = sim.ramps[side], pts = path.p, m = side ? mir : function (x) { return x; }, hue = side ? SHOTS[3].hue : SHOTS[1].hue, i;
-      // the plastic: from the mouth, up and round the turn
-      var ramp = new Path2D(); ramp.moveTo(m(98), 304);
-      for (i = 1; i <= path.plastic; i++) ramp.lineTo(pts[i][0], pts[i][1]);
-      ramp.lineTo(m(66), 240);
-      g.lineCap = "butt";
-      g.save(); g.translate(2, 4); g.strokeStyle = "rgba(0,0,0,0.3)"; g.lineWidth = 31; g.stroke(ramp); g.restore();
-      g.strokeStyle = rgba(hue, 0.95); g.lineWidth = 31; g.stroke(ramp);
-      g.globalCompositeOperation = "destination-out"; g.strokeStyle = "#000"; g.lineWidth = 27; g.stroke(ramp);
-      g.globalCompositeOperation = "source-over"; g.strokeStyle = rgba(hue, 0.2); g.lineWidth = 27; g.stroke(ramp);
-      g.strokeStyle = "rgba(255,255,255,0.14)"; g.lineWidth = 6; g.stroke(ramp);
-      g.lineCap = "round";
-      // the wire: out to the helix, round it, and home to the inlane
-      var c = [[m(70), 240]].concat(pts.slice(path.plastic + 1)), a = new Path2D(), b = new Path2D(), ties = new Path2D(), run = 0, next = 30;
+      // One centre line from the mouth to the inlane, with a half-width at each point: wide for the
+      // plastic, narrowing through a funnel to the wire, so the ramp's edges run on as the two rails.
+      var c = [[m(98), 304, 15.5]], WIRE = 4.6, FUN = 8;
+      for (i = 0; i <= path.plastic; i++) c.push([pts[i][0], pts[i][1], 15.5]);
+      var from = c.length - 1;
+      for (i = 1; i <= FUN; i++) { var u = i / FUN, e = u * u * (3 - 2 * u); c.push([m(80 - 26 * u), 240, 15.5 - (15.5 - WIRE) * e]); }
+      var funnel = c.length - 1;
+      for (i = path.plastic + 1; i < pts.length; i++) c.push([pts[i][0], pts[i][1], WIRE]);
+      var L = [], R = [];
       for (i = 0; i < c.length; i++) {
         var p0 = c[Math.max(0, i - 1)], p1 = c[Math.min(c.length - 1, i + 1)], tx = p1[0] - p0[0], ty = p1[1] - p0[1], tl = Math.hypot(tx, ty) || 1;
-        var nx = -ty / tl * 4.6, ny = tx / tl * 4.6;
-        if (i) { a.lineTo(c[i][0] + nx, c[i][1] + ny); b.lineTo(c[i][0] - nx, c[i][1] - ny); run += Math.hypot(c[i][0] - c[i - 1][0], c[i][1] - c[i - 1][1]); }
-        else { a.moveTo(c[i][0] + nx, c[i][1] + ny); b.moveTo(c[i][0] - nx, c[i][1] - ny); }
-        if (run >= next || i === 0) { ties.moveTo(c[i][0] + nx * 1.25, c[i][1] + ny * 1.25); ties.lineTo(c[i][0] - nx * 1.25, c[i][1] - ny * 1.25); if (i) next = run + 44; }
+        L.push([c[i][0] - ty / tl * c[i][2], c[i][1] + tx / tl * c[i][2]]); R.push([c[i][0] + ty / tl * c[i][2], c[i][1] - tx / tl * c[i][2]]);
+      }
+      // the plastic, mouth to the end of the funnel
+      var shell = new Path2D(), edges = new Path2D(), shine = new Path2D();
+      for (i = 0; i <= funnel; i++) { if (i) { shell.lineTo(L[i][0], L[i][1]); edges.lineTo(L[i][0], L[i][1]); shine.lineTo(c[i][0], c[i][1]); } else { shell.moveTo(L[i][0], L[i][1]); edges.moveTo(L[i][0], L[i][1]); shine.moveTo(c[i][0], c[i][1]); } }
+      for (i = funnel; i >= 0; i--) shell.lineTo(R[i][0], R[i][1]);
+      shell.closePath();
+      for (i = 0; i <= funnel; i++) { if (i) edges.lineTo(R[i][0], R[i][1]); else edges.moveTo(R[i][0], R[i][1]); }
+      g.save(); g.translate(2, 4); g.fillStyle = "rgba(0,0,0,0.3)"; g.fill(shell); g.restore();
+      g.globalCompositeOperation = "destination-out"; g.fillStyle = "#000"; g.fill(shell);
+      g.globalCompositeOperation = "source-over"; g.fillStyle = rgba(hue, 0.3); g.fill(shell);
+      g.lineCap = "butt"; g.strokeStyle = "rgba(255,255,255,0.13)"; g.lineWidth = 5; g.stroke(shine);
+      g.lineCap = "round"; g.strokeStyle = rgba(hue, 0.95); g.lineWidth = 2; g.stroke(edges);
+      // the wire: the rails pick up at the turn, close in through the funnel, and run round the helix and home
+      var a = new Path2D(), b = new Path2D(), ties = new Path2D(), run = 0, next = 0;
+      for (i = from; i < c.length; i++) {
+        if (i > from) { a.lineTo(L[i][0], L[i][1]); b.lineTo(R[i][0], R[i][1]); run += Math.hypot(c[i][0] - c[i - 1][0], c[i][1] - c[i - 1][1]); }
+        else { a.moveTo(L[i][0], L[i][1]); b.moveTo(R[i][0], R[i][1]); }
+        if (i >= funnel && run >= next) {
+          ties.moveTo(c[i][0] + (L[i][0] - c[i][0]) * 1.25, c[i][1] + (L[i][1] - c[i][1]) * 1.25); ties.lineTo(c[i][0] + (R[i][0] - c[i][0]) * 1.25, c[i][1] + (R[i][1] - c[i][1]) * 1.25);
+          next = run + 44;
+        }
       }
       var end = c[c.length - 1], stop = new Path2D();
       stop.moveTo(end[0] - 4.6, end[1]); stop.quadraticCurveTo(end[0] - 4.6, end[1] + 9, end[0], end[1] + 9); stop.quadraticCurveTo(end[0] + 4.6, end[1] + 9, end[0] + 4.6, end[1]);
