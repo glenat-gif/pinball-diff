@@ -539,20 +539,21 @@ class MachineTests(Built):
     def test_play_page_exists_with_the_table(self):
         dist = site.build(on=ON)
         play = (dist / "play" / "index.html").read_text()
-        self.assertIn('<canvas id="table"', play)
-        self.assertTrue((dist / "pinball.js").exists())
+        self.assertIn('<div class="pin" id="pin">', play)
+        self.assertNotIn("noindex", play)
+        for name in ("table.js", "table-ui.js"):
+            self.assertIn(f'src="/{name}?v=', play)
+            self.assertTrue((dist / name).exists())
+        self.assertFalse((dist / "pinball.js").exists())                        # the old table is gone
+        self.assertNotIn("matter", play.lower())
         self.assertIn('href="/play/"', (dist / "index.html").read_text())
 
-    def test_the_new_table_is_built_but_stays_out_of_sight(self):
+    def test_the_address_the_table_was_tried_at_sends_people_on(self):
         dist = site.build(on=ON)
-        new = (dist / "play" / "new" / "index.html").read_text()
-        self.assertIn('<div class="pin" id="pin">', new)
-        self.assertIn('<meta name="robots" content="noindex">', new)
-        for name in ("table.js", "table-ui.js"):
-            self.assertIn(f'src="/{name}?v=', new)
-            self.assertTrue((dist / name).exists())
-        self.assertNotIn("/play/new/", (dist / "sitemap.xml").read_text())      # nothing points at it
-        self.assertNotIn("/play/new/", (dist / "index.html").read_text())
+        old = (dist / "play" / "new" / "index.html").read_text()
+        self.assertIn('http-equiv="refresh" content="0; url=/play/"', old)
+        self.assertIn('<meta name="robots" content="noindex">', old)
+        self.assertNotIn("/play/new/", (dist / "sitemap.xml").read_text())
 
     def test_slugs_drop_accents(self):
         self.assertEqual(site.slug("Pokémon"), "pokemon")

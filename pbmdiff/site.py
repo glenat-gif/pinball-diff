@@ -23,7 +23,6 @@ from .config import ROOT, SITE
 
 DIST = ROOT / "dist"
 CSS_VERSION = __import__("hashlib").sha1((ROOT / "static" / "style.css").read_bytes()).hexdigest()[:8]
-JS_VERSION = __import__("hashlib").sha1((ROOT / "static" / "pinball.js").read_bytes()).hexdigest()[:8]
 TABLE_VERSION = __import__("hashlib").sha1(b"".join((ROOT / "static" / f).read_bytes() for f in ("table.js", "table-ui.js"))).hexdigest()[:8]
 e = html.escape
 FONTS = ("https://fonts.googleapis.com/css2?family=Doto:wght@900"
@@ -1294,30 +1293,23 @@ def title_page(g, catalogue=None):
 
 
 def play_page():
-    body = ('<div class="table-wrap"><canvas id="table" width="400" height="700" aria-label="A pinball table"></canvas></div>'
-            '<p class="keys"><b>Flippers</b> left and right arrows, Z and /, or the shift keys. <b>Launch</b> space. '
-            'On a phone, tap the left or right half of the table, and tap the lane to launch.</p>'
-            '<p class="muted">Two flippers, three pops, two slings, an orbit and two loops. Three balls, no saver.</p>'
-            '<script src="https://cdnjs.cloudflare.com/ajax/libs/matter-js/0.19.0/matter.min.js"></script>'
-            f'<script src="{u("/pinball.js")}?v={JS_VERSION}"></script>')
-    return page("Out the back", body, path="/play/", description="A small pinball table. Two flippers, three pops, two loops.",
-                box_extra='<p class="wordmark">Out the back</p><p class="lede">You found the machine. Three balls. Your best score stays in this browser.</p>',
-                current="play")
-
-
-def table_page():
-    """The new table, at an address nothing links to, until it replaces the one at /play/."""
     body = ('<div class="pin" id="pin"></div>'
             '<p class="keys"><b>Flippers</b> left and right arrows, Z and /, or the shift keys. <b>Launch</b> hold space, then let go. '
             'On a phone, press the left or right side of the table. Hold and let go to launch.</p>'
             '<p class="muted">Five shots: two orbits, two ramps and the centre. Make all five, then shoot the centre for Thursday Multiball. '
-            'The M, A and P lanes at the top raise the bonus. Three balls, no saver.</p>'
+            'The M, A and P lanes at the top raise the bonus. Three balls, and no saver outside multiball.</p>'
             f'<script src="{u("/table.js")}?v={TABLE_VERSION}"></script>'
             f'<script src="{u("/table-ui.js")}?v={TABLE_VERSION}"></script>')
-    html = page("Out the back", body, path="/play/new/", description="A pinball table. Two orbits, two ramps, three pops and a multiball.",
+    return page("Out the back", body, path="/play/", description="A pinball table. Two orbits, two ramps, three pops and a multiball.",
                 box_extra='<p class="wordmark">Out the back</p><p class="lede">You found the machine. Three balls. Your best score stays in this browser.</p>',
                 current="play")
-    return html.replace("<head>", '<head>\n<meta name="robots" content="noindex">', 1)
+
+
+def moved(to):
+    """A page that has moved: sends people on, and tells search engines to forget the old address."""
+    return (f'<!doctype html>\n<html lang="en-AU">\n<head>\n<meta charset="utf-8">\n<meta name="robots" content="noindex">\n'
+            f'<meta http-equiv="refresh" content="0; url={e(u(to))}">\n<link rel="canonical" href="{e(absolute(to))}">\n'
+            f'<title>Moved</title>\n</head>\n<body><p><a href="{e(u(to))}">This page has moved.</a></p></body>\n</html>\n')
 
 
 def about_page():
@@ -1671,9 +1663,8 @@ def build(on=None):
     write("/podcasts/", podcasts_page(podcasts.load()))
     write("/about/", about_page())
     write("/play/", play_page())
-    shutil.copy(ROOT / "static" / "pinball.js", DIST / "pinball.js")
-    write("/play/new/", table_page())
-    PAGES.pop("/play/new/", None)        # not in the sitemap: nothing links to it yet
+    write("/play/new/", moved("/play/"))
+    PAGES.pop("/play/new/", None)        # where the table was tried out; kept so that address still lands somewhere
     for name in ("table.js", "table-ui.js"):
         shutil.copy(ROOT / "static" / name, DIST / name)
     write("/feed.xml", feed(dates))
