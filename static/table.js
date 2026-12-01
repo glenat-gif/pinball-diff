@@ -19,8 +19,7 @@
     { key: "orbitR", name: "FIXED", base: 4000, hue: "#ffc94a", ax: 344, ay: 366 }
   ];
   var LANES = [143, 187, 231], LANE_Y = 72;
-  var BUMPERS = [[152, 128], [222, 128], [187, 172]], BUMP_R = 14;
-  var RAMP_SPEED = 430;
+  var BUMPERS = [[163, 166], [211, 166], [187, 124]], BUMP_R = 13;
   var SL = [[75, 544], [75, 596], [110, 606]];      // left slingshot: top, bottom, inner corner
 
   function clamp(v, a, b) { return v < a ? a : v > b ? b : v; }
@@ -90,14 +89,21 @@
     return { walls: walls, drops: drops, plunger: plunger };
   }
 
-  function rampPath(side) {
+  // A ramp climbs its mouth, turns outward, winds one and three-quarter turns round a helix and
+  // drops down a wire to its own inlane. r0 is the helix's inner radius: the page gives it more
+  // when there is room beside the table, and the helix then hangs out past the cabinet.
+  function rampPath(side, r0) {
     var m = side ? function (x) { return 374 - x; } : function (x) { return x; };
-    var p = [[m(98), 262], [m(98), 210]];
-    for (var i = 1; i <= 12; i++) { var a = Math.PI * i / 12; p.push([m(76 + 22 * Math.cos(a)), 210 - 22 * Math.sin(a)]); }
+    var p = [[m(98), 262], [m(98), 258]], i, a;
+    for (i = 1; i <= 8; i++) { a = -Math.PI / 2 * i / 8; p.push([m(80 + 18 * Math.cos(a)), 258 + 18 * Math.sin(a)]); }
+    var plastic = p.length - 1;
+    var grow = 24.5, cx = 54 - r0 - grow, cy = 240 - r0, n = 96;
+    for (i = 0; i <= n; i++) { a = Math.PI / 2 + 3.5 * Math.PI * i / n; var r = r0 + grow * i / n; p.push([m(cx + r * Math.cos(a)), cy + r * Math.sin(a)]); }
     p.push([m(54), 505]);
     var len = [0];
     for (i = 1; i < p.length; i++) len.push(len[i - 1] + Math.hypot(p[i][0] - p[i - 1][0], p[i][1] - p[i - 1][1]));
-    return { p: p, len: len, total: len[len.length - 1] };
+    var total = len[len.length - 1];
+    return { p: p, len: len, total: total, plastic: plastic, r0: r0, speed: clamp(total / 1.55, 430, 780), cx: m(cx), cy: cy };
   }
   function along(path, d) {
     var p = path.p, len = path.len, i = 1;
@@ -114,7 +120,7 @@
     this.rnd = function () { seed = (seed * 1664525 + 1013904223) >>> 0; return seed / 4294967296; };
     var t = build();
     this.walls = t.walls; this.drops = t.drops; this.plunger = t.plunger;
-    this.ramps = [rampPath(0), rampPath(1)];
+    this.ramps = [rampPath(0, 12.5), rampPath(1, 25.5)];
     this.flippers = [
       { px: 123, py: 642, len: 52, rest: 0.52, up: -0.5, a: 0.52, w: 0, sign: -1, on: false },
       { px: 251, py: 642, len: 52, rest: Math.PI - 0.52, up: Math.PI + 0.5, a: Math.PI - 0.52, w: 0, sign: 1, on: false }
@@ -140,11 +146,17 @@
     this.boost = [-99, -99];          // ramp boost lit until, by ramp side
     this.skill = -1;
     this.charge = 0; this.charging = false;
-    this.scoop = null; this.queue = 0; this.queueAt = 0;
+    this.scoop = null; this.queue = 0; this.queueAt = 0; this.saveUntil = 0;
     this.bonusAt = 0;
     this.flash = { bump: [0, 0, 0], sling: [0, 0], shot: [0, 0, 0, 0, 0], lane: [0, 0, 0] };
     this.balls.length = 0;
     for (var i = 0; i < 3; i++) this.drops[i].off = false;
+  };
+
+  Sim.prototype.setRamps = function (left, right) {
+    var next = [rampPath(0, left), rampPath(1, right)], i, b;
+    for (i = 0; i < this.balls.length; i++) { b = this.balls[i]; if (b.st === 1) b.d *= next[b.side].total / this.ramps[b.side].total; }
+    this.ramps = next;
   };
 
   Sim.prototype.emit = function (type, o) { o = o || {}; o.type = type; this.events.push(o); };
@@ -205,7 +217,7 @@
       var live = f.on && this.phase === "play";
       var target = live ? f.up : f.rest, dir = live ? f.sign : -f.sign;
       if ((target - f.a) * dir > 1e-4) {
-        var top = live ? 26 : 15;
+        var top = live ? 28 : 15;
         f.w += dir * (live ? 2600 : 900) * h;
         if (f.w * dir > top) f.w = dir * top;
         f.a += f.w * h;
@@ -385,12 +397,12 @@
   };
 
   Sim.prototype.enterRamp = function (b, side) {
-    b.st = 1; b.side = side; b.d = 0; b.sp = clamp(Math.hypot(b.vx, b.vy) * 0.7, 300, 620);
+    b.st = 1; b.side = side; b.d = 0; b.sp = clamp(Math.hypot(b.vx, b.vy) * 0.7, 300, 700);
     this.shot(side ? 3 : 1, b);
   };
   Sim.prototype.onRamp = function (b, h) {
     var path = this.ramps[b.side];
-    b.sp += (RAMP_SPEED - b.sp) * 2.2 * h;
+    b.sp += (path.speed - b.sp) * 2.6 * h;
     b.d += b.sp * h;
     var p = along(path, b.d);
     b.x = p[0]; b.y = p[1];
@@ -402,7 +414,7 @@
     this.hit();
     var hold = 1.0;
     if (this.mode === "ready") {
-      this.mode = "multi"; this.jackpot = 20000; hold = 1.9;
+      this.mode = "multi"; this.jackpot = 20000; hold = 1.9; this.saveUntil = this.time + 15;
       this.add(25000, 187, 300); this.queue = 1; this.queueAt = this.time + 0.3;
       this.emit("multiball");
     } else this.shot(2, b);
@@ -455,6 +467,10 @@
   Sim.prototype.inPlay = function () { return this.balls.length + this.queue; };
 
   Sim.prototype.lost = function (b) {
+    if (this.mode === "multi" && this.time < this.saveUntil) {
+      this.queue++; this.queueAt = Math.max(this.queueAt, this.time + 0.5); this.emit("saved");
+      return;
+    }
     this.emit("drain", { x: b.x });
     var left = this.inPlay();
     if (this.mode === "multi" && left <= 1) {

@@ -9,16 +9,17 @@
   host.innerHTML =
     '<div class="pin-box"><div class="pin-row"><span class="pin-ball"></span><b class="pin-score">0</b><span class="pin-best"></span></div>' +
     '<div class="pin-msg" aria-live="polite"></div></div>' +
-    '<div class="pin-zone"><canvas class="pin-table" aria-label="A pinball table"></canvas></div>' +
+    '<div class="pin-zone"><div class="pin-back"></div><canvas class="pin-table" aria-label="A pinball table"></canvas></div>' +
     '<p class="pin-foot"><button type="button" class="pin-snd"></button></p>';
   var $ = function (c) { return host.querySelector(c); };
   var box = $(".pin-box"), elBall = $(".pin-ball"), elScore = $(".pin-score"), elBest = $(".pin-best"), elMsg = $(".pin-msg");
-  var zone = $(".pin-zone"), cv = $(".pin-table"), sndBtn = $(".pin-snd"), ctx = cv.getContext("2d");
+  var zone = $(".pin-zone"), back = $(".pin-back"), cv = $(".pin-table"), sndBtn = $(".pin-snd"), ctx = cv.getContext("2d");
   var base = document.createElement("canvas"), top = document.createElement("canvas"), ballSprite = document.createElement("canvas");
 
   var sim = new T.Sim({ seed: (Date.now() & 0xffff) + 1 });
   var best = 0, muted = false, touch = false, pointer = false;
   try { best = +localStorage.getItem("ptw-table-best") || 0; muted = localStorage.getItem("ptw-table-mute") === "1"; } catch (e) {}
+  var wing = 20, outFlash = [0, 0];      // wing: room each side of the cabinet, where the ramps hang out over the page
   var k = 1, now = 0, popups = [], flashAll = 0, shown = -1, msg = { text: "", until: 0, prio: 0 };
   var calm = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -76,6 +77,7 @@
     eject: function () { tone("square", 110, 50, 0.09, 0.26); hiss(0.05, 0.2, 500); },
     drain: function () { tone("sine", 420, 60, 0.8, 0.28); },
     bonus: function () { notes("square", [660, 660, 660, 880], 0.14, 0.1, 0.1); },
+    saved: function () { notes("triangle", [784, 1047, 1319], 0.07, 0.14, 0.2); },
     over: function () { notes("triangle", [392, 330, 262, 196], 0.26, 0.4, 0.22); },
     start: function () { notes("triangle", [523, 784, 1047], 0.09, 0.16, 0.2); },
     multiend: function () { tone("sine", 600, 200, 0.4, 0.14); }
@@ -119,7 +121,8 @@
       case "lanes": say("M·A·P · BONUS X" + e.x, 2.4, 2); break;
       case "tour": say("AROUND AUSTRALIA 40,000", 3, 3); flashAll = 0.6; break;
       case "bank": say("THE CENTRE IS OPEN", 2, 1); break;
-      case "outlane": say("OUT THE SIDE", 1.4, 1); break;
+      case "outlane": say(e.side ? "GONE TO JUNK MAIL" : "GONE TO SPAM", 1.8, 2); outFlash[e.side] = 0.9; break;
+      case "saved": say("BALL SAVED", 1.8, 4); break;
       case "bonus": say("BONUS " + fmt(e.base) + (e.x > 1 ? " X" + e.x : "") + " = " + fmt(e.total), 2.4, 5); break;
       case "points": popups.push({ x: e.x, y: e.y, text: fmt(e.pts), at: now }); break;
       case "over":
@@ -206,6 +209,14 @@
     g.beginPath(); g.arc(CX, CY, 160, Math.PI, TAU); g.moveTo(27, CY); g.lineTo(27, 330); g.moveTo(347, CY); g.lineTo(347, 330); g.stroke(); g.setLineDash([]);
     g.restore();
 
+    // the outlanes: where mail goes to die
+    [[27, "SPAM FOLDER"], [347, "JUNK MAIL"]].forEach(function (o) {
+      var og = g.createLinearGradient(0, 520, 0, H); og.addColorStop(0, "rgba(192,37,79,0)"); og.addColorStop(0.55, "rgba(192,37,79,0.4)"); og.addColorStop(0.9, "rgba(10,4,12,0.95)");
+      g.fillStyle = og; g.fillRect(o[0] - 13, 520, 26, H - 520);
+      label(g, o[1], o[0], 606, 10, rgba(CREAM, 0.9), Math.PI / 2);
+      g.beginPath(); g.moveTo(o[0] - 5, 652); g.lineTo(o[0], 660); g.lineTo(o[0] + 5, 652); g.strokeStyle = rgba(CREAM, 0.7); g.lineWidth = 1.4; g.stroke();
+    });
+
     // plastics
     plastic(g, islandPath);
     g.save(); g.translate(374, 0); g.scale(-1, 1); plastic(g, islandPath); g.restore();
@@ -261,42 +272,44 @@
   }
 
   function drawTop(g) {
-    g.clearRect(0, 0, W, H);
     g.lineCap = "round"; g.lineJoin = "round";
     [0, 1].forEach(function (side) {
-      var path = sim.ramps[side].p, m = side ? mir : function (x) { return x; }, hue = side ? SHOTS[3].hue : SHOTS[1].hue;
-      // the plastic: from the mouth, up and over the turn
+      var path = sim.ramps[side], pts = path.p, m = side ? mir : function (x) { return x; }, hue = side ? SHOTS[3].hue : SHOTS[1].hue, i;
+      // the plastic: from the mouth, up and round the turn
       var ramp = new Path2D(); ramp.moveTo(m(98), 304);
-      for (var i = 1; i < path.length - 1; i++) ramp.lineTo(path[i][0], path[i][1]);
-      ramp.lineTo(m(54), 236);
-      g.save(); g.translate(2, 4); g.strokeStyle = "rgba(0,0,0,0.3)"; g.lineWidth = 31; g.lineCap = "butt"; g.stroke(ramp); g.restore();
+      for (i = 1; i <= path.plastic; i++) ramp.lineTo(pts[i][0], pts[i][1]);
+      ramp.lineTo(m(66), 240);
       g.lineCap = "butt";
+      g.save(); g.translate(2, 4); g.strokeStyle = "rgba(0,0,0,0.3)"; g.lineWidth = 31; g.stroke(ramp); g.restore();
       g.strokeStyle = rgba(hue, 0.95); g.lineWidth = 31; g.stroke(ramp);
       g.globalCompositeOperation = "destination-out"; g.strokeStyle = "#000"; g.lineWidth = 27; g.stroke(ramp);
       g.globalCompositeOperation = "source-over"; g.strokeStyle = rgba(hue, 0.2); g.lineWidth = 27; g.stroke(ramp);
       g.strokeStyle = "rgba(255,255,255,0.14)"; g.lineWidth = 6; g.stroke(ramp);
       g.lineCap = "round";
-      // the wireform home to the inlane
-      var x = m(54);
-      for (var pass = 0; pass < 2; pass++) {
-        g.strokeStyle = pass ? "rgba(214,222,230,0.9)" : "rgba(0,0,0,0.3)"; g.lineWidth = pass ? 1.3 : 2;
-        g.save(); if (!pass) g.translate(1.5, 3);
-        g.beginPath(); g.moveTo(x - 8, 236); g.lineTo(x - 8, 498); g.moveTo(x + 8, 236); g.lineTo(x + 8, 498);
-        g.moveTo(x - 8, 498); g.quadraticCurveTo(x - 8, 511, x - 3, 512); g.moveTo(x + 8, 498); g.quadraticCurveTo(x + 8, 511, x + 3, 512);
-        g.stroke();
-        for (var y = 300; y < 500; y += 66) { g.beginPath(); g.ellipse(x, y, 9.5, 3, 0, 0, TAU); g.stroke(); }
-        g.restore();
+      // the wire: out to the helix, round it, and home to the inlane
+      var c = [[m(70), 240]].concat(pts.slice(path.plastic + 1)), a = new Path2D(), b = new Path2D(), ties = new Path2D(), run = 0, next = 30;
+      for (i = 0; i < c.length; i++) {
+        var p0 = c[Math.max(0, i - 1)], p1 = c[Math.min(c.length - 1, i + 1)], tx = p1[0] - p0[0], ty = p1[1] - p0[1], tl = Math.hypot(tx, ty) || 1;
+        var nx = -ty / tl * 4.6, ny = tx / tl * 4.6;
+        if (i) { a.lineTo(c[i][0] + nx, c[i][1] + ny); b.lineTo(c[i][0] - nx, c[i][1] - ny); run += Math.hypot(c[i][0] - c[i - 1][0], c[i][1] - c[i - 1][1]); }
+        else { a.moveTo(c[i][0] + nx, c[i][1] + ny); b.moveTo(c[i][0] - nx, c[i][1] - ny); }
+        if (run >= next || i === 0) { ties.moveTo(c[i][0] + nx * 1.25, c[i][1] + ny * 1.25); ties.lineTo(c[i][0] - nx * 1.25, c[i][1] - ny * 1.25); if (i) next = run + 44; }
       }
+      var end = c[c.length - 1], stop = new Path2D();
+      stop.moveTo(end[0] - 4.6, end[1]); stop.quadraticCurveTo(end[0] - 4.6, end[1] + 9, end[0], end[1] + 9); stop.quadraticCurveTo(end[0] + 4.6, end[1] + 9, end[0] + 4.6, end[1]);
+      [a, b, ties, stop].forEach(function (w) { g.save(); g.translate(3, 7); g.strokeStyle = "rgba(20,10,30,0.2)"; g.lineWidth = 2.4; g.stroke(w); g.restore(); });
+      [a, b, ties, stop].forEach(function (w) { g.strokeStyle = "#241c30"; g.lineWidth = 3; g.stroke(w); });
+      [a, b, ties, stop].forEach(function (w) { g.strokeStyle = "#e6ebf0"; g.lineWidth = 1.3; g.stroke(w); });
     });
-    // apron
-    var ap = [[14, 662], [40, 662], [40, 613.5], [120, 634.5], [123, 654], [152, 694], [187, 704], [222, 694], [251, 654], [254, 634.5], [334, 613.5], [334, 662], [360, 662], [360, H], [14, H]];
+    // apron: the outlanes run past it, open to the bottom
+    var ap = [[40, 613.5], [120, 634.5], [123, 654], [152, 694], [187, 704], [222, 694], [251, 654], [254, 634.5], [334, 613.5], [334, H], [40, H]];
     g.save(); g.shadowColor = "rgba(0,0,0,0.6)"; g.shadowBlur = 10; g.shadowOffsetY = -2;
     poly(g, ap); var ag = g.createLinearGradient(0, 610, 0, H); ag.addColorStop(0, "#231a36"); ag.addColorStop(1, "#0d0915"); g.fillStyle = ag; g.fill(); g.restore();
-    g.beginPath(); ap.slice(0, 13).forEach(function (p, i) { if (i) g.lineTo(p[0], p[1]); else g.moveTo(p[0], p[1]); });
+    g.beginPath(); ap.slice(0, 9).forEach(function (p, i) { if (i) g.lineTo(p[0], p[1]); else g.moveTo(p[0], p[1]); });
     g.strokeStyle = rgba(PLASMA, 0.75); g.lineWidth = 1.3; g.stroke();
     g.save(); g.shadowColor = rgba(PLASMA, 0.8); g.shadowBlur = 8;
-    label(g, "PINBALL", 80, 690, 14, PLASMA, 0, '900 14px "Doto", monospace');
-    label(g, "THIS WEEK", 296, 690, 14, PLASMA, 0, '900 14px "Doto", monospace');
+    label(g, "PINBALL", 82, 690, 14, PLASMA, 0, '900 14px "Doto", monospace');
+    label(g, "THIS WEEK", 292, 690, 14, PLASMA, 0, '900 14px "Doto", monospace');
     g.restore();
   }
 
@@ -363,6 +376,8 @@
       if (lit) { glow(bx, 594, 15, "#fff1d6", 0.5); g.beginPath(); g.arc(bx, 594, 7, 0, TAU); g.fillStyle = CREAM; g.fill(); }
       label(g, (i + 2) + "X", bx, 594.5, 7.5, lit ? "#2a1a12" : "rgba(246,239,226,0.5)");
     }
+    // an outlane just taken
+    for (i = 0; i < 2; i++) if (outFlash[i] > 0) { glow(i ? 347 : 27, 600, 60, "#ff3d6e", Math.min(1, outFlash[i] * 1.6) * (Math.floor(t * 14) % 2 ? 1 : 0.5)); }
     // pins on the map
     for (i = 0; i < PINS.length; i++) {
       var q = geo(PINS[i]), pl = attract ? Math.floor(t * 6) % 8 === i : i < sim.pins;
@@ -468,34 +483,41 @@
 
   function frame() {
     var g = ctx, i, b;
-    g.setTransform(1, 0, 0, 1, 0, 0); g.drawImage(base, 0, 0);
-    g.setTransform(k, 0, 0, k, 0, 0);
+    g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, cv.width, cv.height); g.drawImage(base, 0, 0);
+    tf(g);
     lights(); fixtures();
     for (i = 0; i < sim.balls.length; i++) { b = sim.balls[i]; if (b.st === 0) drawBall(b, false); }
     if (sim.scoop) { g.beginPath(); g.arc(187, 242, 7.2, 0, TAU); g.fillStyle = "#59616c"; g.fill(); g.beginPath(); g.arc(185, 240, 2.4, 0, TAU); g.fillStyle = "#cfd6dd"; g.fill(); }
     g.setTransform(1, 0, 0, 1, 0, 0); g.drawImage(top, 0, 0);
-    g.setTransform(k, 0, 0, k, 0, 0);
+    tf(g);
     drawFlipper(sim.flippers[0]); drawFlipper(sim.flippers[1]);
     for (i = 0; i < sim.balls.length; i++) { b = sim.balls[i]; if (b.st === 1) drawBall(b, true); }
     overlay();
   }
 
   /* ---------- size ---------- */
+  function tf(g) { g.setTransform(k, 0, 0, k, wing * k, 0); }
   function resize() {
     var vh = (window.visualViewport ? window.visualViewport.height : window.innerHeight);
-    var availW = host.clientWidth, availH = vh - box.offsetHeight - 14;
-    var sc = Math.max(0.5, Math.min(availW / W, availH / H, 1.12));
-    var cw = Math.floor(W * sc), ch = Math.floor(H * sc);
-    cv.style.width = cw + "px"; cv.style.height = ch + "px"; box.style.width = cw + "px";
+    var zoneW = zone.clientWidth, availH = vh - box.offsetHeight - 14;
+    var sc = Math.max(0.5, Math.min(zoneW / (W + 40), availH / H, 1.12));
+    var nw = Math.max(20, Math.min(114, Math.floor((zoneW / sc - W) / 2)));
+    var tw = Math.floor(W * sc), ch = Math.floor(H * sc), cw = Math.round((W + 2 * nw) * sc);
+    cv.style.width = cw + "px"; cv.style.height = ch + "px"; box.style.width = tw + "px";
+    back.style.width = tw + "px"; back.style.left = Math.round((zoneW - cw) / 2 + nw * sc) + "px";
     var dpr = Math.min(window.devicePixelRatio || 1, 3), nk = Math.min(sc * dpr, 2.6);
-    if (Math.abs(nk - k) < 0.001 && cv.width) return;
-    k = nk;
-    [cv, base, top].forEach(function (c) { c.width = Math.round(W * k); c.height = Math.round(H * k); });
+    if (Math.abs(nk - k) < 0.001 && nw === wing && cv.width) return;
+    k = nk; wing = nw;
+    [cv, base, top].forEach(function (c) { c.width = Math.round((W + 2 * wing) * k); c.height = Math.round(H * k); });
+    // the more room beside the cabinet, the further the ramps reach out over the page
+    var out = wing - 8, cl = function (v) { return Math.max(12, Math.min(59, v)); };
+    sim.setRamps(cl((12 + out) / 2), cl((38 + out) / 2));
     repaint();
   }
   function repaint() {
-    var g = base.getContext("2d"); g.setTransform(k, 0, 0, k, 0, 0); drawBase(g);
-    g = top.getContext("2d"); g.setTransform(k, 0, 0, k, 0, 0); drawTop(g);
+    var g = base.getContext("2d"); g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, base.width, base.height); tf(g);
+    g.save(); g.beginPath(); if (g.roundRect) g.roundRect(0, 0, W, H, [0, 0, 15, 15]); else g.rect(0, 0, W, H); g.clip(); drawBase(g); g.restore();
+    g = top.getContext("2d"); g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, top.width, top.height); tf(g); drawTop(g);
     makeBall();
   }
 
@@ -525,7 +547,7 @@
     if (e.pointerType === "mouse" && e.button !== 0) return;
     touch = e.pointerType !== "mouse"; pointer = true; audio();
     if (sim.phase === "attract" || sim.phase === "over") return;
-    var r = cv.getBoundingClientRect(), side = e.clientX < r.left + r.width * (CX / W) ? 0 : 1;
+    var r = cv.getBoundingClientRect(), side = e.clientX < r.left + r.width * ((wing + CX) / (W + 2 * wing)) ? 0 : 1;
     pointers[e.pointerId] = side; e.preventDefault();
     try { zone.setPointerCapture(e.pointerId); } catch (x) {}
     if (sim.waiting()) sim.press(true);
@@ -551,6 +573,7 @@
     var dt = last ? Math.min(0.05, (ts - last) / 1000) : 0; last = ts; now += dt;
     sim.update(dt);
     if (flashAll > 0) flashAll -= dt * 1.6;
+    outFlash[0] -= dt; outFlash[1] -= dt;
     var ev = sim.events; for (var i = 0; i < ev.length; i++) onEvent(ev[i]); ev.length = 0;
     paintDisplay(); frame();
     requestAnimationFrame(loop);
