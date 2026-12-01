@@ -406,7 +406,7 @@
     b.d += b.sp * h;
     var p = along(path, b.d);
     b.x = p[0]; b.y = p[1];
-    if (b.d >= path.total) { b.st = 0; b.vx = 0; b.vy = 230; b.still = 0; }
+    if (b.d >= path.total) { b.st = 0; b.vx = 0; b.vy = 230; b.still = 0; this.emit("rampout", { side: b.side }); }
   };
 
   Sim.prototype.enterScoop = function (b) {

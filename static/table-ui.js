@@ -55,6 +55,37 @@
     g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
     s.connect(f); f.connect(g); g.connect(master); s.start(t); s.stop(t + dur + 0.02);
   }
+  // A ball on the wire: steel rolling on steel. Noise through three ringing filters, with a
+  // rattle on top, running for as long as a ball is out on a ramp and pitched by its speed.
+  var wire = null;
+  function wireSound(on, speed) {
+    if (!on && !wire) return;
+    var a = on ? audio() : (muted ? null : AC);
+    if (!a) { if (wire && AC) wire.out.gain.setTargetAtTime(0, AC.currentTime, 0.02); return; }
+    if (!wire) {
+      var buf = a.createBuffer(1, a.sampleRate * 2, a.sampleRate), d = buf.getChannelData(0);
+      for (var i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+      var src = a.createBufferSource(); src.buffer = buf; src.loop = true;
+      var out = a.createGain(); out.gain.value = 0;
+      var am = a.createGain(); am.gain.value = 0.62;
+      var lfo = a.createOscillator(), depth = a.createGain(); lfo.type = "sawtooth"; lfo.frequency.value = 36; depth.gain.value = 0.38;
+      lfo.connect(depth); depth.connect(am.gain);
+      var bands = [[2350, 16, 1], [3620, 22, 0.8], [5400, 14, 0.5]].map(function (f) {
+        var bp = a.createBiquadFilter(), g = a.createGain(); bp.type = "bandpass"; bp.frequency.value = f[0]; bp.Q.value = f[1]; g.gain.value = f[2];
+        src.connect(bp); bp.connect(g); g.connect(am); return { bp: bp, f: f[0] };
+      });
+      var air = a.createBiquadFilter(), airG = a.createGain(); air.type = "highpass"; air.frequency.value = 6500; airG.gain.value = 0.035;
+      src.connect(air); air.connect(airG); airG.connect(am);
+      am.connect(out); out.connect(master); src.start(); lfo.start();
+      wire = { out: out, bands: bands, lfo: lfo };
+    }
+    var t = a.currentTime, pitch = 0.78 + 0.4 * Math.min(1, speed / 780);
+    wire.out.gain.setTargetAtTime(on ? 1.25 : 0, t, on ? 0.03 : 0.05);
+    if (on) {
+      wire.bands.forEach(function (b) { b.bp.frequency.setTargetAtTime(b.f * pitch, t, 0.05); });
+      wire.lfo.frequency.setTargetAtTime(22 + 30 * Math.min(1, speed / 780), t, 0.05);
+    }
+  }
   function notes(type, list, gap, dur, vol) { list.forEach(function (f, i) { tone(type, f, 0, dur, vol, i * gap); }); }
   var SND = {
     flip: function () { hiss(0.035, 0.3, 1500); tone("square", 130, 55, 0.05, 0.1); },
@@ -77,6 +108,7 @@
     eject: function () { tone("square", 110, 50, 0.09, 0.26); hiss(0.05, 0.2, 500); },
     drain: function () { tone("sine", 420, 60, 0.8, 0.28); },
     bonus: function () { notes("square", [660, 660, 660, 880], 0.14, 0.1, 0.1); },
+    rampout: function () { tone("triangle", 2100, 900, 0.07, 0.16); hiss(0.05, 0.22, 3200); tone("square", 150, 70, 0.06, 0.1, 0.02); },
     saved: function () { notes("triangle", [784, 1047, 1319], 0.07, 0.14, 0.2); },
     over: function () { notes("triangle", [392, 330, 262, 196], 0.26, 0.4, 0.22); },
     start: function () { notes("triangle", [523, 784, 1047], 0.09, 0.16, 0.2); },
@@ -564,7 +596,7 @@
   zone.addEventListener("contextmenu", function (e) { e.preventDefault(); });
   window.addEventListener("blur", function () { sim.flip(0, false); sim.flip(1, false); sim.press(false); down = {}; pointers = {}; });
   function paintSnd() { sndBtn.textContent = muted ? "Sound is off" : "Sound is on"; sndBtn.setAttribute("aria-pressed", String(!muted)); }
-  sndBtn.addEventListener("click", function () { muted = !muted; try { localStorage.setItem("ptw-table-mute", muted ? "1" : "0"); } catch (e) {} paintSnd(); if (!muted) { audio(); SND.lane(); } });
+  sndBtn.addEventListener("click", function () { muted = !muted; if (muted) wireSound(false, 0); try { localStorage.setItem("ptw-table-mute", muted ? "1" : "0"); } catch (e) {} paintSnd(); if (!muted) { audio(); SND.lane(); } });
   paintSnd();
 
   /* ---------- go ---------- */
@@ -574,6 +606,9 @@
     sim.update(dt);
     if (flashAll > 0) flashAll -= dt * 1.6;
     outFlash[0] -= dt; outFlash[1] -= dt;
+    var riding = 0, fastest = 0;
+    for (var j = 0; j < sim.balls.length; j++) { var rb = sim.balls[j]; if (rb.st === 1 && rb.d > sim.ramps[rb.side].len[sim.ramps[rb.side].plastic]) { riding++; fastest = Math.max(fastest, rb.sp); } }
+    wireSound(riding > 0 && sim.phase === "play", fastest);
     var ev = sim.events; for (var i = 0; i < ev.length; i++) onEvent(ev[i]); ev.length = 0;
     paintDisplay(); frame();
     requestAnimationFrame(loop);
@@ -584,6 +619,6 @@
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () {
     Promise.all([document.fonts.load('700 12px "Barlow Condensed"'), document.fonts.load('900 14px "Doto"')]).then(repaint, repaint);
   });
-  window.PTWGame = { sim: sim, repaint: repaint };
+  window.PTWGame = { sim: sim, repaint: repaint, tap: function () { return AC ? { ctx: AC, master: master } : null; } };
   requestAnimationFrame(loop);
 })();
