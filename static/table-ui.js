@@ -67,22 +67,22 @@
       for (var i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
       var src = a.createBufferSource(); src.buffer = buf; src.loop = true;
       var out = a.createGain(); out.gain.value = 0;
-      var am = a.createGain(); am.gain.value = 0.46;
-      var lfo = a.createOscillator(), depth = a.createGain(); lfo.type = "sawtooth"; lfo.frequency.value = 46; depth.gain.value = 0.44;
+      var am = a.createGain(); am.gain.value = 0.8;
+      var lfo = a.createOscillator(), depth = a.createGain(); lfo.type = "sine"; lfo.frequency.value = 40; depth.gain.value = 0.17;
       lfo.connect(depth); depth.connect(am.gain);
-      var lfo2 = a.createOscillator(), depth2 = a.createGain(); lfo2.type = "square"; lfo2.frequency.value = 17; depth2.gain.value = 0.2;   // an uneven second knock
+      var lfo2 = a.createOscillator(), depth2 = a.createGain(); lfo2.type = "sine"; lfo2.frequency.value = 17; depth2.gain.value = 0.06;   // a faint, uneven second wobble
       lfo2.connect(depth2); depth2.connect(am.gain); lfo2.start();
-      var bands = [[2950, 18, 1], [4550, 24, 0.85], [6900, 16, 0.6]].map(function (f) {
+      var bands = [[3300, 9, 0.5], [4900, 11, 0.7], [7200, 9, 0.5]].map(function (f) {
         var bp = a.createBiquadFilter(), g = a.createGain(); bp.type = "bandpass"; bp.frequency.value = f[0]; bp.Q.value = f[1]; g.gain.value = f[2];
         src.connect(bp); bp.connect(g); g.connect(am); return { bp: bp, f: f[0] };
       });
-      var air = a.createBiquadFilter(), airG = a.createGain(); air.type = "highpass"; air.frequency.value = 6500; airG.gain.value = 0.035;
+      var air = a.createBiquadFilter(), airG = a.createGain(); air.type = "highpass"; air.frequency.value = 7500; airG.gain.value = 0.02;
       src.connect(air); air.connect(airG); airG.connect(am);
       am.connect(out); out.connect(master); src.start(); lfo.start();
       wire = { out: out, bands: bands, lfo: lfo, lfo2: lfo2 };
     }
     var t = a.currentTime, pitch = 0.78 + 0.4 * Math.min(1, speed / 780);
-    wire.out.gain.setTargetAtTime(on ? 1.5 : 0, t, on ? 0.03 : 0.05);
+    wire.out.gain.setTargetAtTime(on ? 0.42 : 0, t, on ? 0.07 : 0.09);
     if (on) {
       wire.bands.forEach(function (b) { b.bp.frequency.setTargetAtTime(b.f * pitch, t, 0.05); });
       wire.lfo.frequency.setTargetAtTime(30 + 40 * Math.min(1, speed / 780), t, 0.05);
