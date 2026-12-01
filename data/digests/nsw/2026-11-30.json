@@ -1,0 +1,100 @@
+{
+ "items": [
+  {
+   "location_id": 13033,
+   "location_name": "Quarrymans Hotel",
+   "city": "Pyrmont",
+   "link": "https://pinballmap.com/map?by_location_id=13033",
+   "lat": -33.8710652,
+   "lon": 151.1949862,
+   "ids": {
+    "Foo Fighters (Pro) (Stern, 2023)": 3673,
+    "Star Wars (Pro) (Stern, 2017)": 2843
+   },
+   "kind": "removed",
+   "rank": 4,
+   "date": "2026-11-29",
+   "machines": [
+    "Foo Fighters (Pro) (Stern, 2023)",
+    "Star Wars (Pro) (Stern, 2017)"
+   ],
+   "by": [
+    "freddyvseddie"
+   ],
+   "flags": {}
+  },
+  {
+   "location_id": 12060,
+   "location_name": "Benny's Arcade",
+   "city": "Tweed Heads",
+   "link": "https://pinballmap.com/map?by_location_id=12060",
+   "lat": -28.1821475,
+   "lon": 153.5382143,
+   "ids": {
+    "Charlie's Angels (Gottlieb, 1978)": 1157,
+    "Stingray (Stern Electronics, 1977)": 1997,
+    "Disco Fever (Williams, 1978)": 1091
+   },
+   "kind": "condition",
+   "status": "amber",
+   "rank": 5,
+   "date": "2026-11-30",
+   "machine": "Charlie's Angels (Gottlieb, 1978)",
+   "comment": "Turned off currently",
+   "user": "bogandhi",
+   "by": [
+    "bogandhi"
+   ],
+   "flags": {}
+  },
+  {
+   "location_id": 12060,
+   "location_name": "Benny's Arcade",
+   "city": "Tweed Heads",
+   "link": "https://pinballmap.com/map?by_location_id=12060",
+   "lat": -28.1821475,
+   "lon": 153.5382143,
+   "ids": {
+    "Charlie's Angels (Gottlieb, 1978)": 1157,
+    "Stingray (Stern Electronics, 1977)": 1997,
+    "Disco Fever (Williams, 1978)": 1091
+   },
+   "kind": "condition",
+   "status": "amber",
+   "rank": 5,
+   "date": "2026-11-30",
+   "machine": "Stingray (Stern Electronics, 1977)",
+   "comment": "Currently turned off",
+   "user": "bogandhi",
+   "by": [
+    "bogandhi"
+   ],
+   "flags": {}
+  },
+  {
+   "location_id": 12060,
+   "location_name": "Benny's Arcade",
+   "city": "Tweed Heads",
+   "link": "https://pinballmap.com/map?by_location_id=12060",
+   "lat": -28.1821475,
+   "lon": 153.5382143,
+   "ids": {
+    "Charlie's Angels (Gottlieb, 1978)": 1157,
+    "Stingray (Stern Electronics, 1977)": 1997,
+    "Disco Fever (Williams, 1978)": 1091
+   },
+   "kind": "condition",
+   "status": "green",
+   "rank": 6,
+   "date": "2026-11-30",
+   "machine": "Disco Fever (Williams, 1978)",
+   "comment": "Accepting coins 2\u00d71 dollar coins per game\nWorks perfectly fine.",
+   "user": "bogandhi",
+   "by": [
+    "bogandhi"
+   ],
+   "flags": {}
+  }
+ ],
+ "confirmations": 0
+}
