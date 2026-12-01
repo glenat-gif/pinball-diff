@@ -345,7 +345,10 @@
         }
       }
       var end = c[c.length - 1], stop = new Path2D();
-      stop.moveTo(end[0] - WIRE, end[1]); stop.quadraticCurveTo(end[0] - WIRE, end[1] + 9, end[0], end[1] + 9); stop.quadraticCurveTo(end[0] + WIRE, end[1] + 9, end[0] + WIRE, end[1]);
+      // the wire ends open: each rail kicks outward, with a last tie just above
+      stop.moveTo(end[0] - WIRE, end[1]); stop.quadraticCurveTo(end[0] - WIRE, end[1] + 5, end[0] - WIRE - 4.5, end[1] + 7);
+      stop.moveTo(end[0] + WIRE, end[1]); stop.quadraticCurveTo(end[0] + WIRE, end[1] + 5, end[0] + WIRE + 4.5, end[1] + 7);
+      stop.moveTo(end[0] - WIRE * 1.25, end[1] - 10); stop.lineTo(end[0] + WIRE * 1.25, end[1] - 10);
       [a, b, stop].forEach(function (w) { g.save(); g.translate(3, 7); g.strokeStyle = "rgba(20,10,30,0.13)"; g.lineWidth = 2; g.stroke(w); g.restore(); });
       [a, b, ties, stop].forEach(function (w) { g.strokeStyle = "rgba(40,32,54,0.85)"; g.lineWidth = w === ties ? 1.8 : 2.2; g.stroke(w); });
       [a, b, ties, stop].forEach(function (w) { g.strokeStyle = "#eef2f5"; g.lineWidth = w === ties ? 0.7 : 1; g.stroke(w); });
