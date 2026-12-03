@@ -1,0 +1,26 @@
+{
+ "items": [
+  {
+   "location_id": 31093,
+   "location_name": "The Little Pub",
+   "city": "Adelaide",
+   "link": "https://pinballmap.com/map?by_location_id=31093",
+   "lat": -34.923205,
+   "lon": 138.5986354,
+   "ids": {
+    "Big Buck Hunter Pro (Stern, 2009)": 759
+   },
+   "kind": "new_venue",
+   "rank": 0,
+   "date": "2026-12-03",
+   "machines": [
+    "Big Buck Hunter Pro (Stern, 2009)"
+   ],
+   "by": [
+    "vomitlaunch33"
+   ],
+   "flags": {}
+  }
+ ],
+ "confirmations": 0
+}

@@ -1,0 +1,335 @@
+{
+ "items": [
+  {
+   "location_id": 31095,
+   "location_name": "Timezone Woden",
+   "city": "Phillip",
+   "link": "https://pinballmap.com/map?by_location_id=31095",
+   "lat": -35.3457518,
+   "lon": 149.0841565,
+   "ids": {
+    "The Uncanny X-Men (Pro) (Stern, 2024)": 4506
+   },
+   "kind": "new_venue",
+   "rank": 0,
+   "date": "2026-12-03",
+   "machines": [
+    "The Uncanny X-Men (Pro) (Stern, 2024)"
+   ],
+   "by": [
+    "ig247"
+   ],
+   "flags": {}
+  },
+  {
+   "location_id": 24111,
+   "location_name": "Murrumbateman Country Inn",
+   "city": "Murrumbateman",
+   "link": "https://pinballmap.com/map?by_location_id=24111",
+   "lat": -34.969152313534,
+   "lon": 149.02986875311,
+   "ids": {
+    "Avengers: Infinity Quest (Premium) (Stern, 2020)": 3269,
+    "Jurassic Park (Pro) (Stern, 2019)": 3167,
+    "Star Wars (Pro) (Stern, 2017)": 2843,
+    "Game of Thrones (Premium) (Stern, 2015)": 2527
+   },
+   "kind": "rotation",
+   "rank": 2.75,
+   "date": "2026-12-02",
+   "machines": [
+    "Avengers: Infinity Quest (Premium) (Stern, 2020)",
+    "Game of Thrones (Premium) (Stern, 2015)"
+   ],
+   "out": [
+    "Jurassic Park (Pro) (Stern, 2019)",
+    "Star Wars (Pro) (Stern, 2017)"
+   ],
+   "by": [
+    "ig247"
+   ],
+   "flags": {
+    "Avengers: Infinity Quest (Premium) (Stern, 2020)": [
+     "Premium"
+    ],
+    "Game of Thrones (Premium) (Stern, 2015)": [
+     "Premium"
+    ]
+   }
+  },
+  {
+   "location_id": 24542,
+   "location_name": "Chubb's Brookvale",
+   "city": "Brookvale",
+   "link": "https://pinballmap.com/map?by_location_id=24542",
+   "lat": -33.7624189,
+   "lon": 151.2731344,
+   "ids": {
+    "Metallica Remastered (Premium) (Stern, 2024)": 4514,
+    "John Wick (Premium) (Stern, 2024)": 3846
+   },
+   "kind": "rotation",
+   "rank": 2.85,
+   "date": "2026-12-02",
+   "machines": [
+    "Metallica Remastered (Premium) (Stern, 2024)"
+   ],
+   "out": [
+    "John Wick (Premium) (Stern, 2024)"
+   ],
+   "by": [
+    "j_coolstar"
+   ],
+   "flags": {
+    "Metallica Remastered (Premium) (Stern, 2024)": [
+     "Premium"
+    ]
+   }
+  },
+  {
+   "location_id": 17434,
+   "location_name": "The Alby",
+   "city": "Phillip",
+   "link": "https://pinballmap.com/map?by_location_id=17434",
+   "lat": -35.3440396,
+   "lon": 149.084894,
+   "ids": {
+    "Sonic the Hedgehog (CE) (Jersey Jack, 2026)": 4631,
+    "Guns N' Roses (SE) (Jersey Jack, 2020)": 3272
+   },
+   "kind": "rotation",
+   "rank": 2.85,
+   "date": "2026-12-02",
+   "machines": [
+    "Sonic the Hedgehog (CE) (Jersey Jack, 2026)"
+   ],
+   "out": [
+    "Guns N' Roses (SE) (Jersey Jack, 2020)"
+   ],
+   "by": [
+    "ig247"
+   ],
+   "flags": {
+    "Sonic the Hedgehog (CE) (Jersey Jack, 2026)": [
+     "Collector's Edition",
+     "New release"
+    ]
+   }
+  },
+  {
+   "location_id": 21380,
+   "location_name": "The Durham Castle Arms",
+   "city": "Kingston",
+   "link": "https://pinballmap.com/map?by_location_id=21380",
+   "lat": -35.3157956,
+   "lon": 149.1413808,
+   "ids": {
+    "Ghostbusters (Pro) (Stern, 2016)": 2569,
+    "Game of Thrones (Premium) (Stern, 2015)": 2527,
+    "Ghostbusters (Premium) (Stern, 2016)": 2570
+   },
+   "kind": "rotation",
+   "rank": 2.85,
+   "date": "2026-12-03",
+   "machines": [
+    "Ghostbusters (Premium) (Stern, 2016)"
+   ],
+   "out": [
+    "Game of Thrones (Premium) (Stern, 2015)"
+   ],
+   "by": [
+    "ig247"
+   ],
+   "flags": {
+    "Ghostbusters (Premium) (Stern, 2016)": [
+     "Premium"
+    ]
+   }
+  },
+  {
+   "location_id": 27966,
+   "location_name": "Willie's Wondercade",
+   "city": "St. Peters",
+   "link": "https://pinballmap.com/map?by_location_id=27966",
+   "lat": -33.9130646,
+   "lon": 151.1729108,
+   "ids": {
+    "Star Wars (Pro) (Stern, 2017)": 2843
+   },
+   "kind": "added",
+   "rank": 2.9,
+   "date": "2026-12-02",
+   "machines": [
+    "Star Wars (Pro) (Stern, 2017)"
+   ],
+   "by": [
+    "j_coolstar"
+   ],
+   "flags": {}
+  },
+  {
+   "location_id": 13033,
+   "location_name": "Quarrymans Hotel",
+   "city": "Pyrmont",
+   "link": "https://pinballmap.com/map?by_location_id=13033",
+   "lat": -33.8710652,
+   "lon": 151.1949862,
+   "ids": {
+    "Foo Fighters (Pro) (Stern, 2023)": 3673,
+    "Star Wars (Pro) (Stern, 2017)": 2843
+   },
+   "kind": "removed",
+   "rank": 4,
+   "date": "2026-11-29",
+   "machines": [
+    "Foo Fighters (Pro) (Stern, 2023)",
+    "Star Wars (Pro) (Stern, 2017)"
+   ],
+   "by": [
+    "freddyvseddie"
+   ],
+   "flags": {}
+  },
+  {
+   "location_id": 12060,
+   "location_name": "Benny's Arcade",
+   "city": "Tweed Heads",
+   "link": "https://pinballmap.com/map?by_location_id=12060",
+   "lat": -28.1821475,
+   "lon": 153.5382143,
+   "ids": {
+    "Charlie's Angels (Gottlieb, 1978)": 1157,
+    "Stingray (Stern Electronics, 1977)": 1997,
+    "Disco Fever (Williams, 1978)": 1091
+   },
+   "kind": "condition",
+   "status": "amber",
+   "rank": 5,
+   "date": "2026-11-30",
+   "machine": "Charlie's Angels (Gottlieb, 1978)",
+   "comment": "Turned off currently",
+   "user": "bogandhi",
+   "by": [
+    "bogandhi"
+   ],
+   "flags": {}
+  },
+  {
+   "location_id": 12060,
+   "location_name": "Benny's Arcade",
+   "city": "Tweed Heads",
+   "link": "https://pinballmap.com/map?by_location_id=12060",
+   "lat": -28.1821475,
+   "lon": 153.5382143,
+   "ids": {
+    "Charlie's Angels (Gottlieb, 1978)": 1157,
+    "Stingray (Stern Electronics, 1977)": 1997,
+    "Disco Fever (Williams, 1978)": 1091
+   },
+   "kind": "condition",
+   "status": "amber",
+   "rank": 5,
+   "date": "2026-11-30",
+   "machine": "Stingray (Stern Electronics, 1977)",
+   "comment": "Currently turned off",
+   "user": "bogandhi",
+   "by": [
+    "bogandhi"
+   ],
+   "flags": {}
+  },
+  {
+   "location_id": 21583,
+   "location_name": "Zone Bowling Top Ryde",
+   "city": "Putney",
+   "link": "https://pinballmap.com/map?by_location_id=21583",
+   "lat": -33.812654190029,
+   "lon": 151.105946809372,
+   "ids": {
+    "Avengers: Infinity Quest (Pro) (Stern, 2020)": 3267,
+    "The Mandalorian (Pro) (Stern, 2021)": 3288
+   },
+   "kind": "condition",
+   "status": "amber",
+   "rank": 5,
+   "date": "2026-12-02",
+   "machine": "Avengers: Infinity Quest (Pro) (Stern, 2020)",
+   "comment": "Machines is still there but there are some issues with it. Main issue being the up left flip rests in an unnatural spot which essentially blocks the up post left snd tower magnet. Also think the Dr strange motor is stuck or not functioning. \nThere is also a weird glitch where the score will gradually going up before you even pull the plunge. you can sit there pressing the flipper buttons and watch the score go up slowly and get yourself a replay without even plunging\u2026 but there isn\u2019t any fun in that\u2026",
+   "user": "yauyauyau",
+   "by": [
+    "yauyauyau"
+   ],
+   "flags": {}
+  },
+  {
+   "location_id": 21583,
+   "location_name": "Zone Bowling Top Ryde",
+   "city": "Putney",
+   "link": "https://pinballmap.com/map?by_location_id=21583",
+   "lat": -33.812654190029,
+   "lon": 151.105946809372,
+   "ids": {
+    "Avengers: Infinity Quest (Pro) (Stern, 2020)": 3267,
+    "The Mandalorian (Pro) (Stern, 2021)": 3288
+   },
+   "kind": "condition",
+   "status": "amber",
+   "rank": 5,
+   "date": "2026-12-02",
+   "machine": "The Mandalorian (Pro) (Stern, 2021)",
+   "comment": "Machine is there, set to 3 balls. \nPlays reasonable well but there is a flipper missing up at the top right. which makes making any play up on the upper right playfield impossible.",
+   "user": "yauyauyau",
+   "by": [
+    "yauyauyau"
+   ],
+   "flags": {}
+  },
+  {
+   "location_id": 12060,
+   "location_name": "Benny's Arcade",
+   "city": "Tweed Heads",
+   "link": "https://pinballmap.com/map?by_location_id=12060",
+   "lat": -28.1821475,
+   "lon": 153.5382143,
+   "ids": {
+    "Charlie's Angels (Gottlieb, 1978)": 1157,
+    "Stingray (Stern Electronics, 1977)": 1997,
+    "Disco Fever (Williams, 1978)": 1091
+   },
+   "kind": "condition",
+   "status": "green",
+   "rank": 6,
+   "date": "2026-11-30",
+   "machine": "Disco Fever (Williams, 1978)",
+   "comment": "Accepting coins 2\u00d71 dollar coins per game\nWorks perfectly fine.",
+   "user": "bogandhi",
+   "by": [
+    "bogandhi"
+   ],
+   "flags": {}
+  },
+  {
+   "location_id": 13671,
+   "location_name": "Timezone Haymarket",
+   "city": "Haymarket",
+   "link": "https://pinballmap.com/map?by_location_id=13671",
+   "lat": -33.8799521,
+   "lon": 151.2034355,
+   "ids": {
+    "Dungeons & Dragons: The Tyrant's Eye (Pro) (Stern, 2025)": 4516
+   },
+   "kind": "condition",
+   "status": "green",
+   "rank": 6,
+   "date": "2026-12-02",
+   "machine": "Dungeons & Dragons: The Tyrant's Eye (Pro) (Stern, 2025)",
+   "comment": "Game is in working order and is registered",
+   "user": "j_coolstar",
+   "by": [
+    "j_coolstar"
+   ],
+   "flags": {}
+  }
+ ],
+ "confirmations": 1
+}
