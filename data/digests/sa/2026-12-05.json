@@ -1,0 +1,72 @@
+{
+ "items": [
+  {
+   "location_id": 31093,
+   "location_name": "The Little Pub",
+   "city": "Adelaide",
+   "link": "https://pinballmap.com/map?by_location_id=31093",
+   "lat": -34.923205,
+   "lon": 138.5986354,
+   "ids": {
+    "Big Buck Hunter Pro (Stern, 2009)": 759
+   },
+   "kind": "new_venue",
+   "rank": 0,
+   "date": "2026-12-03",
+   "machines": [
+    "Big Buck Hunter Pro (Stern, 2009)"
+   ],
+   "by": [
+    "vomitlaunch33"
+   ],
+   "flags": {}
+  },
+  {
+   "location_id": 19099,
+   "location_name": "The Suburban Brew",
+   "city": "Goodwood",
+   "link": "https://pinballmap.com/map?by_location_id=19099",
+   "lat": -34.9493054,
+   "lon": 138.5891572,
+   "ids": {
+    "Teenage Mutant Ninja Turtles (Pro) (Stern, 2020)": 3255,
+    "Pulp Fiction (SE) (Chicago Gaming, 2023)": 3680
+   },
+   "kind": "condition",
+   "status": "note",
+   "rank": 6,
+   "date": "2026-12-05",
+   "machine": "Teenage Mutant Ninja Turtles (Pro) (Stern, 2020)",
+   "comment": "The best Turtles I\u2019ve played",
+   "user": "thextinct",
+   "by": [
+    "thextinct"
+   ],
+   "flags": {}
+  },
+  {
+   "location_id": 19099,
+   "location_name": "The Suburban Brew",
+   "city": "Goodwood",
+   "link": "https://pinballmap.com/map?by_location_id=19099",
+   "lat": -34.9493054,
+   "lon": 138.5891572,
+   "ids": {
+    "Teenage Mutant Ninja Turtles (Pro) (Stern, 2020)": 3255,
+    "Pulp Fiction (SE) (Chicago Gaming, 2023)": 3680
+   },
+   "kind": "condition",
+   "status": "note",
+   "rank": 6,
+   "date": "2026-12-05",
+   "machine": "Pulp Fiction (SE) (Chicago Gaming, 2023)",
+   "comment": "ONLY COST $1, I LOVE YOU PINBALLERS",
+   "user": "thextinct",
+   "by": [
+    "thextinct"
+   ],
+   "flags": {}
+  }
+ ],
+ "confirmations": 0
+}

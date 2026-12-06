@@ -1,0 +1,51 @@
+{
+ "items": [
+  {
+   "location_id": 31110,
+   "location_name": "Piggy Food Co",
+   "city": "North Fremantle",
+   "link": "https://pinballmap.com/map?by_location_id=31110",
+   "lat": -32.0357537,
+   "lon": 115.7531889,
+   "ids": {
+    "Bram Stoker's Dracula (Williams, 1993)": 659
+   },
+   "kind": "new_venue",
+   "rank": 0,
+   "date": "2026-12-05",
+   "machines": [
+    "Bram Stoker's Dracula (Williams, 1993)"
+   ],
+   "by": [
+    "budgieinwa"
+   ],
+   "flags": {}
+  },
+  {
+   "location_id": 23626,
+   "location_name": "Super Bowl Melville",
+   "city": "Melville",
+   "link": "https://pinballmap.com/map?by_location_id=23626",
+   "lat": -32.047607,
+   "lon": 115.7945086,
+   "ids": {
+    "Avatar (Stern, 2010)": 873,
+    "Spider-Man (Vault Edition) (Stern, 2016)": 2565
+   },
+   "kind": "rotation",
+   "rank": 2.9,
+   "date": "2026-11-30",
+   "machines": [
+    "Spider-Man (Vault Edition) (Stern, 2016)"
+   ],
+   "out": [
+    "Avatar (Stern, 2010)"
+   ],
+   "by": [
+    "budgieinwa"
+   ],
+   "flags": {}
+  }
+ ],
+ "confirmations": 0
+}
