@@ -1,0 +1,183 @@
+{
+ "items": [
+  {
+   "location_id": 23311,
+   "location_name": "Laserquest Geelong",
+   "city": "Geelong",
+   "link": "https://pinballmap.com/map?by_location_id=23311",
+   "lat": -38.147334,
+   "lon": 144.3617659,
+   "ids": {
+    "Star Wars: Fall of the Empire (Premium) (Stern, 2025)": 4548,
+    "Godzilla (Pro) (Stern, 2021)": 3415,
+    "Godzilla (Premium) (Stern, 2021)": 3416,
+    "John Wick (Premium) (Stern, 2024)": 3846,
+    "The Munsters (LE) (Stern, 2019)": 3101,
+    "Venom (Pro) (Stern, 2023)": 3738
+   },
+   "kind": "swap",
+   "rank": 1.95,
+   "date": "2026-12-03",
+   "out": "Godzilla (Pro) (Stern, 2021)",
+   "in": "Godzilla (Premium) (Stern, 2021)",
+   "by": [
+    "DriZZ37"
+   ],
+   "flags": {
+    "Godzilla (Premium) (Stern, 2021)": [
+     "Premium"
+    ]
+   }
+  },
+  {
+   "location_id": 23311,
+   "location_name": "Laserquest Geelong",
+   "city": "Geelong",
+   "link": "https://pinballmap.com/map?by_location_id=23311",
+   "lat": -38.147334,
+   "lon": 144.3617659,
+   "ids": {
+    "Star Wars: Fall of the Empire (Premium) (Stern, 2025)": 4548,
+    "Godzilla (Pro) (Stern, 2021)": 3415,
+    "Godzilla (Premium) (Stern, 2021)": 3416,
+    "John Wick (Premium) (Stern, 2024)": 3846,
+    "The Munsters (LE) (Stern, 2019)": 3101,
+    "Venom (Pro) (Stern, 2023)": 3738
+   },
+   "kind": "rotation",
+   "rank": 2.85,
+   "date": "2026-12-03",
+   "machines": [
+    "Star Wars: Fall of the Empire (Premium) (Stern, 2025)"
+   ],
+   "out": [
+    "John Wick (Premium) (Stern, 2024)",
+    "The Munsters (LE) (Stern, 2019)",
+    "Venom (Pro) (Stern, 2023)"
+   ],
+   "by": [
+    "DriZZ37"
+   ],
+   "flags": {
+    "Star Wars: Fall of the Empire (Premium) (Stern, 2025)": [
+     "Premium",
+     "New release"
+    ]
+   }
+  },
+  {
+   "location_id": 15098,
+   "location_name": "The Saloon Barcade",
+   "city": "Edithvale",
+   "link": "https://pinballmap.com/map?by_location_id=15098",
+   "lat": -38.038973,
+   "lon": 145.1085091,
+   "ids": {
+    "Fallout (Pro) (Stern, 2026)": 4703
+   },
+   "kind": "added",
+   "rank": 2.85,
+   "date": "2026-12-03",
+   "machines": [
+    "Fallout (Pro) (Stern, 2026)"
+   ],
+   "by": [
+    "gommy"
+   ],
+   "flags": {
+    "Fallout (Pro) (Stern, 2026)": [
+     "New release"
+    ]
+   }
+  },
+  {
+   "location_id": 26364,
+   "location_name": "Techzone Geelong",
+   "city": "Geelong",
+   "link": "https://pinballmap.com/map?by_location_id=26364",
+   "lat": -38.148353,
+   "lon": 144.363464,
+   "ids": {
+    "Dungeons & Dragons: The Tyrant's Eye (LE) (Stern, 2025)": 4518,
+    "JAWS (Pro) (Stern, 2024)": 3799
+   },
+   "kind": "removed",
+   "rank": 4,
+   "date": "2026-12-03",
+   "machines": [
+    "Dungeons & Dragons: The Tyrant's Eye (LE) (Stern, 2025)",
+    "JAWS (Pro) (Stern, 2024)"
+   ],
+   "by": [
+    "DriZZ37"
+   ],
+   "flags": {}
+  },
+  {
+   "location_id": 18887,
+   "location_name": "The Pinball Parlour",
+   "city": "Campbellfield",
+   "link": "https://pinballmap.com/map?by_location_id=18887",
+   "lat": -37.6668223,
+   "lon": 144.9558168,
+   "ids": {
+    "Star Wars (Premium) (Stern, 2017)": 2844
+   },
+   "kind": "removed",
+   "rank": 4,
+   "date": "2026-12-06",
+   "machines": [
+    "Star Wars (Premium) (Stern, 2017)"
+   ],
+   "by": [
+    "trd"
+   ],
+   "flags": {}
+  },
+  {
+   "location_id": 22381,
+   "location_name": "Timezone Epping",
+   "city": "Epping",
+   "link": "https://pinballmap.com/map?by_location_id=22381",
+   "lat": -37.652301,
+   "lon": 145.0201005,
+   "ids": {
+    "Iron Maiden: Legacy of the Beast (Pro) (Stern, 2018)": 2923
+   },
+   "kind": "condition",
+   "status": "amber",
+   "rank": 5,
+   "date": "2026-12-03",
+   "machine": "Iron Maiden: Legacy of the Beast (Pro) (Stern, 2018)",
+   "comment": "Out of order",
+   "user": "Suave",
+   "by": [
+    "Suave"
+   ],
+   "flags": {}
+  },
+  {
+   "location_id": 30070,
+   "location_name": "Black Jacks Cafe De Wheels",
+   "city": "Albury",
+   "link": "https://pinballmap.com/map?by_location_id=30070",
+   "lat": -36.0817736,
+   "lon": 146.9171317,
+   "ids": {
+    "Devil Riders (Zaccaria, 1984)": 841
+   },
+   "kind": "condition",
+   "status": "green",
+   "rank": 6,
+   "date": "2026-12-04",
+   "machine": "Devil Riders (Zaccaria, 1984)",
+   "comment": "Machine not playable, left flipper unusable. Manager said they were trying to get it fixed and a coin mech installed by 2027, but not guaranteed. Outside of the flipper, seemed to be in pretty good condition and cafe staff were really nice",
+   "user": "tashando",
+   "by": [
+    "tashando"
+   ],
+   "flags": {}
+  }
+ ],
+ "confirmations": 0
+}
