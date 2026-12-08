@@ -1,13 +1,13 @@
 {
- "fetched": "2026-12-07",
+ "fetched": "2026-12-08",
  "report": [
   {
    "query": {
     "country": "Australia"
    },
    "type": "Tournament",
-   "total_results": 109,
-   "rows": 109,
+   "total_results": 115,
+   "rows": 115,
    "keys": [
     "search_filter",
     "total_results",
@@ -15,7 +15,7 @@
    ],
    "error": null,
    "dropped": {
-    "private": 4,
+    "private": 5,
     "country": 0,
     "no_date": 0
    }
@@ -1344,7 +1344,7 @@
   },
   {
    "id": "125499",
-   "name": "Illawarra Frenzy 040127",
+   "name": "Illawarra Frenzy 030127",
    "event": "",
    "type": "Tournament",
    "start": "2027-01-03",
@@ -1470,7 +1470,7 @@
   },
   {
    "id": "125273",
-   "name": "Pinducation \"On Ice\" 2026 @ THE ICE ARENA # 1",
+   "name": "Pinducation \"On Ice\" 2027 @ THE ICE ARENA # 1",
    "event": "",
    "type": "Tournament",
    "start": "2027-01-06",
@@ -1826,6 +1826,27 @@
    "photo": ""
   },
   {
+   "id": "125727",
+   "name": "SCP @ Slipstream Brewing Social House",
+   "event": "",
+   "type": "Tournament",
+   "start": "2027-01-21",
+   "end": "2027-01-21",
+   "venue": "",
+   "city": "Birtinya",
+   "state": "QLD",
+   "lat": -26.739,
+   "lon": 153.1173,
+   "zone": "qld",
+   "website": "https://www.facebook.com/groups/1968161230227326",
+   "director": "Tristan Ford",
+   "format": "Flip Frenzy",
+   "ranking": "MAIN",
+   "women": false,
+   "link": "https://www.ifpapinball.com/tournaments/view.php?t=125727",
+   "photo": ""
+  },
+  {
    "id": "125340",
    "name": "Stern Army FALLOUT LAUNCH @ Little Bang Brewing #1",
    "event": "Launch Party",
@@ -2099,6 +2120,27 @@
    "photo": ""
   },
   {
+   "id": "125728",
+   "name": "SCP @ Slipstream Brewing Social House",
+   "event": "",
+   "type": "Tournament",
+   "start": "2027-01-28",
+   "end": "2027-01-28",
+   "venue": "",
+   "city": "Birtinya",
+   "state": "QLD",
+   "lat": -26.739,
+   "lon": 153.1173,
+   "zone": "qld",
+   "website": "https://www.facebook.com/groups/1968161230227326",
+   "director": "Tristan Ford",
+   "format": "Flip Frenzy",
+   "ranking": "MAIN",
+   "women": false,
+   "link": "https://www.ifpapinball.com/tournaments/view.php?t=125728",
+   "photo": ""
+  },
+  {
    "id": "123999",
    "name": "Drain Your Balls to the Max!",
    "event": "",
@@ -2225,6 +2267,27 @@
    "photo": ""
   },
   {
+   "id": "125729",
+   "name": "SCP @ Slipstream Brewing Social House",
+   "event": "",
+   "type": "Tournament",
+   "start": "2027-02-04",
+   "end": "2027-02-04",
+   "venue": "",
+   "city": "Birtinya",
+   "state": "QLD",
+   "lat": -26.739,
+   "lon": 153.1173,
+   "zone": "qld",
+   "website": "https://www.facebook.com/groups/1968161230227326",
+   "director": "Tristan Ford",
+   "format": "Flip Frenzy",
+   "ranking": "MAIN",
+   "women": false,
+   "link": "https://www.ifpapinball.com/tournaments/view.php?t=125729",
+   "photo": ""
+  },
+  {
    "id": "124004",
    "name": "Drain Your Balls to the Max!",
    "event": "",
@@ -2264,6 +2327,48 @@
    "ranking": "WOMEN",
    "women": true,
    "link": "https://www.ifpapinball.com/tournaments/view.php?t=121056",
+   "photo": ""
+  },
+  {
+   "id": "122455",
+   "name": "IFPA NSW State Championship",
+   "event": "",
+   "type": "Tournament",
+   "start": "2027-02-06",
+   "end": "2027-02-06",
+   "venue": "",
+   "city": "Wollongong",
+   "state": "NSW",
+   "lat": -34.4346,
+   "lon": 150.8958,
+   "zone": "nsw",
+   "website": "https://www.aussiearcade.com/topic/98594-ifpa-acs-womens-acs-state-championships-2025-26/",
+   "director": "GEE",
+   "format": "Single Elimination",
+   "ranking": "MAIN",
+   "women": false,
+   "link": "https://www.ifpapinball.com/tournaments/view.php?t=122455",
+   "photo": ""
+  },
+  {
+   "id": "121058",
+   "name": "IFPA QLD State Championship",
+   "event": "",
+   "type": "Tournament",
+   "start": "2027-02-06",
+   "end": "2027-02-06",
+   "venue": "",
+   "city": "Brisbane",
+   "state": "QLD",
+   "lat": -27.5313,
+   "lon": 153.0285,
+   "zone": "qld",
+   "website": "https://www.aussiearcade.com/topic/98594-ifpa-australian-championship-series-womens-acs-state-championships-2025-26/",
+   "director": "Jason Lambert",
+   "format": "Single Elimination",
+   "ranking": "MAIN",
+   "women": false,
+   "link": "https://www.ifpapinball.com/tournaments/view.php?t=121058",
    "photo": ""
   }
  ]
