@@ -1,0 +1,282 @@
+{
+ "items": [
+  {
+   "location_id": 31102,
+   "location_name": "Holiday Haven Shoalhaven Heads",
+   "city": "Shoalhaven Heads",
+   "link": "https://pinballmap.com/map?by_location_id=31102",
+   "lat": -34.8523242,
+   "lon": 150.7460084,
+   "ids": {
+    "Star Wars (Pro) (Stern, 2017)": 2843
+   },
+   "kind": "new_venue",
+   "rank": 0,
+   "date": "2026-12-05",
+   "machines": [
+    "Star Wars (Pro) (Stern, 2017)"
+   ],
+   "by": [
+    "jimmyp_oz"
+   ],
+   "flags": {}
+  },
+  {
+   "location_id": 31167,
+   "location_name": "Pin Palace Revesby",
+   "city": "Revesby",
+   "link": "https://pinballmap.com/map?by_location_id=31167",
+   "lat": -33.9532588,
+   "lon": 151.0139422,
+   "ids": {
+    "Game of Thrones (Pro) (Stern, 2015)": 2441
+   },
+   "kind": "new_venue",
+   "rank": 0,
+   "date": "2026-12-09",
+   "machines": [
+    "Game of Thrones (Pro) (Stern, 2015)"
+   ],
+   "by": [
+    "jaytees"
+   ],
+   "flags": {}
+  },
+  {
+   "location_id": 31168,
+   "location_name": "Rogues Sports Bar",
+   "city": "Revesby",
+   "link": "https://pinballmap.com/map?by_location_id=31168",
+   "lat": -33.953347862213,
+   "lon": 151.013952065772,
+   "ids": {
+    "The Mandalorian (Pro) (Stern, 2021)": 3288,
+    "Aerosmith (Pro) (Stern, 2017)": 2771
+   },
+   "kind": "new_venue",
+   "rank": 0,
+   "date": "2026-12-09",
+   "machines": [
+    "The Mandalorian (Pro) (Stern, 2021)",
+    "Aerosmith (Pro) (Stern, 2017)"
+   ],
+   "by": [
+    "jaytees"
+   ],
+   "flags": {}
+  },
+  {
+   "location_id": 31095,
+   "location_name": "Timezone Woden",
+   "city": "Phillip",
+   "link": "https://pinballmap.com/map?by_location_id=31095",
+   "lat": -35.3457518,
+   "lon": 149.0841565,
+   "ids": {
+    "The Uncanny X-Men (Pro) (Stern, 2024)": 4506
+   },
+   "kind": "new_venue",
+   "rank": 0,
+   "date": "2026-12-03",
+   "machines": [
+    "The Uncanny X-Men (Pro) (Stern, 2024)"
+   ],
+   "by": [
+    "ig247"
+   ],
+   "flags": {}
+  },
+  {
+   "location_id": 21380,
+   "location_name": "The Durham Castle Arms",
+   "city": "Kingston",
+   "link": "https://pinballmap.com/map?by_location_id=21380",
+   "lat": -35.3157956,
+   "lon": 149.1413808,
+   "ids": {
+    "Ghostbusters (Pro) (Stern, 2016)": 2569,
+    "Game of Thrones (Premium) (Stern, 2015)": 2527,
+    "Ghostbusters (Premium) (Stern, 2016)": 2570
+   },
+   "kind": "rotation",
+   "rank": 2.85,
+   "date": "2026-12-03",
+   "machines": [
+    "Ghostbusters (Premium) (Stern, 2016)"
+   ],
+   "out": [
+    "Game of Thrones (Premium) (Stern, 2015)"
+   ],
+   "by": [
+    "ig247"
+   ],
+   "flags": {
+    "Ghostbusters (Premium) (Stern, 2016)": [
+     "Premium"
+    ]
+   }
+  },
+  {
+   "location_id": 13671,
+   "location_name": "Timezone Haymarket",
+   "city": "Haymarket",
+   "link": "https://pinballmap.com/map?by_location_id=13671",
+   "lat": -33.8799521,
+   "lon": 151.2034355,
+   "ids": {
+    "Pok\u00e9mon (Pro) (Stern, 2026)": 4615
+   },
+   "kind": "added",
+   "rank": 2.85,
+   "date": "2026-12-06",
+   "machines": [
+    "Pok\u00e9mon (Pro) (Stern, 2026)"
+   ],
+   "by": [
+    "j_coolstar"
+   ],
+   "flags": {
+    "Pok\u00e9mon (Pro) (Stern, 2026)": [
+     "New release"
+    ]
+   }
+  },
+  {
+   "location_id": 27966,
+   "location_name": "Willie's Wondercade",
+   "city": "St. Peters",
+   "link": "https://pinballmap.com/map?by_location_id=27966",
+   "lat": -33.9130646,
+   "lon": 151.1729108,
+   "ids": {
+    "Fallout (Pro) (Stern, 2026)": 4703
+   },
+   "kind": "added",
+   "rank": 2.85,
+   "date": "2026-12-05",
+   "machines": [
+    "Fallout (Pro) (Stern, 2026)"
+   ],
+   "by": [
+    "ig247"
+   ],
+   "flags": {
+    "Fallout (Pro) (Stern, 2026)": [
+     "New release"
+    ]
+   }
+  },
+  {
+   "location_id": 29663,
+   "location_name": "Modus Brewing",
+   "city": "Mona Vale",
+   "link": "https://pinballmap.com/map?by_location_id=29663",
+   "lat": -33.6758248,
+   "lon": 151.3062509,
+   "ids": {
+    "Kiss (Stern, 2015)": 2353,
+    "James Bond 007 (Pro) (Stern, 2022)": 3640
+   },
+   "kind": "rotation",
+   "rank": 2.9,
+   "date": "2026-12-05",
+   "machines": [
+    "Kiss (Stern, 2015)"
+   ],
+   "out": [
+    "James Bond 007 (Pro) (Stern, 2022)"
+   ],
+   "by": [
+    "ig247"
+   ],
+   "flags": {}
+  },
+  {
+   "location_id": 23937,
+   "location_name": "Ampol Marulan",
+   "city": "Marulan",
+   "link": "https://pinballmap.com/map?by_location_id=23937",
+   "lat": -34.7155836,
+   "lon": 149.9997661,
+   "ids": {
+    "Black Knight 2000 (Williams, 1989)": 655
+   },
+   "kind": "removed",
+   "rank": 4,
+   "date": "2026-12-06",
+   "machines": [
+    "Black Knight 2000 (Williams, 1989)"
+   ],
+   "by": [
+    "ig247"
+   ],
+   "flags": {}
+  },
+  {
+   "location_id": 22273,
+   "location_name": "Belrose Hotel",
+   "city": "Belrose",
+   "link": "https://pinballmap.com/map?by_location_id=22273",
+   "lat": -33.7332629,
+   "lon": 151.2196244,
+   "ids": {
+    "Lord of the Rings (Stern, 2003)": 662
+   },
+   "kind": "removed",
+   "rank": 4,
+   "date": "2026-12-08",
+   "machines": [
+    "Lord of the Rings (Stern, 2003)"
+   ],
+   "by": [
+    "Govu5"
+   ],
+   "flags": {}
+  },
+  {
+   "location_id": 26496,
+   "location_name": "Royal Albert Hotel",
+   "city": "Surry Hills",
+   "link": "https://pinballmap.com/map?by_location_id=26496",
+   "lat": -33.8812122,
+   "lon": 151.211022,
+   "ids": {
+    "James Bond 007 (Premium) (Stern, 2022)": 3641
+   },
+   "kind": "removed",
+   "rank": 4,
+   "date": "2026-12-06",
+   "machines": [
+    "James Bond 007 (Premium) (Stern, 2022)"
+   ],
+   "by": [
+    "ddbpinball"
+   ],
+   "flags": {}
+  },
+  {
+   "location_id": 29663,
+   "location_name": "Modus Brewing",
+   "city": "Mona Vale",
+   "link": "https://pinballmap.com/map?by_location_id=29663",
+   "lat": -33.6758248,
+   "lon": 151.3062509,
+   "ids": {
+    "Kiss (Stern, 2015)": 2353,
+    "James Bond 007 (Pro) (Stern, 2022)": 3640
+   },
+   "kind": "condition",
+   "status": "note",
+   "rank": 6,
+   "date": "2026-12-05",
+   "machine": "Kiss (Stern, 2015)",
+   "comment": "$3 = 1 credit.\n$6 = 3 credits.",
+   "user": "ig247",
+   "by": [
+    "ig247"
+   ],
+   "flags": {}
+  }
+ ],
+ "confirmations": 3
+}
