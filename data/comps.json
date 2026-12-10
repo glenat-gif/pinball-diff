@@ -6,8 +6,8 @@
     "country": "Australia"
    },
    "type": "Tournament",
-   "total_results": 111,
-   "rows": 111,
+   "total_results": 110,
+   "rows": 110,
    "keys": [
     "search_filter",
     "total_results",
@@ -1046,27 +1046,6 @@
    "ranking": "MAIN",
    "women": false,
    "link": "https://www.ifpapinball.com/tournaments/view.php?t=123504",
-   "photo": ""
-  },
-  {
-   "id": "120129",
-   "name": "FLOP - New Years Tournament",
-   "event": "",
-   "type": "Tournament",
-   "start": "2026-12-31",
-   "end": "2026-12-31",
-   "venue": "",
-   "city": "Adelaide",
-   "state": "SA",
-   "lat": -35.2311,
-   "lon": 138.4759,
-   "zone": "sa",
-   "website": "https://www.facebook.com/floppinball",
-   "director": "Jan Saurbrey",
-   "format": "Match Play",
-   "ranking": "MAIN",
-   "women": false,
-   "link": "https://www.ifpapinball.com/tournaments/view.php?t=120129",
    "photo": ""
   },
   {
