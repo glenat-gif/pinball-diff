@@ -23,6 +23,7 @@ from .config import ROOT, SITE
 
 DIST = ROOT / "dist"
 CSS_VERSION = __import__("hashlib").sha1((ROOT / "static" / "style.css").read_bytes()).hexdigest()[:8]
+LAP_VERSION = __import__("hashlib").sha1(b"".join((ROOT / "static" / f).read_bytes() for f in ("lap.js", "lap-ui.js"))).hexdigest()[:8]
 TABLE_VERSION = __import__("hashlib").sha1(b"".join((ROOT / "static" / f).read_bytes() for f in ("table.js", "table-ui.js"))).hexdigest()[:8]
 e = html.escape
 FONTS = ("https://fonts.googleapis.com/css2?family=Doto:wght@900"
@@ -1307,6 +1308,22 @@ def play_page():
                 current="play")
 
 
+def lap_page():
+    """The second table, The Big Lap, at an address nothing links to while it is being tried out."""
+    body = ('<div class="pin" id="pin"></div>'
+            '<p class="keys"><b>Flippers</b> left and right arrows, Z and /, or the shift keys. The left button also works the third flipper, up top. '
+            '<b>Launch</b> hold space, then let go. On a phone, press the left or right side of the table. Hold and let go to launch.</p>'
+            '<p class="muted">Drive to light the roadhouse, and each roadhouse starts a job in the next state: eight stops, then the Big Lap. '
+            'Bash the crate open and lock two balls for Unboxing Multiball. An arrow\'s colour says what its shot is worth: '
+            'red is a jackpot, green a lock, gold the lap.</p>'
+            f'<script src="{u("/lap.js")}?v={LAP_VERSION}"></script>'
+            f'<script src="{u("/lap-ui.js")}?v={LAP_VERSION}"></script>')
+    html_ = page("The Big Lap", body, path="/play/lap/", description="A pinball table: a lap of Australia on Highway One.",
+                 box_extra='<p class="wordmark">The Big Lap</p><p class="lede">A lap of Australia on Highway One. Three flippers, three balls. Your best score stays in this browser.</p>',
+                 current="play")
+    return html_.replace("<head>", '<head>\n<meta name="robots" content="noindex">', 1)
+
+
 def moved(to):
     """A page that has moved: sends people on, and tells search engines to forget the old address."""
     return (f'<!doctype html>\n<html lang="en-AU">\n<head>\n<meta charset="utf-8">\n<meta name="robots" content="noindex">\n'
@@ -1692,7 +1709,9 @@ def build(on=None):
     write("/play/", play_page())
     write("/play/new/", moved("/play/"))
     PAGES.pop("/play/new/", None)        # where the table was tried out; kept so that address still lands somewhere
-    for name in ("table.js", "table-ui.js"):
+    write("/play/lap/", lap_page())
+    PAGES.pop("/play/lap/", None)        # not in the sitemap: nothing links to it yet
+    for name in ("table.js", "table-ui.js", "lap.js", "lap-ui.js"):
         shutil.copy(ROOT / "static" / name, DIST / name)
     write("/feed.xml", feed(dates))
     write("/sitemap.xml", sitemap(on))

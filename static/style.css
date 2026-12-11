@@ -94,6 +94,10 @@ a:hover { text-decoration-thickness: 2px; }
 }
 .pin-zone { touch-action: manipulation; }
 .pin.live .pin-zone { touch-action: none; }
+.lap-strip { display: flex; justify-content: space-between; gap: 0.6rem; margin-top: 0.35rem; font-size: 0.86em; white-space: nowrap; opacity: 0.9; }
+.lap-strip span { overflow: hidden; text-overflow: clip; }
+.lap-bar { height: 3px; margin-top: 0.3rem; border-radius: 2px; background: rgba(255, 122, 26, 0.18); overflow: hidden; }
+.lap-bar i { display: block; height: 100%; width: 0; background: var(--plasma); box-shadow: 0 0 6px var(--glow); }
 /* The cabinet is a plain block behind the canvas; the canvas is wider, so the ramps can hang out over the page. */
 .pin-back { position: absolute; top: 0; bottom: 0; background: #0b0810; border-radius: 0 0 16px 16px; box-shadow: 0 2px 0 #3a2a22, 0 14px 34px rgba(0, 0, 0, 0.4); }
 .pin-table { display: block; position: relative; cursor: pointer; }

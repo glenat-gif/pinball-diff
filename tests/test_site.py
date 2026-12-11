@@ -556,6 +556,18 @@ class MachineTests(Built):
         self.assertNotIn("matter", play.lower())
         self.assertIn('href="/play/"', (dist / "index.html").read_text())
 
+    def test_the_second_table_is_built_but_stays_out_of_sight(self):
+        dist = site.build(on=ON)
+        lap = (dist / "play" / "lap" / "index.html").read_text()
+        self.assertIn('<div class="pin" id="pin">', lap)
+        self.assertIn('<meta name="robots" content="noindex">', lap)
+        for name in ("lap.js", "lap-ui.js"):
+            self.assertIn(f'src="/{name}?v=', lap)
+            self.assertTrue((dist / name).exists())
+        self.assertNotIn("/play/lap/", (dist / "sitemap.xml").read_text())      # nothing points at it yet
+        self.assertNotIn("/play/lap/", (dist / "index.html").read_text())
+        self.assertNotIn("lap.js", (dist / "play" / "index.html").read_text())  # the first table is untouched
+
     def test_the_address_the_table_was_tried_at_sends_people_on(self):
         dist = site.build(on=ON)
         old = (dist / "play" / "new" / "index.html").read_text()
