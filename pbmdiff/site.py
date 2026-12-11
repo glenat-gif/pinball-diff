@@ -981,8 +981,10 @@ def issue_page(iss):
                  f'{render.join(e(short(z["label"])) for z in quiet)}.</p>')
     dmd = display(n, plural(n, "change"), render.short_span(iss["since"], iss["until"]),
                   [attract_line(i, z["zone"]) for z, items, _ in active for i in items])
-    return page(render.long_day(iss["date"]), body, path=f"/issues/{iss['date']}/", structured=issue_ld(iss),
-                description=f"{SITE['name']} for {render.long_day(iss['date'])}.", box_extra=box, current="issues", dmd=dmd)
+    html_ = page(render.long_day(iss["date"]), body, path=f"/issues/{iss['date']}/", structured=issue_ld(iss),
+                 description=f"{SITE['name']} for {render.long_day(iss['date'])}.", box_extra=box, current="issues", dmd=dmd)
+    twin = f'<link rel="alternate" type="text/markdown" href="{u("/issues/" + iss["date"] + ".md")}">'
+    return html_.replace("</head>", twin + "\n</head>", 1)
 
 
 def issues_page(dates):
@@ -1566,7 +1568,22 @@ Sitemap: SITEMAP
 """
 
 
-def llms_txt():
+FULL_ISSUES = 26      # how many past issues llms-full.txt carries in full; older ones stay one link away in llms.txt
+
+
+def issue_md(iss, level=1):
+    """One issue as plain Markdown: what an assistant, or someone's own tools, would rather read than the page."""
+    from . import mail
+    body = "\n".join(l for l in mail.markdown(iss).split("\n") if not l.startswith("<!--")).strip()
+    if level > 1:      # nested under a heading in a longer file: push the issue's own headings down
+        body = re.sub(r"^(#+) ", lambda m: "#" * (len(m.group(1)) + level - 1) + " ", body, flags=re.M)
+    return "\n".join(["#" * level + f" {SITE['name']}, {render.long_day(iss['date'])}", "",
+                      f"**{mail.subject(iss)}**", "", body, "", f"On the site: {absolute('/issues/' + iss['date'] + '/')}", ""])
+
+
+def llms_txt(dates=()):
+    from . import mail
+    issues = [f"- [{render.long_day(d)}]({absolute('/issues/' + d + '.md')}): {mail.subject(issue.load(d))}" for d in dates]
     lines = [f"# {SITE['name']}", "", f"> {SITE['tagline']} New venues, machines landing and leaving, swaps, and player notes on",
              "> machines that need a tech, grouped by state, with the week's IFPA comps and the Australian pinball podcasts.",
              "> Built each morning from what players submit to Pinball Map. Not a venue finder: every venue links to its Pinball Map listing.", "",
@@ -1580,14 +1597,17 @@ def llms_txt():
              f"- [Emails]({absolute('/issues/')}): the Thursday email, every issue",
              f"- [About]({absolute('/about/')})", "",
              "## Data", "",
-             f"- [This week in full]({absolute('/llms-full.txt')}): the current week's changes and comps as plain text",
+             f"- [Everything in one file]({absolute('/llms-full.txt')}): the current week's changes and comps, then past issues in full, as plain text",
              f"- [Feed]({absolute('/feed.xml')}): Atom feed of issues",
              f"- [Comps calendar]({absolute('/comps/all.ics')}): iCalendar of upcoming comps", "",
              "Data from Pinball Map (https://pinballmap.com), CC BY-SA 4.0. Comps from the IFPA calendar. Machine artwork from the Open Pinball Database.", ""]
+    if issues:
+        at = lines.index("## Data")
+        lines[at:at] = ["## Issues", "", "Every Thursday email as Markdown, newest first. Each line is that week's headline.", ""] + issues + [""]
     return "\n".join(lines)
 
 
-def llms_full(weeks, comps, on):
+def llms_full(weeks, comps, on, dates=()):
     from . import mail
     soon_until = (on + dt.timedelta(days=7)).isoformat()
     out = [f"# {SITE['name']}: {render.span(weeks[0]['since'], weeks[0]['until'])}", "",
@@ -1602,6 +1622,12 @@ def llms_full(weeks, comps, on):
     quiet = [areas.SHORT[z["zone"]] for z in weeks if not z["items"]]
     if quiet:
         out += [f"Quiet on the map: {render.join(quiet)}.", ""]
+    if dates:
+        out += ["---", "", "# Past issues", "",
+                "Each Thursday email as it went out, newest first"
+                + (f". The latest {FULL_ISSUES} are here in full; llms.txt links to every one." if len(dates) > FULL_ISSUES else "."), ""]
+        for d in dates[:FULL_ISSUES]:
+            out += [issue_md(issue.load(d), level=2)]
     out += ["---", "", "Data from Pinball Map (https://pinballmap.com), CC BY-SA 4.0, submitted by Australian players. Comps from the IFPA calendar.",
             f"Site: {absolute('/')}", ""]
     return "\n".join(out)
@@ -1653,6 +1679,7 @@ def build(on=None):
     dates = issue.published_dates()
     for d in dates:
         write(f"/issues/{d}/", issue_page(issue.load(d)), lastmod=d)
+        write(f"/issues/{d}.md", issue_md(issue.load(d)))
     write("/issues/", issues_page(dates))
     write("/machines/", machines_page(groups, catalogue))
     for g in groups:
@@ -1670,8 +1697,8 @@ def build(on=None):
     write("/feed.xml", feed(dates))
     write("/sitemap.xml", sitemap(on))
     write("/robots.txt", ROBOTS.replace("SITEMAP", absolute("/sitemap.xml")))
-    write("/llms.txt", llms_txt())
-    write("/llms-full.txt", llms_full(weeks, comps, on))
+    write("/llms.txt", llms_txt(dates))
+    write("/llms-full.txt", llms_full(weeks, comps, on, dates))
     (DIST / ".nojekyll").write_text("", encoding="utf-8")
     host = SITE["base_url"].split("://", 1)[1]
     if "github.io" not in host:

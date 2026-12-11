@@ -527,6 +527,14 @@ class MachineTests(Built):
         self.assertIn("# Pinball This Week", (dist / "llms.txt").read_text())
         full = (dist / "llms-full.txt").read_text()
         self.assertIn("## Victoria", full); self.assertIn("Railway Hotel South Melbourne", full); self.assertIn("CC BY-SA", full)
+        # past issues: one Markdown file each, listed in llms.txt and carried in full in llms-full.txt
+        md = (dist / "issues" / "2026-10-01.md").read_text()
+        self.assertTrue(md.startswith("# Pinball This Week, Thursday 1 October 2026"))
+        self.assertIn("## Victoria", md); self.assertNotIn("<!--", md); self.assertIn("https://pinballthisweek.au/issues/2026-10-01/", md)
+        self.assertIn("(https://pinballthisweek.au/issues/2026-10-01.md)", (dist / "llms.txt").read_text())
+        self.assertIn("# Past issues", full); self.assertIn("## Pinball This Week, Thursday 1 October 2026", full); self.assertIn("### Victoria", full)
+        self.assertFalse(any(l.endswith(".md") for l in locs))                     # twins of pages, not pages: out of the sitemap
+        self.assertIn('<link rel="alternate" type="text/markdown" href="/issues/2026-10-01.md">', (dist / "issues" / "2026-10-01" / "index.html").read_text())
         home = (dist / "index.html").read_text()
         import json as _json
         ld = _json.loads(home.split('<script type="application/ld+json">')[1].split("</script>")[0])
