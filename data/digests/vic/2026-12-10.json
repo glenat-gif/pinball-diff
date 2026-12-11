@@ -1,0 +1,92 @@
+{
+ "items": [
+  {
+   "location_id": 31119,
+   "location_name": "Game Over Retro Lounge",
+   "city": "North Geelong",
+   "link": "https://pinballmap.com/map?by_location_id=31119",
+   "lat": -38.1091,
+   "lon": 144.350541,
+   "ids": {
+    "Teenage Mutant Ninja Turtles (Data East, 1991)": 1239
+   },
+   "kind": "new_venue",
+   "rank": 0,
+   "date": "2026-12-07",
+   "machines": [
+    "Teenage Mutant Ninja Turtles (Data East, 1991)"
+   ],
+   "by": [
+    "trd"
+   ],
+   "flags": {}
+  },
+  {
+   "location_id": 16088,
+   "location_name": "Bendigo Bowl",
+   "city": "Bendigo",
+   "link": "https://pinballmap.com/map?by_location_id=16088",
+   "lat": -36.7570722,
+   "lon": 144.2846797,
+   "ids": {
+    "Deadpool (Premium) (Stern, 2018)": 3023,
+    "John Wick (Pro) (Stern, 2024)": 3845
+   },
+   "kind": "removed",
+   "rank": 4,
+   "date": "2026-12-10",
+   "machines": [
+    "Deadpool (Premium) (Stern, 2018)",
+    "John Wick (Pro) (Stern, 2024)"
+   ],
+   "by": [
+    "Pinerang"
+   ],
+   "flags": {}
+  },
+  {
+   "location_id": 18887,
+   "location_name": "The Pinball Parlour",
+   "city": "Campbellfield",
+   "link": "https://pinballmap.com/map?by_location_id=18887",
+   "lat": -37.6668223,
+   "lon": 144.9558168,
+   "ids": {
+    "Star Wars (Premium) (Stern, 2017)": 2844
+   },
+   "kind": "removed",
+   "rank": 4,
+   "date": "2026-12-06",
+   "machines": [
+    "Star Wars (Premium) (Stern, 2017)"
+   ],
+   "by": [
+    "trd"
+   ],
+   "flags": {}
+  },
+  {
+   "location_id": 30070,
+   "location_name": "Black Jacks Cafe De Wheels",
+   "city": "Albury",
+   "link": "https://pinballmap.com/map?by_location_id=30070",
+   "lat": -36.0817736,
+   "lon": 146.9171317,
+   "ids": {
+    "Devil Riders (Zaccaria, 1984)": 841
+   },
+   "kind": "condition",
+   "status": "green",
+   "rank": 6,
+   "date": "2026-12-04",
+   "machine": "Devil Riders (Zaccaria, 1984)",
+   "comment": "Machine not playable, left flipper unusable. Manager said they were trying to get it fixed and a coin mech installed by 2027, but not guaranteed. Outside of the flipper, seemed to be in pretty good condition and cafe staff were really nice",
+   "user": "tashando",
+   "by": [
+    "tashando"
+   ],
+   "flags": {}
+  }
+ ],
+ "confirmations": 1
+}

@@ -1,0 +1,97 @@
+{
+ "items": [
+  {
+   "location_id": 31114,
+   "location_name": "Robin Hood Hotel Strathalbyn",
+   "city": "Strathalbyn",
+   "link": "https://pinballmap.com/map?by_location_id=31114",
+   "lat": -35.254608,
+   "lon": 138.8927294,
+   "ids": {
+    "Batman: The Dark Knight (Stern, 2008)": 652
+   },
+   "kind": "new_venue",
+   "rank": 0,
+   "date": "2026-12-06",
+   "machines": [
+    "Batman: The Dark Knight (Stern, 2008)"
+   ],
+   "by": [
+    "pbm"
+   ],
+   "flags": {}
+  },
+  {
+   "location_id": 26486,
+   "location_name": "The HandleBar HomeBase",
+   "city": "Adelaide",
+   "link": "https://pinballmap.com/map?by_location_id=26486",
+   "lat": -34.9282733,
+   "lon": 138.594732,
+   "ids": {
+    "Jurassic Park (Premium) (Stern, 2019)": 3169,
+    "Transformers (Pro) (Stern, 2011)": 1147
+   },
+   "kind": "rotation",
+   "rank": 2.9,
+   "date": "2026-12-06",
+   "machines": [
+    "Transformers (Pro) (Stern, 2011)"
+   ],
+   "out": [
+    "Jurassic Park (Premium) (Stern, 2019)"
+   ],
+   "by": [
+    "imczr"
+   ],
+   "flags": {}
+  },
+  {
+   "location_id": 19099,
+   "location_name": "The Suburban Brew",
+   "city": "Goodwood",
+   "link": "https://pinballmap.com/map?by_location_id=19099",
+   "lat": -34.9493054,
+   "lon": 138.5891572,
+   "ids": {
+    "Teenage Mutant Ninja Turtles (Pro) (Stern, 2020)": 3255,
+    "Pulp Fiction (SE) (Chicago Gaming, 2023)": 3680
+   },
+   "kind": "condition",
+   "status": "note",
+   "rank": 6,
+   "date": "2026-12-05",
+   "machine": "Teenage Mutant Ninja Turtles (Pro) (Stern, 2020)",
+   "comment": "The best Turtles I\u2019ve played",
+   "user": "thextinct",
+   "by": [
+    "thextinct"
+   ],
+   "flags": {}
+  },
+  {
+   "location_id": 19099,
+   "location_name": "The Suburban Brew",
+   "city": "Goodwood",
+   "link": "https://pinballmap.com/map?by_location_id=19099",
+   "lat": -34.9493054,
+   "lon": 138.5891572,
+   "ids": {
+    "Teenage Mutant Ninja Turtles (Pro) (Stern, 2020)": 3255,
+    "Pulp Fiction (SE) (Chicago Gaming, 2023)": 3680
+   },
+   "kind": "condition",
+   "status": "note",
+   "rank": 6,
+   "date": "2026-12-05",
+   "machine": "Pulp Fiction (SE) (Chicago Gaming, 2023)",
+   "comment": "ONLY COST $1, I LOVE YOU PINBALLERS",
+   "user": "thextinct",
+   "by": [
+    "thextinct"
+   ],
+   "flags": {}
+  }
+ ],
+ "confirmations": 0
+}
