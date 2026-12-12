@@ -1,0 +1,26 @@
+{
+ "items": [
+  {
+   "location_id": 31110,
+   "location_name": "Piggy Food Co",
+   "city": "North Fremantle",
+   "link": "https://pinballmap.com/map?by_location_id=31110",
+   "lat": -32.0357537,
+   "lon": 115.7531889,
+   "ids": {
+    "Bram Stoker's Dracula (Williams, 1993)": 659
+   },
+   "kind": "new_venue",
+   "rank": 0,
+   "date": "2026-12-05",
+   "machines": [
+    "Bram Stoker's Dracula (Williams, 1993)"
+   ],
+   "by": [
+    "budgieinwa"
+   ],
+   "flags": {}
+  }
+ ],
+ "confirmations": 0
+}
