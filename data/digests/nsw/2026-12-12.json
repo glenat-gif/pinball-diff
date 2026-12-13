@@ -1,0 +1,191 @@
+{
+ "items": [
+  {
+   "location_id": 31186,
+   "location_name": "Club Rose Bay",
+   "city": "Rose Bay",
+   "link": "https://pinballmap.com/map?by_location_id=31186",
+   "lat": -33.8712538,
+   "lon": 151.2658957,
+   "ids": {
+    "Batman: The Dark Knight (Stern, 2008)": 652,
+    "Pirates of the Caribbean (Stern, 2006)": 676,
+    "AC/DC (Premium) (Stern, 2012)": 1296
+   },
+   "kind": "new_venue",
+   "rank": -0.05,
+   "date": "2026-12-12",
+   "machines": [
+    "Batman: The Dark Knight (Stern, 2008)",
+    "Pirates of the Caribbean (Stern, 2006)",
+    "AC/DC (Premium) (Stern, 2012)"
+   ],
+   "by": [
+    "Montois"
+   ],
+   "flags": {
+    "AC/DC (Premium) (Stern, 2012)": [
+     "Premium"
+    ]
+   }
+  },
+  {
+   "location_id": 31167,
+   "location_name": "Pin Palace Revesby",
+   "city": "Revesby",
+   "link": "https://pinballmap.com/map?by_location_id=31167",
+   "lat": -33.9532588,
+   "lon": 151.0139422,
+   "ids": {
+    "Game of Thrones (Pro) (Stern, 2015)": 2441
+   },
+   "kind": "new_venue",
+   "rank": 0,
+   "date": "2026-12-09",
+   "machines": [
+    "Game of Thrones (Pro) (Stern, 2015)"
+   ],
+   "by": [
+    "jaytees"
+   ],
+   "flags": {}
+  },
+  {
+   "location_id": 31168,
+   "location_name": "Rogues Sports Bar",
+   "city": "Revesby",
+   "link": "https://pinballmap.com/map?by_location_id=31168",
+   "lat": -33.953347862213,
+   "lon": 151.013952065772,
+   "ids": {
+    "The Mandalorian (Pro) (Stern, 2021)": 3288,
+    "Aerosmith (Pro) (Stern, 2017)": 2771
+   },
+   "kind": "new_venue",
+   "rank": 0,
+   "date": "2026-12-09",
+   "machines": [
+    "The Mandalorian (Pro) (Stern, 2021)",
+    "Aerosmith (Pro) (Stern, 2017)"
+   ],
+   "by": [
+    "jaytees"
+   ],
+   "flags": {}
+  },
+  {
+   "location_id": 13671,
+   "location_name": "Timezone Haymarket",
+   "city": "Haymarket",
+   "link": "https://pinballmap.com/map?by_location_id=13671",
+   "lat": -33.8799521,
+   "lon": 151.2034355,
+   "ids": {
+    "Pok\u00e9mon (Pro) (Stern, 2026)": 4615
+   },
+   "kind": "added",
+   "rank": 2.85,
+   "date": "2026-12-06",
+   "machines": [
+    "Pok\u00e9mon (Pro) (Stern, 2026)"
+   ],
+   "by": [
+    "j_coolstar"
+   ],
+   "flags": {
+    "Pok\u00e9mon (Pro) (Stern, 2026)": [
+     "New release"
+    ]
+   }
+  },
+  {
+   "location_id": 27966,
+   "location_name": "Willie's Wondercade",
+   "city": "St. Peters",
+   "link": "https://pinballmap.com/map?by_location_id=27966",
+   "lat": -33.9130646,
+   "lon": 151.1729108,
+   "ids": {
+    "Sonic the Hedgehog (Arcade) (Jersey Jack, 2026)": 4629
+   },
+   "kind": "added",
+   "rank": 2.85,
+   "date": "2026-12-12",
+   "machines": [
+    "Sonic the Hedgehog (Arcade) (Jersey Jack, 2026)"
+   ],
+   "by": [
+    "ig247"
+   ],
+   "flags": {
+    "Sonic the Hedgehog (Arcade) (Jersey Jack, 2026)": [
+     "New release"
+    ]
+   }
+  },
+  {
+   "location_id": 23937,
+   "location_name": "Ampol Marulan",
+   "city": "Marulan",
+   "link": "https://pinballmap.com/map?by_location_id=23937",
+   "lat": -34.7155836,
+   "lon": 149.9997661,
+   "ids": {
+    "Black Knight 2000 (Williams, 1989)": 655
+   },
+   "kind": "removed",
+   "rank": 4,
+   "date": "2026-12-06",
+   "machines": [
+    "Black Knight 2000 (Williams, 1989)"
+   ],
+   "by": [
+    "ig247"
+   ],
+   "flags": {}
+  },
+  {
+   "location_id": 22273,
+   "location_name": "Belrose Hotel",
+   "city": "Belrose",
+   "link": "https://pinballmap.com/map?by_location_id=22273",
+   "lat": -33.7332629,
+   "lon": 151.2196244,
+   "ids": {
+    "Lord of the Rings (Stern, 2003)": 662
+   },
+   "kind": "removed",
+   "rank": 4,
+   "date": "2026-12-08",
+   "machines": [
+    "Lord of the Rings (Stern, 2003)"
+   ],
+   "by": [
+    "Govu5"
+   ],
+   "flags": {}
+  },
+  {
+   "location_id": 26496,
+   "location_name": "Royal Albert Hotel",
+   "city": "Surry Hills",
+   "link": "https://pinballmap.com/map?by_location_id=26496",
+   "lat": -33.8812122,
+   "lon": 151.211022,
+   "ids": {
+    "James Bond 007 (Premium) (Stern, 2022)": 3641
+   },
+   "kind": "removed",
+   "rank": 4,
+   "date": "2026-12-06",
+   "machines": [
+    "James Bond 007 (Premium) (Stern, 2022)"
+   ],
+   "by": [
+    "ddbpinball"
+   ],
+   "flags": {}
+  }
+ ],
+ "confirmations": 1
+}
