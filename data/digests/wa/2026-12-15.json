@@ -1,0 +1,26 @@
+{
+ "items": [
+  {
+   "location_id": 31179,
+   "location_name": "Timezone Galleria",
+   "city": "Morley",
+   "link": "https://pinballmap.com/map?by_location_id=31179",
+   "lat": -31.897026691134,
+   "lon": 115.898764390369,
+   "ids": {
+    "John Wick (Pro) (Stern, 2024)": 3845
+   },
+   "kind": "new_venue",
+   "rank": 0,
+   "date": "2026-12-12",
+   "machines": [
+    "John Wick (Pro) (Stern, 2024)"
+   ],
+   "by": [
+    "j_coolstar"
+   ],
+   "flags": {}
+  }
+ ],
+ "confirmations": 0
+}
