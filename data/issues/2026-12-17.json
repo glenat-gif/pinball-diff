@@ -1,0 +1,1211 @@
+{
+ "date": "2026-12-17",
+ "since": "2026-12-10",
+ "until": "2026-12-16",
+ "zones": [
+  {
+   "zone": "vic",
+   "label": "Victoria",
+   "since": "2026-12-10",
+   "until": "2026-12-16",
+   "items": [
+    {
+     "location_id": 16088,
+     "location_name": "Bendigo Bowl",
+     "city": "Bendigo",
+     "link": "https://pinballmap.com/map?by_location_id=16088",
+     "lat": -36.7570722,
+     "lon": 144.2846797,
+     "ids": {
+      "Deadpool (Premium) (Stern, 2018)": 3023,
+      "John Wick (Pro) (Stern, 2024)": 3845
+     },
+     "kind": "removed",
+     "rank": 4,
+     "date": "2026-12-10",
+     "machines": [
+      "Deadpool (Premium) (Stern, 2018)",
+      "John Wick (Pro) (Stern, 2024)"
+     ],
+     "by": [
+      "Pinerang"
+     ],
+     "flags": {},
+     "zone": "vic"
+    },
+    {
+     "location_id": 15980,
+     "location_name": "Fortress Melbourne",
+     "city": "Melbourne",
+     "link": "https://pinballmap.com/map?by_location_id=15980",
+     "lat": -37.8121261,
+     "lon": 144.9640502,
+     "ids": {
+      "The Uncanny X-Men (Premium) (Stern, 2024)": 4507,
+      "Venom (LE) (Stern, 2023)": 3740,
+      "Deadpool (Premium) (Stern, 2018)": 3023
+     },
+     "kind": "condition",
+     "status": "amber",
+     "rank": 5,
+     "date": "2026-12-11",
+     "machine": "Venom (LE) (Stern, 2023)",
+     "comment": "Ramps stuck and not moving as they should, also no insider.",
+     "user": "sc0ttf",
+     "by": [
+      "sc0ttf"
+     ],
+     "flags": {},
+     "zone": "vic"
+    },
+    {
+     "location_id": 15980,
+     "location_name": "Fortress Melbourne",
+     "city": "Melbourne",
+     "link": "https://pinballmap.com/map?by_location_id=15980",
+     "lat": -37.8121261,
+     "lon": 144.9640502,
+     "ids": {
+      "The Uncanny X-Men (Premium) (Stern, 2024)": 4507,
+      "Venom (LE) (Stern, 2023)": 3740,
+      "Deadpool (Premium) (Stern, 2018)": 3023
+     },
+     "kind": "condition",
+     "status": "amber",
+     "rank": 5,
+     "date": "2026-12-11",
+     "machine": "Deadpool (Premium) (Stern, 2018)",
+     "comment": "Missing boom button, can still select enemy to fight with both flippers at once but unable to enable the boom feature, don't play until boom button is back",
+     "user": "sc0ttf",
+     "by": [
+      "sc0ttf"
+     ],
+     "flags": {},
+     "zone": "vic"
+    },
+    {
+     "location_id": 15980,
+     "location_name": "Fortress Melbourne",
+     "city": "Melbourne",
+     "link": "https://pinballmap.com/map?by_location_id=15980",
+     "lat": -37.8121261,
+     "lon": 144.9640502,
+     "ids": {
+      "The Uncanny X-Men (Premium) (Stern, 2024)": 4507,
+      "Venom (LE) (Stern, 2023)": 3740,
+      "Deadpool (Premium) (Stern, 2018)": 3023
+     },
+     "kind": "condition",
+     "status": "green",
+     "rank": 6,
+     "date": "2026-12-11",
+     "machine": "The Uncanny X-Men (Premium) (Stern, 2024)",
+     "comment": "Balls all stuck at troff, do not play until fixed",
+     "user": "sc0ttf",
+     "by": [
+      "sc0ttf"
+     ],
+     "flags": {},
+     "zone": "vic"
+    }
+   ],
+   "confirmations": 0
+  },
+  {
+   "zone": "nsw",
+   "label": "New South Wales and the ACT",
+   "since": "2026-12-10",
+   "until": "2026-12-16",
+   "items": [
+    {
+     "location_id": 31186,
+     "location_name": "Club Rose Bay",
+     "city": "Rose Bay",
+     "link": "https://pinballmap.com/map?by_location_id=31186",
+     "lat": -33.8712538,
+     "lon": 151.2658957,
+     "ids": {
+      "Batman: The Dark Knight (Stern, 2008)": 652,
+      "Pirates of the Caribbean (Stern, 2006)": 676,
+      "AC/DC (Premium) (Stern, 2012)": 1296
+     },
+     "kind": "new_venue",
+     "rank": -0.05,
+     "date": "2026-12-12",
+     "machines": [
+      "Batman: The Dark Knight (Stern, 2008)",
+      "Pirates of the Caribbean (Stern, 2006)",
+      "AC/DC (Premium) (Stern, 2012)"
+     ],
+     "by": [
+      "Montois"
+     ],
+     "flags": {
+      "AC/DC (Premium) (Stern, 2012)": [
+       "Premium"
+      ]
+     },
+     "zone": "nsw"
+    },
+    {
+     "location_id": 20102,
+     "location_name": "White Cockatoo Hotel",
+     "city": "Petersham",
+     "link": "https://pinballmap.com/map?by_location_id=20102",
+     "lat": -33.8933268,
+     "lon": 151.1557268,
+     "ids": {
+      "Godzilla (Premium) (Stern, 2021)": 3416,
+      "Fallout (Pro) (Stern, 2026)": 4703
+     },
+     "kind": "added",
+     "rank": 2.75,
+     "date": "2026-12-15",
+     "machines": [
+      "Godzilla (Premium) (Stern, 2021)",
+      "Fallout (Pro) (Stern, 2026)"
+     ],
+     "by": [
+      "ig247"
+     ],
+     "flags": {
+      "Godzilla (Premium) (Stern, 2021)": [
+       "Premium"
+      ],
+      "Fallout (Pro) (Stern, 2026)": [
+       "New release"
+      ]
+     },
+     "zone": "nsw"
+    },
+    {
+     "location_id": 22729,
+     "location_name": "Bucketty's Brewing Co.",
+     "city": "Brookvale",
+     "link": "https://pinballmap.com/map?by_location_id=22729",
+     "lat": -33.7657252,
+     "lon": 151.2733211,
+     "ids": {
+      "The Uncanny X-Men (Premium) (Stern, 2024)": 4507,
+      "Dungeons & Dragons: The Tyrant's Eye (Premium) (Stern, 2025)": 4517
+     },
+     "kind": "rotation",
+     "rank": 2.85,
+     "date": "2026-12-14",
+     "machines": [
+      "Dungeons & Dragons: The Tyrant's Eye (Premium) (Stern, 2025)"
+     ],
+     "out": [
+      "The Uncanny X-Men (Premium) (Stern, 2024)"
+     ],
+     "by": [
+      "j_coolstar"
+     ],
+     "flags": {
+      "Dungeons & Dragons: The Tyrant's Eye (Premium) (Stern, 2025)": [
+       "Premium",
+       "New release"
+      ]
+     },
+     "zone": "nsw"
+    },
+    {
+     "location_id": 27966,
+     "location_name": "Willie's Wondercade",
+     "city": "St. Peters",
+     "link": "https://pinballmap.com/map?by_location_id=27966",
+     "lat": -33.9130646,
+     "lon": 151.1729108,
+     "ids": {
+      "Sonic the Hedgehog (Arcade) (Jersey Jack, 2026)": 4629
+     },
+     "kind": "added",
+     "rank": 2.85,
+     "date": "2026-12-12",
+     "machines": [
+      "Sonic the Hedgehog (Arcade) (Jersey Jack, 2026)"
+     ],
+     "by": [
+      "ig247"
+     ],
+     "flags": {
+      "Sonic the Hedgehog (Arcade) (Jersey Jack, 2026)": [
+       "New release"
+      ]
+     },
+     "zone": "nsw"
+    },
+    {
+     "location_id": 15278,
+     "location_name": "Ettamogah Hotel",
+     "city": "Kellyville Ridge",
+     "link": "https://pinballmap.com/map?by_location_id=15278",
+     "lat": -33.701022,
+     "lon": 150.9283038,
+     "ids": {
+      "Metallica (Pro) (Stern, 2013)": 1591
+     },
+     "kind": "removed",
+     "rank": 4,
+     "date": "2026-12-15",
+     "machines": [
+      "Metallica (Pro) (Stern, 2013)"
+     ],
+     "by": [
+      "freddyvseddie"
+     ],
+     "flags": {},
+     "zone": "nsw"
+    }
+   ],
+   "confirmations": 2
+  },
+  {
+   "zone": "qld",
+   "label": "Queensland",
+   "since": "2026-12-10",
+   "until": "2026-12-16",
+   "items": [
+    {
+     "location_id": 30027,
+     "location_name": "BeastieMonk",
+     "city": "Ipswich",
+     "link": "https://pinballmap.com/map?by_location_id=30027",
+     "lat": -27.6122298,
+     "lon": 152.7619663,
+     "ids": {
+      "Black Jack (Bally, 1977)": 833,
+      "Fish Tales (Williams, 1992)": 654,
+      "Jurassic Park (Premium) (Stern, 2019)": 3169
+     },
+     "kind": "rotation",
+     "rank": 2.85,
+     "date": "2026-12-13",
+     "machines": [
+      "Jurassic Park (Premium) (Stern, 2019)"
+     ],
+     "out": [
+      "Black Jack (Bally, 1977)",
+      "Fish Tales (Williams, 1992)"
+     ],
+     "by": [
+      "beefcake"
+     ],
+     "flags": {
+      "Jurassic Park (Premium) (Stern, 2019)": [
+       "Premium"
+      ]
+     },
+     "zone": "qld"
+    },
+    {
+     "location_id": 16450,
+     "location_name": "Felons Barrell Hall",
+     "city": "Brisbane City",
+     "link": "https://pinballmap.com/map?by_location_id=16450",
+     "lat": -27.4624165,
+     "lon": 153.0351093,
+     "ids": {
+      "Dungeons & Dragons: The Tyrant's Eye (LE) (Stern, 2025)": 4518
+     },
+     "kind": "added",
+     "rank": 2.85,
+     "date": "2026-12-10",
+     "machines": [
+      "Dungeons & Dragons: The Tyrant's Eye (LE) (Stern, 2025)"
+     ],
+     "by": [
+      "rwolf15"
+     ],
+     "flags": {
+      "Dungeons & Dragons: The Tyrant's Eye (LE) (Stern, 2025)": [
+       "Limited Edition",
+       "New release"
+      ]
+     },
+     "zone": "qld"
+    },
+    {
+     "location_id": 24633,
+     "location_name": "Slipstream Brewing Social House",
+     "city": "Birtinya",
+     "link": "https://pinballmap.com/map?by_location_id=24633",
+     "lat": -26.7401912,
+     "lon": 153.1162769,
+     "ids": {
+      "Avengers: Infinity Quest (Premium) (Stern, 2020)": 3269,
+      "Sonic the Hedgehog (Special) (Jersey Jack, 2026)": 4630
+     },
+     "kind": "rotation",
+     "rank": 2.85,
+     "date": "2026-12-10",
+     "machines": [
+      "Sonic the Hedgehog (Special) (Jersey Jack, 2026)"
+     ],
+     "out": [
+      "Avengers: Infinity Quest (Premium) (Stern, 2020)"
+     ],
+     "by": [
+      "jho"
+     ],
+     "flags": {
+      "Sonic the Hedgehog (Special) (Jersey Jack, 2026)": [
+       "New release"
+      ]
+     },
+     "zone": "qld"
+    },
+    {
+     "location_id": 18785,
+     "location_name": "BrewDog Fortitude Valley",
+     "city": "Fortitude Valley",
+     "link": "https://pinballmap.com/map?by_location_id=18785",
+     "lat": -27.4569133,
+     "lon": 153.0325943,
+     "ids": {
+      "Star Gazer (Stern Electronics, 1980)": 2713
+     },
+     "kind": "added",
+     "rank": 2.9,
+     "date": "2026-12-10",
+     "machines": [
+      "Star Gazer (Stern Electronics, 1980)"
+     ],
+     "by": [
+      "jimmynails"
+     ],
+     "flags": {},
+     "zone": "qld"
+    },
+    {
+     "location_id": 17389,
+     "location_name": "The Clubhouse Moorooka",
+     "city": "Moorooka",
+     "link": "https://pinballmap.com/map?by_location_id=17389",
+     "lat": -27.5310871,
+     "lon": 153.0277733,
+     "ids": {
+      "Eye of the Tiger (Gottlieb, 1978)": 2081
+     },
+     "kind": "removed",
+     "rank": 4,
+     "date": "2026-12-11",
+     "machines": [
+      "Eye of the Tiger (Gottlieb, 1978)"
+     ],
+     "by": [
+      "rexeverything"
+     ],
+     "flags": {},
+     "zone": "qld"
+    }
+   ],
+   "confirmations": 1
+  },
+  {
+   "zone": "sa",
+   "label": "South Australia",
+   "since": "2026-12-10",
+   "until": "2026-12-16",
+   "items": [
+    {
+     "location_id": 28390,
+     "location_name": "Klingner's Kitchen",
+     "city": "Jamestown",
+     "link": "https://pinballmap.com/map?by_location_id=28390",
+     "lat": -33.2031396,
+     "lon": 138.6033836,
+     "ids": {
+      "Twilight Zone (Bally, 1993)": 697,
+      "Baywatch (Sega, 1995)": 882,
+      "Swords Of Fury (Williams, 1988)": 750,
+      "Star Wars (Data East, 1992)": 694
+     },
+     "kind": "rotation",
+     "rank": 2.7,
+     "date": "2026-12-16",
+     "machines": [
+      "Baywatch (Sega, 1995)",
+      "Swords Of Fury (Williams, 1988)",
+      "Star Wars (Data East, 1992)"
+     ],
+     "out": [
+      "Twilight Zone (Bally, 1993)"
+     ],
+     "by": [
+      "ashtroboy"
+     ],
+     "flags": {},
+     "zone": "sa"
+    },
+    {
+     "location_id": 26248,
+     "location_name": "Chicken Shack Seafood & Grill",
+     "city": "Plympton",
+     "link": "https://pinballmap.com/map?by_location_id=26248",
+     "lat": -34.9608421,
+     "lon": 138.5600785,
+     "ids": {
+      "Family Guy (Stern, 2006)": 664,
+      "Star Wars (Pro) (Stern, 2017)": 2843
+     },
+     "kind": "rotation",
+     "rank": 2.9,
+     "date": "2026-12-13",
+     "machines": [
+      "Star Wars (Pro) (Stern, 2017)"
+     ],
+     "out": [
+      "Family Guy (Stern, 2006)"
+     ],
+     "by": [
+      "imczr"
+     ],
+     "flags": {},
+     "zone": "sa"
+    },
+    {
+     "location_id": 14819,
+     "location_name": "Mile End Hotel",
+     "city": "Mile End",
+     "link": "https://pinballmap.com/map?by_location_id=14819",
+     "lat": -34.9231962,
+     "lon": 138.5758783,
+     "ids": {
+      "Star Wars (Pro) (Stern, 2017)": 2843,
+      "John Wick (Pro) (Stern, 2024)": 3845
+     },
+     "kind": "rotation",
+     "rank": 2.9,
+     "date": "2026-12-13",
+     "machines": [
+      "John Wick (Pro) (Stern, 2024)"
+     ],
+     "out": [
+      "Star Wars (Pro) (Stern, 2017)"
+     ],
+     "by": [
+      "imczr"
+     ],
+     "flags": {},
+     "zone": "sa"
+    },
+    {
+     "location_id": 26644,
+     "location_name": "The Beachouse",
+     "city": "Glenelg",
+     "link": "https://pinballmap.com/map?by_location_id=26644",
+     "lat": -34.9794061,
+     "lon": 138.5119956,
+     "ids": {
+      "Lord of the Rings (Stern, 2003)": 662,
+      "Pirates of the Caribbean (Stern, 2006)": 676
+     },
+     "kind": "removed",
+     "rank": 4,
+     "date": "2026-12-16",
+     "machines": [
+      "Lord of the Rings (Stern, 2003)",
+      "Pirates of the Caribbean (Stern, 2006)"
+     ],
+     "by": [
+      "imczr"
+     ],
+     "flags": {},
+     "zone": "sa"
+    },
+    {
+     "location_id": 19376,
+     "location_name": "The Jade",
+     "city": "Adelaide",
+     "link": "https://pinballmap.com/map?by_location_id=19376",
+     "lat": -34.9265383,
+     "lon": 138.6066504,
+     "ids": {
+      "Sinbad (Gottlieb, 1978)": 1112
+     },
+     "kind": "removed",
+     "rank": 4,
+     "date": "2026-12-14",
+     "machines": [
+      "Sinbad (Gottlieb, 1978)"
+     ],
+     "by": [
+      "muzac"
+     ],
+     "flags": {},
+     "zone": "sa"
+    },
+    {
+     "location_id": 26248,
+     "location_name": "Chicken Shack Seafood & Grill",
+     "city": "Plympton",
+     "link": "https://pinballmap.com/map?by_location_id=26248",
+     "lat": -34.9608421,
+     "lon": 138.5600785,
+     "ids": {
+      "Family Guy (Stern, 2006)": 664,
+      "Star Wars (Pro) (Stern, 2017)": 2843
+     },
+     "kind": "condition",
+     "status": "note",
+     "rank": 6,
+     "date": "2026-12-14",
+     "machine": "Star Wars (Pro) (Stern, 2017)",
+     "comment": "Insider Connected will be activated soon",
+     "user": "imczr",
+     "by": [
+      "imczr"
+     ],
+     "flags": {}
+    }
+   ],
+   "confirmations": 0
+  },
+  {
+   "zone": "wa",
+   "label": "Western Australia",
+   "since": "2026-12-10",
+   "until": "2026-12-16",
+   "items": [
+    {
+     "location_id": 31179,
+     "location_name": "Timezone Galleria",
+     "city": "Morley",
+     "link": "https://pinballmap.com/map?by_location_id=31179",
+     "lat": -31.897026691134,
+     "lon": 115.898764390369,
+     "ids": {
+      "John Wick (Pro) (Stern, 2024)": 3845
+     },
+     "kind": "new_venue",
+     "rank": 0,
+     "date": "2026-12-12",
+     "machines": [
+      "John Wick (Pro) (Stern, 2024)"
+     ],
+     "by": [
+      "j_coolstar"
+     ],
+     "flags": {},
+     "zone": "wa"
+    }
+   ],
+   "confirmations": 2
+  },
+  {
+   "zone": "tas",
+   "label": "Tasmania",
+   "since": "2026-12-10",
+   "until": "2026-12-16",
+   "items": [],
+   "confirmations": 0
+  },
+  {
+   "zone": "nt",
+   "label": "Northern Territory",
+   "since": "2026-12-10",
+   "until": "2026-12-16",
+   "items": [],
+   "confirmations": 0
+  }
+ ],
+ "comps": [
+  {
+   "id": "112141",
+   "name": "Flipper Fellowship Flip Frenzy",
+   "event": "",
+   "type": "Tournament",
+   "start": "2026-12-17",
+   "end": "2026-12-17",
+   "venue": "Flipper Fellowship",
+   "city": "Arncliffe",
+   "state": "NSW",
+   "lat": -33.9396,
+   "lon": 151.1435,
+   "zone": "nsw",
+   "website": "https://www.aussiearcade.com/topic/104635-flipper-fellowship",
+   "director": "GEE",
+   "format": "Flip Frenzy / Double Elimination",
+   "ranking": "MAIN",
+   "women": false,
+   "link": "https://www.ifpapinball.com/tournaments/view.php?t=112141",
+   "photo": "",
+   "pbm_id": 28054
+  },
+  {
+   "id": "122206",
+   "name": "Illawarra Frenzy 1712",
+   "event": "",
+   "type": "Tournament",
+   "start": "2026-12-17",
+   "end": "2026-12-17",
+   "venue": "Illawarra Pinball Club",
+   "city": "Wollongong",
+   "state": "NSW",
+   "lat": -34.4346,
+   "lon": 150.8958,
+   "zone": "nsw",
+   "website": "https://www.facebook.com/profile.php?id=100083023758401",
+   "director": "Paul Soutter",
+   "format": "Flip Frenzy / Match Play",
+   "ranking": "MAIN",
+   "women": false,
+   "link": "https://www.ifpapinball.com/tournaments/view.php?t=122206",
+   "photo": "",
+   "pbm_id": 27424
+  },
+  {
+   "id": "121744",
+   "name": "Pincity Pinball Addicts Learners Club #18",
+   "event": "",
+   "type": "Tournament",
+   "start": "2026-12-17",
+   "end": "2026-12-17",
+   "venue": "Pincity Pinball Addicts",
+   "city": "Lonsdale",
+   "state": "SA",
+   "lat": -35.1103,
+   "lon": 138.4988,
+   "zone": "sa",
+   "website": "https://www.facebook.com/profile.php?id=100095041283095",
+   "director": "david clark",
+   "format": "Card Format / Match Play",
+   "ranking": "MAIN",
+   "women": false,
+   "link": "https://www.ifpapinball.com/tournaments/view.php?t=121744",
+   "photo": "",
+   "pbm_id": 26712
+  },
+  {
+   "id": "123801",
+   "name": "Pincity Pinball Carpal Tunnel Champ Best Game",
+   "event": "",
+   "type": "Tournament",
+   "start": "2026-12-17",
+   "end": "2026-12-20",
+   "venue": "Pincity Pinball Addicts",
+   "city": "Lonsdale",
+   "state": "SA",
+   "lat": -35.1103,
+   "lon": 138.4988,
+   "zone": "sa",
+   "website": "https://www.facebook.com/profile.php?id=100095041283095",
+   "director": "david clark",
+   "format": "Best Game / Match Play",
+   "ranking": "MAIN",
+   "women": false,
+   "link": "https://www.ifpapinball.com/tournaments/view.php?t=123801",
+   "photo": "",
+   "pbm_id": 26712
+  },
+  {
+   "id": "121705",
+   "name": "Pincity Pinball Get Rated Pinball Comp 1 Oct",
+   "event": "",
+   "type": "Tournament",
+   "start": "2026-12-17",
+   "end": "2026-12-19",
+   "venue": "Pincity Pinball Addicts",
+   "city": "Lonsdale",
+   "state": "SA",
+   "lat": -35.1103,
+   "lon": 138.4988,
+   "zone": "sa",
+   "website": "https://www.facebook.com/profile.php?id=100095041283095",
+   "director": "david clark",
+   "format": "Best Game / Match Play",
+   "ranking": "MAIN",
+   "women": false,
+   "link": "https://www.ifpapinball.com/tournaments/view.php?t=121705",
+   "photo": "",
+   "pbm_id": 26712
+  },
+  {
+   "id": "121706",
+   "name": "Pincity Pinball Get Rated Pinball Comp 2 Oct",
+   "event": "",
+   "type": "Tournament",
+   "start": "2026-12-17",
+   "end": "2026-12-19",
+   "venue": "Pincity Pinball Addicts",
+   "city": "Lonsdale",
+   "state": "SA",
+   "lat": -35.1103,
+   "lon": 138.4988,
+   "zone": "sa",
+   "website": "https://www.facebook.com/profile.php?id=100095041283095",
+   "director": "david clark",
+   "format": "Best Game / Match Play",
+   "ranking": "MAIN",
+   "women": false,
+   "link": "https://www.ifpapinball.com/tournaments/view.php?t=121706",
+   "photo": "",
+   "pbm_id": 26712
+  },
+  {
+   "id": "121708",
+   "name": "Pincity Pinball Get Rated Pinball Comp 3 Oct",
+   "event": "",
+   "type": "Tournament",
+   "start": "2026-12-17",
+   "end": "2026-12-19",
+   "venue": "Pincity Pinball Addicts",
+   "city": "Lonsdale",
+   "state": "SA",
+   "lat": -35.1103,
+   "lon": 138.4988,
+   "zone": "sa",
+   "website": "https://www.facebook.com/profile.php?id=100095041283095",
+   "director": "david clark",
+   "format": "Best Game / Match Play",
+   "ranking": "MAIN",
+   "women": false,
+   "link": "https://www.ifpapinball.com/tournaments/view.php?t=121708",
+   "photo": "",
+   "pbm_id": 26712
+  },
+  {
+   "id": "121707",
+   "name": "Pincity Pinball Get Rated Pinball Comp 4 Oct",
+   "event": "",
+   "type": "Tournament",
+   "start": "2026-12-17",
+   "end": "2026-12-19",
+   "venue": "Pincity Pinball Addicts",
+   "city": "Lonsdale",
+   "state": "SA",
+   "lat": -35.1103,
+   "lon": 138.4988,
+   "zone": "sa",
+   "website": "https://www.facebook.com/profile.php?id=100095041283095",
+   "director": "david clark",
+   "format": "Best Game / Match Play",
+   "ranking": "MAIN",
+   "women": false,
+   "link": "https://www.ifpapinball.com/tournaments/view.php?t=121707",
+   "photo": "",
+   "pbm_id": 26712
+  },
+  {
+   "id": "121709",
+   "name": "Pincity Pinball Get Rated Pinball Comp 5 Oct",
+   "event": "",
+   "type": "Tournament",
+   "start": "2026-12-17",
+   "end": "2026-12-19",
+   "venue": "Pincity Pinball Addicts",
+   "city": "Lonsdale",
+   "state": "SA",
+   "lat": -35.1103,
+   "lon": 138.4988,
+   "zone": "sa",
+   "website": "https://www.facebook.com/profile.php?id=100095041283095",
+   "director": "david clark",
+   "format": "Best Game / Match Play",
+   "ranking": "MAIN",
+   "women": false,
+   "link": "https://www.ifpapinball.com/tournaments/view.php?t=121709",
+   "photo": "",
+   "pbm_id": 26712
+  },
+  {
+   "id": "104532",
+   "name": "Pretty in Pin Christmas Party",
+   "event": "Womens Division",
+   "type": "Tournament",
+   "start": "2026-12-17",
+   "end": "2026-12-17",
+   "venue": "The Suburban Brew",
+   "city": "Goodwood",
+   "state": "SA",
+   "lat": -34.9493,
+   "lon": 138.5893,
+   "zone": "sa",
+   "website": "https://www.facebook.com/bellespinballadelaide",
+   "director": "Amity Wells",
+   "format": "Max Match Play",
+   "ranking": "WOMEN",
+   "women": true,
+   "link": "https://www.ifpapinball.com/tournaments/view.php?t=104532",
+   "photo": "",
+   "pbm_id": 19099
+  },
+  {
+   "id": "122038",
+   "name": "Drain Your Balls Head to Head!",
+   "event": "",
+   "type": "Tournament",
+   "start": "2026-12-18",
+   "end": "2026-12-18",
+   "venue": "South Australia Pinball and Arcade",
+   "city": "Adelaide",
+   "state": "SA",
+   "lat": -34.7495,
+   "lon": 138.6397,
+   "zone": "sa",
+   "website": "https://sapinballandarcade.com.au/",
+   "director": "Scottie Taylor",
+   "format": "Match Play",
+   "ranking": "MAIN",
+   "women": false,
+   "link": "https://www.ifpapinball.com/tournaments/view.php?t=122038",
+   "photo": "",
+   "pbm_id": 23168
+  },
+  {
+   "id": "123319",
+   "name": "Friday Flip Frenzy at Dre's",
+   "event": "",
+   "type": "Tournament",
+   "start": "2026-12-18",
+   "end": "2026-12-18",
+   "venue": "",
+   "city": "Brunswick East",
+   "state": "VIC",
+   "lat": -37.7732,
+   "lon": 144.9786,
+   "zone": "vic",
+   "website": "https://events.humanitix.com/friday-flip-frenzy",
+   "director": "Luke Marburg",
+   "format": "Flip Frenzy / Single Elimination",
+   "ranking": "MAIN",
+   "women": false,
+   "link": "https://www.ifpapinball.com/tournaments/view.php?t=123319",
+   "photo": ""
+  },
+  {
+   "id": "121809",
+   "name": "Pincity Pinball Addicts FlipSquad Junior Division5",
+   "event": "",
+   "type": "Tournament",
+   "start": "2026-12-18",
+   "end": "2026-12-18",
+   "venue": "Unit 3 10 Kiawah st Lonsdale SA 5160",
+   "city": "Lonsdale",
+   "state": "SA",
+   "lat": -35.1066,
+   "lon": 138.4937,
+   "zone": "sa",
+   "website": "https://www.facebook.com/profile.php?id=100095041283095",
+   "director": "david clark",
+   "format": "Flip Frenzy / Single Elimination",
+   "ranking": "YOUTH",
+   "women": false,
+   "link": "https://www.ifpapinball.com/tournaments/view.php?t=121809",
+   "photo": ""
+  },
+  {
+   "id": "121810",
+   "name": "Pincity Pinball Addicts FlipSquad Junior Division5",
+   "event": "",
+   "type": "Tournament",
+   "start": "2026-12-18",
+   "end": "2026-12-18",
+   "venue": "Unit 3 10 Kiawah st Lonsdale SA 5160",
+   "city": "Lonsdale",
+   "state": "SA",
+   "lat": -35.1066,
+   "lon": 138.4937,
+   "zone": "sa",
+   "website": "https://www.facebook.com/profile.php?id=100095041283095",
+   "director": "david clark",
+   "format": "Flip Frenzy / Single Elimination",
+   "ranking": "YOUTH",
+   "women": false,
+   "link": "https://www.ifpapinball.com/tournaments/view.php?t=121810",
+   "photo": ""
+  },
+  {
+   "id": "121808",
+   "name": "Pincity Pinball Addicts Sapphires #4",
+   "event": "",
+   "type": "Tournament",
+   "start": "2026-12-18",
+   "end": "2026-12-18",
+   "venue": "Unit 3 10 Kiawah st Lonsdale SA 5160",
+   "city": "Lonsdale",
+   "state": "SA",
+   "lat": -35.1066,
+   "lon": 138.4937,
+   "zone": "sa",
+   "website": "https://www.facebook.com/profile.php?id=100095041283095",
+   "director": "david clark",
+   "format": "Max Matchplay Qualifying / Match Play",
+   "ranking": "WOMEN",
+   "women": true,
+   "link": "https://www.ifpapinball.com/tournaments/view.php?t=121808",
+   "photo": ""
+  },
+  {
+   "id": "98563",
+   "name": "Flippermania",
+   "event": "",
+   "type": "Tournament",
+   "start": "2026-12-19",
+   "end": "2026-12-19",
+   "venue": "Flipper Fellowship",
+   "city": "Arncliffe",
+   "state": "NSW",
+   "lat": -33.9396,
+   "lon": 151.1435,
+   "zone": "nsw",
+   "website": "https://www.aussiearcade.com/topic/104635-flipper-fellowship/",
+   "director": "GEE",
+   "format": "Matchplay Qualifying / Match Play",
+   "ranking": "MAIN",
+   "women": false,
+   "link": "https://www.ifpapinball.com/tournaments/view.php?t=98563",
+   "photo": "",
+   "pbm_id": 28054
+  },
+  {
+   "id": "122060",
+   "name": "Illawarra Xmas Frenzy",
+   "event": "",
+   "type": "Tournament",
+   "start": "2026-12-19",
+   "end": "2026-12-19",
+   "venue": "Illawarra Pinball Club",
+   "city": "Wollongong",
+   "state": "NSW",
+   "lat": -34.4346,
+   "lon": 150.8958,
+   "zone": "nsw",
+   "website": "https://www.facebook.com/profile.php?id=100083023758401",
+   "director": "Paul Soutter",
+   "format": "Flip Frenzy / Match Play",
+   "ranking": "MAIN",
+   "women": false,
+   "link": "https://www.ifpapinball.com/tournaments/view.php?t=122060",
+   "photo": "",
+   "pbm_id": 27424
+  },
+  {
+   "id": "123802",
+   "name": "Pincity Pinball Carpal Tunnel Champ Comp #1",
+   "event": "",
+   "type": "Tournament",
+   "start": "2026-12-19",
+   "end": "2026-12-19",
+   "venue": "Pincity Pinball Addicts",
+   "city": "Lonsdale",
+   "state": "SA",
+   "lat": -35.1103,
+   "lon": 138.4988,
+   "zone": "sa",
+   "website": "https://www.facebook.com/profile.php?id=100095041283095",
+   "director": "david clark",
+   "format": "Matchplay Qualifying / Single Elimination",
+   "ranking": "MAIN",
+   "women": false,
+   "link": "https://www.ifpapinball.com/tournaments/view.php?t=123802",
+   "photo": "",
+   "pbm_id": 26712
+  },
+  {
+   "id": "123804",
+   "name": "Pincity Pinball Carpal Tunnel Champ Comp #2",
+   "event": "",
+   "type": "Tournament",
+   "start": "2026-12-19",
+   "end": "2026-12-19",
+   "venue": "Pincity Pinball Addicts",
+   "city": "Lonsdale",
+   "state": "SA",
+   "lat": -35.1103,
+   "lon": 138.4988,
+   "zone": "sa",
+   "website": "https://www.facebook.com/profile.php?id=100095041283095",
+   "director": "david clark",
+   "format": "Max Matchplay Qualifying / Single Elimination",
+   "ranking": "MAIN",
+   "women": false,
+   "link": "https://www.ifpapinball.com/tournaments/view.php?t=123804",
+   "photo": "",
+   "pbm_id": 26712
+  },
+  {
+   "id": "123803",
+   "name": "Pincity Pinball Carpal Tunnel Champ Comp #3",
+   "event": "",
+   "type": "Tournament",
+   "start": "2026-12-19",
+   "end": "2026-12-19",
+   "venue": "Pincity Pinball Addicts",
+   "city": "Lonsdale",
+   "state": "SA",
+   "lat": -35.1103,
+   "lon": 138.4988,
+   "zone": "sa",
+   "website": "https://www.facebook.com/profile.php?id=100095041283095",
+   "director": "david clark",
+   "format": "Matchplay Qualifying / Single Elimination",
+   "ranking": "MAIN",
+   "women": false,
+   "link": "https://www.ifpapinball.com/tournaments/view.php?t=123803",
+   "photo": "",
+   "pbm_id": 26712
+  },
+  {
+   "id": "113963",
+   "name": "Pincity Pinball Carpal Tunnel Champ Comp #4",
+   "event": "",
+   "type": "Tournament",
+   "start": "2026-12-19",
+   "end": "2026-12-19",
+   "venue": "Pincity Pinball Addicts",
+   "city": "Lonsdale",
+   "state": "SA",
+   "lat": -35.1103,
+   "lon": 138.4988,
+   "zone": "sa",
+   "website": "https://www.facebook.com/profile.php?id=100095041283095",
+   "director": "david clark",
+   "format": "Flip Frenzy / Single Elimination",
+   "ranking": "MAIN",
+   "women": false,
+   "link": "https://www.ifpapinball.com/tournaments/view.php?t=113963",
+   "photo": "",
+   "pbm_id": 26712
+  },
+  {
+   "id": "121745",
+   "name": "Pincity Pinball Carpal Tunnel Champ Comp #5",
+   "event": "",
+   "type": "Tournament",
+   "start": "2026-12-19",
+   "end": "2026-12-19",
+   "venue": "Pincity Pinball Addicts",
+   "city": "Lonsdale",
+   "state": "SA",
+   "lat": -35.1103,
+   "lon": 138.4988,
+   "zone": "sa",
+   "website": "https://www.facebook.com/profile.php?id=100095041283095",
+   "director": "david clark",
+   "format": "Strike Knockout / Single Elimination",
+   "ranking": "MAIN",
+   "women": false,
+   "link": "https://www.ifpapinball.com/tournaments/view.php?t=121745",
+   "photo": "",
+   "pbm_id": 26712
+  },
+  {
+   "id": "123763",
+   "name": "Pinball Planet Monthly \"Flip Frenzy\"",
+   "event": "",
+   "type": "Tournament",
+   "start": "2026-12-20",
+   "end": "2026-12-20",
+   "venue": "Pinball Planet",
+   "city": "Torquay",
+   "state": "QLD",
+   "lat": -25.2857,
+   "lon": 152.8702,
+   "zone": "qld",
+   "website": "https://www.facebook.com/pinballplanetoz/",
+   "director": "Andrew Priest",
+   "format": "Flip Frenzy / Single Elimination",
+   "ranking": "MAIN",
+   "women": false,
+   "link": "https://www.ifpapinball.com/tournaments/view.php?t=123763",
+   "photo": "",
+   "pbm_id": 23158
+  },
+  {
+   "id": "121944",
+   "name": "Royale Rampage",
+   "event": "",
+   "type": "Tournament",
+   "start": "2026-12-20",
+   "end": "2026-12-20",
+   "venue": "Barcadia",
+   "city": "Perth",
+   "state": "WA",
+   "lat": -31.9484,
+   "lon": 115.8568,
+   "zone": "wa",
+   "website": "https://www.facebook.com/WAPinball/",
+   "director": "Anthony Cirillo",
+   "format": "Matchplay Qualifying / Match Play",
+   "ranking": "MAIN",
+   "women": false,
+   "link": "https://www.ifpapinball.com/tournaments/view.php?t=121944",
+   "photo": "",
+   "pbm_id": 15908
+  },
+  {
+   "id": "107676",
+   "name": "Empire Townsville Pizza + Pinball Strikes",
+   "event": "",
+   "type": "Tournament",
+   "start": "2026-12-21",
+   "end": "2026-12-21",
+   "venue": "Empire Alternacade & Events",
+   "city": "Townsville City",
+   "state": "QLD",
+   "lat": -19.261,
+   "lon": 146.8154,
+   "zone": "qld",
+   "website": "https://www.pinhead.com.au/tournaments",
+   "director": "Jason Lynch",
+   "format": "Fair Strike Knockout",
+   "ranking": "MAIN",
+   "women": false,
+   "link": "https://www.ifpapinball.com/tournaments/view.php?t=107676",
+   "photo": "",
+   "pbm_id": 12172
+  },
+  {
+   "id": "123503",
+   "name": "Caltowie Pinball Group Wednesday Dec #4 '26",
+   "event": "",
+   "type": "Tournament",
+   "start": "2026-12-23",
+   "end": "2026-12-23",
+   "venue": "Cnr. South Terace and Browne Street",
+   "city": "Caltowie",
+   "state": "SA",
+   "lat": -33.1833,
+   "lon": 138.4829,
+   "zone": "sa",
+   "website": "https://app.matchplay.events/tournaments/283986",
+   "director": "Raymond Gillett",
+   "format": "Matchplay Qualifying / Fair Strike Knockout",
+   "ranking": "MAIN",
+   "women": false,
+   "link": "https://www.ifpapinball.com/tournaments/view.php?t=123503",
+   "photo": ""
+  },
+  {
+   "id": "123380",
+   "name": "Saloon Barcade December Matchplay tournament",
+   "event": "",
+   "type": "Tournament",
+   "start": "2026-12-23",
+   "end": "2026-12-23",
+   "venue": "The Saloon Barcade",
+   "city": "Edithvale",
+   "state": "VIC",
+   "lat": -38.039,
+   "lon": 145.1085,
+   "zone": "vic",
+   "website": "https://saloonbarcade.com.au/",
+   "director": "Grant Budge",
+   "format": "Match Play",
+   "ranking": "MAIN",
+   "women": false,
+   "link": "https://www.ifpapinball.com/tournaments/view.php?t=123380",
+   "photo": "",
+   "pbm_id": 15098
+  }
+ ],
+ "comps_until": "2026-12-24",
+ "episodes": [],
+ "email": {
+  "status": "draft",
+  "id": "em_3pgwc8zx5q816r6e5f4zggxvn5",
+  "at": "2026-12-16T19:10:20+00:00"
+ }
+}
