@@ -6,8 +6,8 @@
     "country": "Australia"
    },
    "type": "Tournament",
-   "total_results": 109,
-   "rows": 109,
+   "total_results": 110,
+   "rows": 110,
    "keys": [
     "search_filter",
     "total_results",
@@ -1361,6 +1361,27 @@
    "ranking": "WOMEN",
    "women": true,
    "link": "https://www.ifpapinball.com/tournaments/view.php?t=124261",
+   "photo": ""
+  },
+  {
+   "id": "126645",
+   "name": "Pinball Planet Monthly Matchplay (January)",
+   "event": "",
+   "type": "Tournament",
+   "start": "2027-01-17",
+   "end": "2027-01-17",
+   "venue": "",
+   "city": "Torquay",
+   "state": "QLD",
+   "lat": -25.2857,
+   "lon": 152.8702,
+   "zone": "qld",
+   "website": "https://www.facebook.com/pinballplanetoz/",
+   "director": "Andrew Priest",
+   "format": "Matchplay Qualifying / Single Elimination",
+   "ranking": "MAIN",
+   "women": false,
+   "link": "https://www.ifpapinball.com/tournaments/view.php?t=126645",
    "photo": ""
   },
   {
