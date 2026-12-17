@@ -208,6 +208,18 @@ class TitleTests(unittest.TestCase):
         self.assertEqual(digest.status_of("Fixed, plays great"), "green")
         self.assertEqual(digest.status_of("No issues, all working"), "green")
         self.assertEqual(digest.status_of("Not working, out of order"), "amber")
+
+    def test_good_news_has_to_be_good_news(self):
+        # the good word is there, the good news is not
+        for note in ("Balls all stuck at troff, do not play until fixed", "Isn't working unfortunately", "Needs to be repaired.",
+                     "Just got a ball stuck, should be fixed in a day or two", "Top left flipper doesn\u2019t work"):
+            self.assertEqual(digest.status_of(note), "amber", note)
+        # the trouble word is there, the trouble is not
+        for note in ("Great condition, can't fault it", "Plays well, didn't notice any issues while playing.",
+                     "Seems to be working fine. Haven't noticed any real issues.", "Left flipper fixed, plays great"):
+            self.assertEqual(digest.status_of(note), "green", note)
+        # both at once is neither a fault report nor good news
+        self.assertEqual(digest.status_of("Plunger has been fixed. But the ball gets stuck on the right ramp."), "note")
         self.assertEqual(digest.status_of("Note, machine not playable - for display only"), "amber")
         self.assertEqual(digest.status_of("Set to 3 ball"), "note")
 

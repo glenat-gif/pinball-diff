@@ -37,13 +37,39 @@ def base_title(name):
     return " ".join(words)
 
 
+# "Do not play until fixed", "needs to be repaired", "isn't working": the good word is there, the good news is not.
+_PENDING = re.compile(
+    r"\b(?:until|till|unless|once|when|if|needs?(?: to be| to get)?|needing|should be|must be|hasn'?t been|has not been|not been|"
+    r"not yet|not|isn'?t|aren'?t|wasn'?t|wasnt|isnt|never|gets? it|trying to get it)\s+"
+    r"(?:it'?s\s+|it is\s+|this is\s+|they'?re\s+|been\s+|properly\s+|fully\s+|really\s+)*(?:fixed|repaired|working|cleaned|waxed)\b"
+    r"|\b(?:to be|will be|be)\s+(?:fixed|repaired|cleaned|waxed)\b"
+    r"|\bneeds?\s+(?:new rubbers|a clean|cleaning)\b")
+# "No issues", "can't fault it", "didn't notice any problems": the trouble word is there, the trouble is not.
+_CLEAR = re.compile(
+    r"\b(?:no|without|zero|not any|n'?t (?:notice|noticed|see|seen|find|found|have|had) any|never (?:had|seen) any|can'?t|cannot|couldn'?t|"
+    r"could not|n'?t have the|previous|earlier|past)\s+(?:\w+\s+){0,2}?(?:issues?|problems?|faults?)\b")
+_SEEMS = re.compile(r"\b(?:seems?|seemed|appears?|appeared|looks?) to be (working|fixed)\b")
+_STOP = ("do not play", "don't play", "dont play", "not playable", "unplayable", "turned off", "not working", "broken", "dead")
+_BUT = re.compile(r"\b(?:but|however|although|though|except|apart from|other than|still|unfortunately)\b")
+
+
 def status_of(comment):
-    text = " " + (comment or "").lower() + " "
-    if any(g in text for g in GOOD) and not any(t in text for t in ["turned off", "not working", "broken", "dead", "unplayable"]):
+    """Green only for a note that is plainly good news. A note that says both ("plays well, but the left
+    ramp sticks") is neither a fault report nor good news, so it stays a plain note."""
+    text = " " + (comment or "").lower().replace("\u2019", "'") + " "
+    text = _SEEMS.sub(r"\1", text)
+    good = any(g in _PENDING.sub(" ", text) for g in GOOD)
+    cleared = _CLEAR.sub(" ", text)
+    bad = any(t in cleared for t in TROUBLE) or bool(_PENDING.search(text))
+    if good and not bad:
         return "green"
-    if any(t in text for t in TROUBLE):
+    if bad and not good:
         return "amber"
-    return "note"
+    if not good:
+        return "note"
+    if any(t in cleared for t in _STOP):
+        return "amber"
+    return "note" if _BUT.search(text) else "green"
 
 
 def _label(e):
