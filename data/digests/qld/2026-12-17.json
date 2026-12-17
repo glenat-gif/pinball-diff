@@ -1,0 +1,78 @@
+{
+ "items": [
+  {
+   "location_id": 31238,
+   "location_name": "Star Hotel Eidsvold",
+   "city": "Eidsvold",
+   "link": "https://pinballmap.com/map?by_location_id=31238",
+   "lat": -25.3720231,
+   "lon": 151.1236764,
+   "ids": {
+    "Dialed In! (Jersey Jack, 2017)": 2756
+   },
+   "kind": "new_venue",
+   "rank": 0,
+   "date": "2026-12-17",
+   "machines": [
+    "Dialed In! (Jersey Jack, 2017)"
+   ],
+   "by": [
+    "Tobybrown75"
+   ],
+   "flags": {}
+  },
+  {
+   "location_id": 30027,
+   "location_name": "BeastieMonk",
+   "city": "Ipswich",
+   "link": "https://pinballmap.com/map?by_location_id=30027",
+   "lat": -27.6122298,
+   "lon": 152.7619663,
+   "ids": {
+    "Black Jack (Bally, 1977)": 833,
+    "Fish Tales (Williams, 1992)": 654,
+    "Jurassic Park (Premium) (Stern, 2019)": 3169
+   },
+   "kind": "rotation",
+   "rank": 2.85,
+   "date": "2026-12-13",
+   "machines": [
+    "Jurassic Park (Premium) (Stern, 2019)"
+   ],
+   "out": [
+    "Black Jack (Bally, 1977)",
+    "Fish Tales (Williams, 1992)"
+   ],
+   "by": [
+    "beefcake"
+   ],
+   "flags": {
+    "Jurassic Park (Premium) (Stern, 2019)": [
+     "Premium"
+    ]
+   }
+  },
+  {
+   "location_id": 17389,
+   "location_name": "The Clubhouse Moorooka",
+   "city": "Moorooka",
+   "link": "https://pinballmap.com/map?by_location_id=17389",
+   "lat": -27.5310871,
+   "lon": 153.0277733,
+   "ids": {
+    "Eye of the Tiger (Gottlieb, 1978)": 2081
+   },
+   "kind": "removed",
+   "rank": 4,
+   "date": "2026-12-11",
+   "machines": [
+    "Eye of the Tiger (Gottlieb, 1978)"
+   ],
+   "by": [
+    "rexeverything"
+   ],
+   "flags": {}
+  }
+ ],
+ "confirmations": 0
+}
