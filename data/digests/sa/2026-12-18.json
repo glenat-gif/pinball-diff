@@ -1,0 +1,151 @@
+{
+ "items": [
+  {
+   "location_id": 28390,
+   "location_name": "Klingner's Kitchen",
+   "city": "Jamestown",
+   "link": "https://pinballmap.com/map?by_location_id=28390",
+   "lat": -33.2031396,
+   "lon": 138.6033836,
+   "ids": {
+    "Twilight Zone (Bally, 1993)": 697,
+    "Baywatch (Sega, 1995)": 882,
+    "Swords Of Fury (Williams, 1988)": 750,
+    "Star Wars (Data East, 1992)": 694
+   },
+   "kind": "rotation",
+   "rank": 2.7,
+   "date": "2026-12-16",
+   "machines": [
+    "Baywatch (Sega, 1995)",
+    "Swords Of Fury (Williams, 1988)",
+    "Star Wars (Data East, 1992)"
+   ],
+   "out": [
+    "Twilight Zone (Bally, 1993)"
+   ],
+   "by": [
+    "ashtroboy"
+   ],
+   "flags": {}
+  },
+  {
+   "location_id": 26248,
+   "location_name": "Chicken Shack Seafood & Grill",
+   "city": "Plympton",
+   "link": "https://pinballmap.com/map?by_location_id=26248",
+   "lat": -34.9608421,
+   "lon": 138.5600785,
+   "ids": {
+    "Family Guy (Stern, 2006)": 664,
+    "Star Wars (Pro) (Stern, 2017)": 2843
+   },
+   "kind": "rotation",
+   "rank": 2.9,
+   "date": "2026-12-13",
+   "machines": [
+    "Star Wars (Pro) (Stern, 2017)"
+   ],
+   "out": [
+    "Family Guy (Stern, 2006)"
+   ],
+   "by": [
+    "imczr"
+   ],
+   "flags": {}
+  },
+  {
+   "location_id": 14819,
+   "location_name": "Mile End Hotel",
+   "city": "Mile End",
+   "link": "https://pinballmap.com/map?by_location_id=14819",
+   "lat": -34.9231962,
+   "lon": 138.5758783,
+   "ids": {
+    "Star Wars (Pro) (Stern, 2017)": 2843,
+    "John Wick (Pro) (Stern, 2024)": 3845
+   },
+   "kind": "rotation",
+   "rank": 2.9,
+   "date": "2026-12-13",
+   "machines": [
+    "John Wick (Pro) (Stern, 2024)"
+   ],
+   "out": [
+    "Star Wars (Pro) (Stern, 2017)"
+   ],
+   "by": [
+    "imczr"
+   ],
+   "flags": {}
+  },
+  {
+   "location_id": 26644,
+   "location_name": "The Beachouse",
+   "city": "Glenelg",
+   "link": "https://pinballmap.com/map?by_location_id=26644",
+   "lat": -34.9794061,
+   "lon": 138.5119956,
+   "ids": {
+    "Lord of the Rings (Stern, 2003)": 662,
+    "Pirates of the Caribbean (Stern, 2006)": 676
+   },
+   "kind": "removed",
+   "rank": 4,
+   "date": "2026-12-16",
+   "machines": [
+    "Lord of the Rings (Stern, 2003)",
+    "Pirates of the Caribbean (Stern, 2006)"
+   ],
+   "by": [
+    "imczr"
+   ],
+   "flags": {}
+  },
+  {
+   "location_id": 19376,
+   "location_name": "The Jade",
+   "city": "Adelaide",
+   "link": "https://pinballmap.com/map?by_location_id=19376",
+   "lat": -34.9265383,
+   "lon": 138.6066504,
+   "ids": {
+    "Sinbad (Gottlieb, 1978)": 1112
+   },
+   "kind": "removed",
+   "rank": 4,
+   "date": "2026-12-14",
+   "machines": [
+    "Sinbad (Gottlieb, 1978)"
+   ],
+   "by": [
+    "muzac"
+   ],
+   "flags": {}
+  },
+  {
+   "location_id": 26248,
+   "location_name": "Chicken Shack Seafood & Grill",
+   "city": "Plympton",
+   "link": "https://pinballmap.com/map?by_location_id=26248",
+   "lat": -34.9608421,
+   "lon": 138.5600785,
+   "ids": {
+    "Family Guy (Stern, 2006)": 664,
+    "Star Wars (Pro) (Stern, 2017)": 2843
+   },
+   "kind": "condition",
+   "status": "note",
+   "rank": 6,
+   "date": "2026-12-14",
+   "machine": "Star Wars (Pro) (Stern, 2017)",
+   "comment": "Insider Connected will be activated soon",
+   "user": "imczr",
+   "by": [
+    "imczr"
+   ],
+   "flags": {}
+  }
+ ],
+ "confirmations": 0
+}

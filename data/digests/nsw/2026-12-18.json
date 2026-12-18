@@ -1,0 +1,161 @@
+{
+ "items": [
+  {
+   "location_id": 31186,
+   "location_name": "Club Rose Bay",
+   "city": "Rose Bay",
+   "link": "https://pinballmap.com/map?by_location_id=31186",
+   "lat": -33.8712538,
+   "lon": 151.2658957,
+   "ids": {
+    "Batman: The Dark Knight (Stern, 2008)": 652,
+    "Pirates of the Caribbean (Stern, 2006)": 676,
+    "AC/DC (Premium) (Stern, 2012)": 1296
+   },
+   "kind": "new_venue",
+   "rank": -0.05,
+   "date": "2026-12-12",
+   "machines": [
+    "Batman: The Dark Knight (Stern, 2008)",
+    "Pirates of the Caribbean (Stern, 2006)",
+    "AC/DC (Premium) (Stern, 2012)"
+   ],
+   "by": [
+    "Montois"
+   ],
+   "flags": {
+    "AC/DC (Premium) (Stern, 2012)": [
+     "Premium"
+    ]
+   }
+  },
+  {
+   "location_id": 25481,
+   "location_name": "Lennox Head Bowls Club",
+   "city": "Lennox Head",
+   "link": "https://pinballmap.com/map?by_location_id=25481",
+   "lat": -28.792151,
+   "lon": 153.5919563,
+   "ids": {
+    "Metallica (Pro) (Stern, 2013)": 1591,
+    "AC/DC (Pro) (Stern, 2012)": 1219,
+    "Big Buck Hunter Pro (Stern, 2009)": 759
+   },
+   "kind": "rotation",
+   "rank": 2.8,
+   "date": "2026-12-18",
+   "machines": [
+    "AC/DC (Pro) (Stern, 2012)",
+    "Big Buck Hunter Pro (Stern, 2009)"
+   ],
+   "out": [
+    "Metallica (Pro) (Stern, 2013)"
+   ],
+   "by": [
+    "bogandhi"
+   ],
+   "flags": {}
+  },
+  {
+   "location_id": 22729,
+   "location_name": "Bucketty's Brewing Co.",
+   "city": "Brookvale",
+   "link": "https://pinballmap.com/map?by_location_id=22729",
+   "lat": -33.7657252,
+   "lon": 151.2733211,
+   "ids": {
+    "The Uncanny X-Men (Premium) (Stern, 2024)": 4507,
+    "Dungeons & Dragons: The Tyrant's Eye (Premium) (Stern, 2025)": 4517
+   },
+   "kind": "rotation",
+   "rank": 2.85,
+   "date": "2026-12-14",
+   "machines": [
+    "Dungeons & Dragons: The Tyrant's Eye (Premium) (Stern, 2025)"
+   ],
+   "out": [
+    "The Uncanny X-Men (Premium) (Stern, 2024)"
+   ],
+   "by": [
+    "j_coolstar"
+   ],
+   "flags": {
+    "Dungeons & Dragons: The Tyrant's Eye (Premium) (Stern, 2025)": [
+     "Premium",
+     "New release"
+    ]
+   }
+  },
+  {
+   "location_id": 27966,
+   "location_name": "Willie's Wondercade",
+   "city": "St. Peters",
+   "link": "https://pinballmap.com/map?by_location_id=27966",
+   "lat": -33.9130646,
+   "lon": 151.1729108,
+   "ids": {
+    "Sonic the Hedgehog (Arcade) (Jersey Jack, 2026)": 4629
+   },
+   "kind": "added",
+   "rank": 2.85,
+   "date": "2026-12-12",
+   "machines": [
+    "Sonic the Hedgehog (Arcade) (Jersey Jack, 2026)"
+   ],
+   "by": [
+    "ig247"
+   ],
+   "flags": {
+    "Sonic the Hedgehog (Arcade) (Jersey Jack, 2026)": [
+     "New release"
+    ]
+   }
+  },
+  {
+   "location_id": 15278,
+   "location_name": "Ettamogah Hotel",
+   "city": "Kellyville Ridge",
+   "link": "https://pinballmap.com/map?by_location_id=15278",
+   "lat": -33.701022,
+   "lon": 150.9283038,
+   "ids": {
+    "Metallica (Pro) (Stern, 2013)": 1591
+   },
+   "kind": "removed",
+   "rank": 4,
+   "date": "2026-12-15",
+   "machines": [
+    "Metallica (Pro) (Stern, 2013)"
+   ],
+   "by": [
+    "freddyvseddie"
+   ],
+   "flags": {}
+  },
+  {
+   "location_id": 25481,
+   "location_name": "Lennox Head Bowls Club",
+   "city": "Lennox Head",
+   "link": "https://pinballmap.com/map?by_location_id=25481",
+   "lat": -28.792151,
+   "lon": 153.5919563,
+   "ids": {
+    "Metallica (Pro) (Stern, 2013)": 1591,
+    "AC/DC (Pro) (Stern, 2012)": 1219,
+    "Big Buck Hunter Pro (Stern, 2009)": 759
+   },
+   "kind": "condition",
+   "status": "amber",
+   "rank": 5,
+   "date": "2026-12-18",
+   "machine": "AC/DC (Pro) (Stern, 2012)",
+   "comment": "This machine needs a clean and flippers need a service. No power and the right gets stuck, very little power.\n\n$2 for 4 balls but you won\u2019t get a satisfying game. \n\nI\u2019ve reported it to the club at least 3 times as well as the owner. \n\nA reply would be great!",
+   "user": "bogandhi",
+   "by": [
+    "bogandhi"
+   ],
+   "flags": {}
+  }
+ ],
+ "confirmations": 1
+}
