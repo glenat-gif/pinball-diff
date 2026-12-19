@@ -1,0 +1,117 @@
+{
+ "items": [
+  {
+   "location_id": 31238,
+   "location_name": "Star Hotel Eidsvold",
+   "city": "Eidsvold",
+   "link": "https://pinballmap.com/map?by_location_id=31238",
+   "lat": -25.3720231,
+   "lon": 151.1236764,
+   "ids": {
+    "Dialed In! (Jersey Jack, 2017)": 2756
+   },
+   "kind": "new_venue",
+   "rank": 0,
+   "date": "2026-12-17",
+   "machines": [
+    "Dialed In! (Jersey Jack, 2017)"
+   ],
+   "by": [
+    "Tobybrown75"
+   ],
+   "flags": {}
+  },
+  {
+   "location_id": 30027,
+   "location_name": "BeastieMonk",
+   "city": "Ipswich",
+   "link": "https://pinballmap.com/map?by_location_id=30027",
+   "lat": -27.6122298,
+   "lon": 152.7619663,
+   "ids": {
+    "Black Jack (Bally, 1977)": 833,
+    "Fish Tales (Williams, 1992)": 654,
+    "Jurassic Park (Premium) (Stern, 2019)": 3169
+   },
+   "kind": "rotation",
+   "rank": 2.85,
+   "date": "2026-12-13",
+   "machines": [
+    "Jurassic Park (Premium) (Stern, 2019)"
+   ],
+   "out": [
+    "Black Jack (Bally, 1977)",
+    "Fish Tales (Williams, 1992)"
+   ],
+   "by": [
+    "beefcake"
+   ],
+   "flags": {
+    "Jurassic Park (Premium) (Stern, 2019)": [
+     "Premium"
+    ]
+   }
+  },
+  {
+   "location_id": 23158,
+   "location_name": "Pinball Planet",
+   "city": "Torquay",
+   "link": "https://pinballmap.com/map?by_location_id=23158",
+   "lat": -25.285744,
+   "lon": 152.870184,
+   "ids": {
+    "NBA Fastbreak (Bally, 1997)": 657,
+    "Fallout (Pro) (Stern, 2026)": 4703
+   },
+   "kind": "rotation",
+   "rank": 2.85,
+   "date": "2026-12-18",
+   "machines": [
+    "Fallout (Pro) (Stern, 2026)"
+   ],
+   "out": [
+    "NBA Fastbreak (Bally, 1997)"
+   ],
+   "by": [
+    "priest"
+   ],
+   "flags": {
+    "Fallout (Pro) (Stern, 2026)": [
+     "New release"
+    ]
+   }
+  },
+  {
+   "location_id": 27131,
+   "location_name": "Grove Social",
+   "city": "Ashgrove",
+   "link": "https://pinballmap.com/map?by_location_id=27131",
+   "lat": -27.4450333,
+   "lon": 152.9930324,
+   "ids": {
+    "Batman 66 (Premium) (Stern, 2016)": 2727,
+    "Godzilla (Pro) (Stern, 2021)": 3415,
+    "Creature from the Black Lagoon (Bally, 1992)": 647,
+    "No Good Gofers (Williams, 1997)": 644,
+    "Q-Bert's Quest (Gottlieb, 1983)": 1979
+   },
+   "kind": "rotation",
+   "rank": 2.9,
+   "date": "2026-12-19",
+   "machines": [
+    "Q-Bert's Quest (Gottlieb, 1983)"
+   ],
+   "out": [
+    "Batman 66 (Premium) (Stern, 2016)",
+    "Godzilla (Pro) (Stern, 2021)",
+    "Creature from the Black Lagoon (Bally, 1992)",
+    "No Good Gofers (Williams, 1997)"
+   ],
+   "by": [
+    "bt"
+   ],
+   "flags": {}
+  }
+ ],
+ "confirmations": 1
+}
