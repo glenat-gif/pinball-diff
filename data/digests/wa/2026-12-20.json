@@ -1,0 +1,31 @@
+{
+ "items": [
+  {
+   "location_id": 31179,
+   "location_name": "Timezone Galleria",
+   "city": "Morley",
+   "link": "https://pinballmap.com/map?by_location_id=31179",
+   "lat": -31.897026691134,
+   "lon": 115.898764390369,
+   "ids": {
+    "Pok\u00e9mon (LE) (Stern, 2026)": 4617
+   },
+   "kind": "added",
+   "rank": 2.85,
+   "date": "2026-12-17",
+   "machines": [
+    "Pok\u00e9mon (LE) (Stern, 2026)"
+   ],
+   "by": [
+    "AceGalaxi"
+   ],
+   "flags": {
+    "Pok\u00e9mon (LE) (Stern, 2026)": [
+     "Limited Edition",
+     "New release"
+    ]
+   }
+  }
+ ],
+ "confirmations": 6
+}
