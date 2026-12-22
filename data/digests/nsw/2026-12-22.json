@@ -1,0 +1,100 @@
+{
+ "items": [
+  {
+   "location_id": 25481,
+   "location_name": "Lennox Head Bowls Club",
+   "city": "Lennox Head",
+   "link": "https://pinballmap.com/map?by_location_id=25481",
+   "lat": -28.792151,
+   "lon": 153.5919563,
+   "ids": {
+    "Metallica (Pro) (Stern, 2013)": 1591,
+    "AC/DC (Pro) (Stern, 2012)": 1219,
+    "Big Buck Hunter Pro (Stern, 2009)": 759
+   },
+   "kind": "rotation",
+   "rank": 2.8,
+   "date": "2026-12-18",
+   "machines": [
+    "AC/DC (Pro) (Stern, 2012)",
+    "Big Buck Hunter Pro (Stern, 2009)"
+   ],
+   "out": [
+    "Metallica (Pro) (Stern, 2013)"
+   ],
+   "by": [
+    "bogandhi"
+   ],
+   "flags": {}
+  },
+  {
+   "location_id": 20095,
+   "location_name": "The Chippo Hotel",
+   "city": "Chippendale",
+   "link": "https://pinballmap.com/map?by_location_id=20095",
+   "lat": -33.8874303,
+   "lon": 151.1986107,
+   "ids": {
+    "TRON: Legacy (LE) (Stern, 2011)": 1129
+   },
+   "kind": "removed",
+   "rank": 4,
+   "date": "2026-12-22",
+   "machines": [
+    "TRON: Legacy (LE) (Stern, 2011)"
+   ],
+   "by": [
+    "jman88"
+   ],
+   "flags": {}
+  },
+  {
+   "location_id": 20102,
+   "location_name": "White Cockatoo Hotel",
+   "city": "Petersham",
+   "link": "https://pinballmap.com/map?by_location_id=20102",
+   "lat": -33.8933268,
+   "lon": 151.1557268,
+   "ids": {
+    "Fallout (Pro) (Stern, 2026)": 4703,
+    "Godzilla (Premium) (Stern, 2021)": 3416
+   },
+   "kind": "removed",
+   "rank": 4,
+   "date": "2026-12-17",
+   "machines": [
+    "Fallout (Pro) (Stern, 2026)",
+    "Godzilla (Premium) (Stern, 2021)"
+   ],
+   "by": [
+    "Bruce007"
+   ],
+   "flags": {}
+  },
+  {
+   "location_id": 25481,
+   "location_name": "Lennox Head Bowls Club",
+   "city": "Lennox Head",
+   "link": "https://pinballmap.com/map?by_location_id=25481",
+   "lat": -28.792151,
+   "lon": 153.5919563,
+   "ids": {
+    "Metallica (Pro) (Stern, 2013)": 1591,
+    "AC/DC (Pro) (Stern, 2012)": 1219,
+    "Big Buck Hunter Pro (Stern, 2009)": 759
+   },
+   "kind": "condition",
+   "status": "amber",
+   "rank": 5,
+   "date": "2026-12-18",
+   "machine": "AC/DC (Pro) (Stern, 2012)",
+   "comment": "This machine needs a clean and flippers need a service. No power and the right gets stuck, very little power.\n\n$2 for 4 balls but you won\u2019t get a satisfying game. \n\nI\u2019ve reported it to the club at least 3 times as well as the owner. \n\nA reply would be great!",
+   "user": "bogandhi",
+   "by": [
+    "bogandhi"
+   ],
+   "flags": {}
+  }
+ ],
+ "confirmations": 1
+}

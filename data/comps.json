@@ -1,13 +1,13 @@
 {
- "fetched": "2026-12-22",
+ "fetched": "2026-12-23",
  "report": [
   {
    "query": {
     "country": "Australia"
    },
    "type": "Tournament",
-   "total_results": 96,
-   "rows": 96,
+   "total_results": 99,
+   "rows": 99,
    "keys": [
     "search_filter",
     "total_results",
@@ -752,6 +752,27 @@
    "ranking": "MAIN",
    "women": false,
    "link": "https://www.ifpapinball.com/tournaments/view.php?t=125503",
+   "photo": ""
+  },
+  {
+   "id": "127279",
+   "name": "Fallout Launch Party - Wasteland Showdown",
+   "event": "Launch Party",
+   "type": "Tournament",
+   "start": "2027-01-17",
+   "end": "2027-01-17",
+   "venue": "The Park",
+   "city": "Coomera",
+   "state": "QLD",
+   "lat": -27.8528,
+   "lon": 153.3145,
+   "zone": "qld",
+   "website": "https://www.facebook.com/p/ParkNplunge-100057368742650",
+   "director": "Gordon MacMaster",
+   "format": "Matchplay Qualifying / Match Play",
+   "ranking": "MAIN",
+   "women": false,
+   "link": "https://www.ifpapinball.com/tournaments/view.php?t=127279",
    "photo": ""
   },
   {
@@ -1595,6 +1616,27 @@
    "photo": ""
   },
   {
+   "id": "127280",
+   "name": "ParkNPlunge",
+   "event": "",
+   "type": "Tournament",
+   "start": "2027-02-08",
+   "end": "2027-02-08",
+   "venue": "The Park",
+   "city": "Coomera",
+   "state": "QLD",
+   "lat": -27.8528,
+   "lon": 153.3145,
+   "zone": "qld",
+   "website": "https://www.facebook.com/p/ParkNplunge-100057368742650",
+   "director": "Gordon MacMaster",
+   "format": "Max Match Play",
+   "ranking": "MAIN",
+   "women": false,
+   "link": "https://www.ifpapinball.com/tournaments/view.php?t=127280",
+   "photo": ""
+  },
+  {
    "id": "125998",
    "name": "Pinball at The Basement",
    "event": "",
@@ -2012,6 +2054,27 @@
    "ranking": "MAIN",
    "women": false,
    "link": "https://www.ifpapinball.com/tournaments/view.php?t=124952",
+   "photo": ""
+  },
+  {
+   "id": "126282",
+   "name": "Illawarra Frenzy 210227",
+   "event": "",
+   "type": "Tournament",
+   "start": "2027-02-21",
+   "end": "2027-02-21",
+   "venue": "Illawarra Clubhouse  147 Kembla St  Wollongong NSW 2500",
+   "city": "Wollongong",
+   "state": "NSW",
+   "lat": -34.4346,
+   "lon": 150.8958,
+   "zone": "nsw",
+   "website": "https://www.facebook.com/profile.php?id=100083023758401",
+   "director": "Paul Soutter",
+   "format": "Flip Frenzy / Match Play",
+   "ranking": "MAIN",
+   "women": false,
+   "link": "https://www.ifpapinball.com/tournaments/view.php?t=126282",
    "photo": ""
   }
  ]

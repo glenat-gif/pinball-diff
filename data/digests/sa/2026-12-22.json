@@ -1,0 +1,78 @@
+{
+ "items": [
+  {
+   "location_id": 28390,
+   "location_name": "Klingner's Kitchen",
+   "city": "Jamestown",
+   "link": "https://pinballmap.com/map?by_location_id=28390",
+   "lat": -33.2031396,
+   "lon": 138.6033836,
+   "ids": {
+    "Twilight Zone (Bally, 1993)": 697,
+    "Baywatch (Sega, 1995)": 882,
+    "Swords Of Fury (Williams, 1988)": 750,
+    "Star Wars (Data East, 1992)": 694
+   },
+   "kind": "rotation",
+   "rank": 2.7,
+   "date": "2026-12-16",
+   "machines": [
+    "Baywatch (Sega, 1995)",
+    "Swords Of Fury (Williams, 1988)",
+    "Star Wars (Data East, 1992)"
+   ],
+   "out": [
+    "Twilight Zone (Bally, 1993)"
+   ],
+   "by": [
+    "ashtroboy"
+   ],
+   "flags": {}
+  },
+  {
+   "location_id": 13190,
+   "location_name": "Grass Roots Vintage",
+   "city": "Hahndorf",
+   "link": "https://pinballmap.com/map?by_location_id=13190",
+   "lat": -35.0320239,
+   "lon": 138.8120214,
+   "ids": {
+    "Dracula (Stern Electronics, 1979)": 867
+   },
+   "kind": "added",
+   "rank": 2.9,
+   "date": "2026-12-21",
+   "machines": [
+    "Dracula (Stern Electronics, 1979)"
+   ],
+   "by": [
+    "sammijamhalen"
+   ],
+   "flags": {}
+  },
+  {
+   "location_id": 26644,
+   "location_name": "The Beachouse",
+   "city": "Glenelg",
+   "link": "https://pinballmap.com/map?by_location_id=26644",
+   "lat": -34.9794061,
+   "lon": 138.5119956,
+   "ids": {
+    "Lord of the Rings (Stern, 2003)": 662,
+    "Pirates of the Caribbean (Stern, 2006)": 676
+   },
+   "kind": "removed",
+   "rank": 4,
+   "date": "2026-12-16",
+   "machines": [
+    "Lord of the Rings (Stern, 2003)",
+    "Pirates of the Caribbean (Stern, 2006)"
+   ],
+   "by": [
+    "imczr"
+   ],
+   "flags": {}
+  }
+ ],
+ "confirmations": 0
+}
