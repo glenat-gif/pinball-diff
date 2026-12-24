@@ -1,0 +1,193 @@
+{
+ "items": [
+  {
+   "location_id": 24505,
+   "location_name": "The Ice ArenA",
+   "city": "Thebarton",
+   "link": "https://pinballmap.com/map?by_location_id=24505",
+   "lat": -34.9193556,
+   "lon": 138.5784795,
+   "ids": {
+    "Creature from the Black Lagoon (Bally, 1992)": 647,
+    "Teenage Mutant Ninja Turtles (Premium) (Stern, 2020)": 3254
+   },
+   "kind": "rotation",
+   "rank": 2.85,
+   "date": "2026-12-23",
+   "machines": [
+    "Teenage Mutant Ninja Turtles (Premium) (Stern, 2020)"
+   ],
+   "out": [
+    "Creature from the Black Lagoon (Bally, 1992)"
+   ],
+   "by": [
+    "imczr"
+   ],
+   "flags": {
+    "Teenage Mutant Ninja Turtles (Premium) (Stern, 2020)": [
+     "Premium"
+    ]
+   }
+  },
+  {
+   "location_id": 29282,
+   "location_name": "Troll Aus Pty Ltd",
+   "city": "Brompton",
+   "link": "https://pinballmap.com/map?by_location_id=29282",
+   "lat": -34.8945241,
+   "lon": 138.5798489,
+   "ids": {
+    "Pok\u00e9mon (Premium) (Stern, 2026)": 4616
+   },
+   "kind": "added",
+   "rank": 2.85,
+   "date": "2026-12-23",
+   "machines": [
+    "Pok\u00e9mon (Premium) (Stern, 2026)"
+   ],
+   "by": [
+    "imczr"
+   ],
+   "flags": {
+    "Pok\u00e9mon (Premium) (Stern, 2026)": [
+     "Premium",
+     "New release"
+    ]
+   }
+  },
+  {
+   "location_id": 13190,
+   "location_name": "Grass Roots Vintage",
+   "city": "Hahndorf",
+   "link": "https://pinballmap.com/map?by_location_id=13190",
+   "lat": -35.0320239,
+   "lon": 138.8120214,
+   "ids": {
+    "Dracula (Stern Electronics, 1979)": 867
+   },
+   "kind": "added",
+   "rank": 2.9,
+   "date": "2026-12-21",
+   "machines": [
+    "Dracula (Stern Electronics, 1979)"
+   ],
+   "by": [
+    "sammijamhalen"
+   ],
+   "flags": {}
+  },
+  {
+   "location_id": 26486,
+   "location_name": "The HandleBar HomeBase",
+   "city": "Adelaide",
+   "link": "https://pinballmap.com/map?by_location_id=26486",
+   "lat": -34.9282733,
+   "lon": 138.594732,
+   "ids": {
+    "Family Guy (Stern, 2006)": 664
+   },
+   "kind": "added",
+   "rank": 2.9,
+   "date": "2026-12-23",
+   "machines": [
+    "Family Guy (Stern, 2006)"
+   ],
+   "by": [
+    "imczr"
+   ],
+   "flags": {}
+  },
+  {
+   "location_id": 28123,
+   "location_name": "Wizbang Family Fun Centre",
+   "city": "Saint Agnes",
+   "link": "https://pinballmap.com/map?by_location_id=28123",
+   "lat": -34.8317531,
+   "lon": 138.7058911,
+   "ids": {
+    "Wheel of Fortune (Stern, 2007)": 693,
+    "Indiana Jones (Stern, 2008)": 653
+   },
+   "kind": "rotation",
+   "rank": 2.9,
+   "date": "2026-12-23",
+   "machines": [
+    "Indiana Jones (Stern, 2008)"
+   ],
+   "out": [
+    "Wheel of Fortune (Stern, 2007)"
+   ],
+   "by": [
+    "beerloveandpinball"
+   ],
+   "flags": {}
+  },
+  {
+   "location_id": 22690,
+   "location_name": "Adelaide Comics Centre",
+   "city": "Adelaide",
+   "link": "https://pinballmap.com/map?by_location_id=22690",
+   "lat": -34.922975,
+   "lon": 138.6037722,
+   "ids": {
+    "The Incredible Hulk (Gottlieb, 1977)": 786
+   },
+   "kind": "condition",
+   "status": "amber",
+   "rank": 5,
+   "date": "2026-12-23",
+   "machine": "The Incredible Hulk (Gottlieb, 1977)",
+   "comment": "This machine is out of order",
+   "user": "Tasoreal",
+   "by": [
+    "Tasoreal"
+   ],
+   "flags": {}
+  },
+  {
+   "location_id": 30513,
+   "location_name": "My Dead Grandpa",
+   "city": "Adelaide",
+   "link": "https://pinballmap.com/map?by_location_id=30513",
+   "lat": -34.9266542,
+   "lon": 138.5926925,
+   "ids": {
+    "Dirty Harry (Williams, 1995)": 716
+   },
+   "kind": "condition",
+   "status": "amber",
+   "rank": 5,
+   "date": "2026-12-23",
+   "machine": "Dirty Harry (Williams, 1995)",
+   "comment": "Machine is out of order",
+   "user": "Tasoreal",
+   "by": [
+    "Tasoreal"
+   ],
+   "flags": {}
+  },
+  {
+   "location_id": 26313,
+   "location_name": "Portland Hotel",
+   "city": "Port Adelaide",
+   "link": "https://pinballmap.com/map?by_location_id=26313",
+   "lat": -34.85034,
+   "lon": 138.5086673,
+   "ids": {
+    "The Munsters (LE) (Stern, 2019)": 3101
+   },
+   "kind": "condition",
+   "status": "amber",
+   "rank": 5,
+   "date": "2026-12-23",
+   "machine": "The Munsters (LE) (Stern, 2019)",
+   "comment": "left flipper is dead",
+   "user": "vomitlaunch33",
+   "by": [
+    "vomitlaunch33"
+   ],
+   "flags": {}
+  }
+ ],
+ "confirmations": 2
+}

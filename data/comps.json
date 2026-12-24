@@ -1,13 +1,13 @@
 {
- "fetched": "2026-12-24",
+ "fetched": "2026-12-25",
  "report": [
   {
    "query": {
     "country": "Australia"
    },
    "type": "Tournament",
-   "total_results": 96,
-   "rows": 96,
+   "total_results": 100,
+   "rows": 100,
    "keys": [
     "search_filter",
     "total_results",
@@ -689,6 +689,27 @@
    "ranking": "MAIN",
    "women": false,
    "link": "https://www.ifpapinball.com/tournaments/view.php?t=123996",
+   "photo": ""
+  },
+  {
+   "id": "127402",
+   "name": "Beercade Australia January 2026",
+   "event": "",
+   "type": "Tournament",
+   "start": "2027-01-16",
+   "end": "2027-01-16",
+   "venue": "",
+   "city": "Redfern",
+   "state": "NSW",
+   "lat": -33.8922,
+   "lon": 151.2008,
+   "zone": "nsw",
+   "website": "https://matchplay.live/beercade2026",
+   "director": "Beercade Australia",
+   "format": "Match Play",
+   "ranking": "MAIN",
+   "women": false,
+   "link": "https://www.ifpapinball.com/tournaments/view.php?t=127402",
    "photo": ""
   },
   {
@@ -1679,6 +1700,27 @@
    "photo": ""
   },
   {
+   "id": "127378",
+   "name": "Illawarra Frenzy 110227",
+   "event": "",
+   "type": "Tournament",
+   "start": "2027-02-11",
+   "end": "2027-02-11",
+   "venue": "Illawarra Clubhouse  147 Kembla St   Wollongong NSW 2500",
+   "city": "Wollongong",
+   "state": "NSW",
+   "lat": -34.4346,
+   "lon": 150.8958,
+   "zone": "nsw",
+   "website": "https://www.facebook.com/profile.php?id=100083023758401",
+   "director": "Paul Soutter",
+   "format": "Flip Frenzy / Match Play",
+   "ranking": "MAIN",
+   "women": false,
+   "link": "https://www.ifpapinball.com/tournaments/view.php?t=127378",
+   "photo": ""
+  },
+  {
    "id": "125345",
    "name": "Pinducation \"Goodwood\" 2027 @ Suburban Brewing # 2",
    "event": "",
@@ -2033,6 +2075,48 @@
    "ranking": "MAIN",
    "women": false,
    "link": "https://www.ifpapinball.com/tournaments/view.php?t=126282",
+   "photo": ""
+  },
+  {
+   "id": "127379",
+   "name": "Illawarra Frenzy 210227",
+   "event": "",
+   "type": "Tournament",
+   "start": "2027-02-21",
+   "end": "2027-02-21",
+   "venue": "Illawarra Clubhouse   147 Kembla St   Wollongong NSW 2500",
+   "city": "Wollongong",
+   "state": "NSW",
+   "lat": -34.4346,
+   "lon": 150.8958,
+   "zone": "nsw",
+   "website": "https://www.facebook.com/profile.php?id=100083023758401",
+   "director": "Paul Soutter",
+   "format": "Flip Frenzy / Match Play",
+   "ranking": "MAIN",
+   "women": false,
+   "link": "https://www.ifpapinball.com/tournaments/view.php?t=127379",
+   "photo": ""
+  },
+  {
+   "id": "123876",
+   "name": "Tuesdays at Tatts - Stern Army",
+   "event": "",
+   "type": "Tournament",
+   "start": "2027-02-23",
+   "end": "2027-02-23",
+   "venue": "Tattersalls Hotel  Station St & Union Ln",
+   "city": "Penrith",
+   "state": "NSW",
+   "lat": -33.7534,
+   "lon": 150.6947,
+   "zone": "nsw",
+   "website": "https://www.aussiearcade.com/topic/107792-tuesdays-tatts-2027-last-tues-of-the-month-stern-army/",
+   "director": "Justin Withnell",
+   "format": "Matchplay Qualifying / Match Play",
+   "ranking": "MAIN",
+   "women": false,
+   "link": "https://www.ifpapinball.com/tournaments/view.php?t=123876",
    "photo": ""
   }
  ]
