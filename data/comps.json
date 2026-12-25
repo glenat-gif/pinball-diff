@@ -1,13 +1,13 @@
 {
- "fetched": "2026-12-25",
+ "fetched": "2026-12-26",
  "report": [
   {
    "query": {
     "country": "Australia"
    },
    "type": "Tournament",
-   "total_results": 100,
-   "rows": 100,
+   "total_results": 101,
+   "rows": 101,
    "keys": [
     "search_filter",
     "total_results",
@@ -2117,6 +2117,27 @@
    "ranking": "MAIN",
    "women": false,
    "link": "https://www.ifpapinball.com/tournaments/view.php?t=123876",
+   "photo": ""
+  },
+  {
+   "id": "126463",
+   "name": "Stern Army February Saloon Barcade Matchplay Tourn",
+   "event": "",
+   "type": "Tournament",
+   "start": "2027-02-24",
+   "end": "2027-02-24",
+   "venue": "",
+   "city": "Edithvale",
+   "state": "VIC",
+   "lat": -38.039,
+   "lon": 145.1085,
+   "zone": "vic",
+   "website": "https://saloonbarcade.com.au/",
+   "director": "Grant Budge",
+   "format": "Match Play",
+   "ranking": "MAIN",
+   "women": false,
+   "link": "https://www.ifpapinball.com/tournaments/view.php?t=126463",
    "photo": ""
   }
  ]

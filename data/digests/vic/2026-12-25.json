@@ -1,0 +1,53 @@
+{
+ "items": [
+  {
+   "location_id": 22623,
+   "location_name": "Holmes Hall",
+   "city": "Moonee Ponds",
+   "link": "https://pinballmap.com/map?by_location_id=22623",
+   "lat": -37.7665904,
+   "lon": 144.9188827,
+   "ids": {
+    "The Simpsons Pinball Party (Stern, 2003)": 682,
+    "Batman: The Dark Knight (Stern, 2008)": 652
+   },
+   "kind": "rotation",
+   "rank": 2.9,
+   "date": "2026-12-22",
+   "machines": [
+    "Batman: The Dark Knight (Stern, 2008)"
+   ],
+   "out": [
+    "The Simpsons Pinball Party (Stern, 2003)"
+   ],
+   "by": [
+    "EGG"
+   ],
+   "flags": {}
+  },
+  {
+   "location_id": 22623,
+   "location_name": "Holmes Hall",
+   "city": "Moonee Ponds",
+   "link": "https://pinballmap.com/map?by_location_id=22623",
+   "lat": -37.7665904,
+   "lon": 144.9188827,
+   "ids": {
+    "The Simpsons Pinball Party (Stern, 2003)": 682,
+    "Batman: The Dark Knight (Stern, 2008)": 652
+   },
+   "kind": "condition",
+   "status": "note",
+   "rank": 6,
+   "date": "2026-12-22",
+   "machine": "Batman: The Dark Knight (Stern, 2008)",
+   "comment": "Has card reader for payments",
+   "user": "EGG",
+   "by": [
+    "EGG"
+   ],
+   "flags": {}
+  }
+ ],
+ "confirmations": 2
+}
