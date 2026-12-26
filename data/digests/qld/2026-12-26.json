@@ -1,0 +1,99 @@
+{
+ "items": [
+  {
+   "location_id": 14778,
+   "location_name": "The Park Coomera",
+   "city": "Coomera",
+   "link": "https://pinballmap.com/map?by_location_id=14778",
+   "lat": -27.8555051,
+   "lon": 153.3135258,
+   "ids": {
+    "Fallout (Pro) (Stern, 2026)": 4703
+   },
+   "kind": "added",
+   "rank": 2.85,
+   "date": "2026-12-20",
+   "machines": [
+    "Fallout (Pro) (Stern, 2026)"
+   ],
+   "by": [
+    "quokka"
+   ],
+   "flags": {
+    "Fallout (Pro) (Stern, 2026)": [
+     "New release"
+    ]
+   }
+  },
+  {
+   "location_id": 10189,
+   "location_name": "Land & Sea - Noosa Brewing Company",
+   "city": "Noosaville",
+   "link": "https://pinballmap.com/map?by_location_id=10189",
+   "lat": -26.4081219,
+   "lon": 153.0431534,
+   "ids": {
+    "Stranger Things (Pro) (Stern, 2019)": 3226,
+    "Star Wars (Pro) (Stern, 2017)": 2843
+   },
+   "kind": "rotation",
+   "rank": 2.9,
+   "date": "2026-12-20",
+   "machines": [
+    "Stranger Things (Pro) (Stern, 2019)"
+   ],
+   "out": [
+    "Star Wars (Pro) (Stern, 2017)"
+   ],
+   "by": [
+    "AceGalaxi"
+   ],
+   "flags": {}
+  },
+  {
+   "location_id": 9885,
+   "location_name": "Netherworld",
+   "city": "Fortitude Valley",
+   "link": "https://pinballmap.com/map?by_location_id=9885",
+   "lat": -27.4558148,
+   "lon": 153.0321039,
+   "ids": {
+    "Scared Stiff (Bally, 1996)": 648
+   },
+   "kind": "removed",
+   "rank": 4,
+   "date": "2026-12-24",
+   "machines": [
+    "Scared Stiff (Bally, 1996)"
+   ],
+   "by": [
+    "jimmynails"
+   ],
+   "flags": {}
+  },
+  {
+   "location_id": 10189,
+   "location_name": "Land & Sea - Noosa Brewing Company",
+   "city": "Noosaville",
+   "link": "https://pinballmap.com/map?by_location_id=10189",
+   "lat": -26.4081219,
+   "lon": 153.0431534,
+   "ids": {
+    "Stranger Things (Pro) (Stern, 2019)": 3226,
+    "Star Wars (Pro) (Stern, 2017)": 2843
+   },
+   "kind": "condition",
+   "status": "note",
+   "rank": 6,
+   "date": "2026-12-20",
+   "machine": "Stranger Things (Pro) (Stern, 2019)",
+   "comment": "Great machine! So pretty.",
+   "user": "AceGalaxi",
+   "by": [
+    "AceGalaxi"
+   ],
+   "flags": {}
+  }
+ ],
+ "confirmations": 3
+}
