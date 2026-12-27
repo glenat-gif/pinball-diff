@@ -1,0 +1,49 @@
+{
+ "items": [
+  {
+   "location_id": 25265,
+   "location_name": "Timezone Busselton",
+   "city": "Busselton",
+   "link": "https://pinballmap.com/map?by_location_id=25265",
+   "lat": -33.6511819,
+   "lon": 115.3440686,
+   "ids": {
+    "Jurassic Park (Pro) (Stern, 2019)": 3167
+   },
+   "kind": "condition",
+   "status": "amber",
+   "rank": 5,
+   "date": "2026-12-22",
+   "machine": "Jurassic Park (Pro) (Stern, 2019)",
+   "comment": "Was switched off on my Dec 16th visit. Looked like missing rubber on slingshots is the cause. It\u2019s been missing the truck since before I started playing it in 2025.",
+   "user": "AceGalaxi",
+   "by": [
+    "AceGalaxi"
+   ],
+   "flags": {}
+  },
+  {
+   "location_id": 14892,
+   "location_name": "Timezone Midland",
+   "city": "Midland",
+   "link": "https://pinballmap.com/map?by_location_id=14892",
+   "lat": -31.8912504,
+   "lon": 116.0098032,
+   "ids": {
+    "Ghostbusters (Pro) (Stern, 2016)": 2569
+   },
+   "kind": "condition",
+   "status": "amber",
+   "rank": 5,
+   "date": "2026-12-23",
+   "machine": "Ghostbusters (Pro) (Stern, 2016)",
+   "comment": "Fun, but tough player. The right inner lane slows things down with a sticky solenoid. Tough to achieve ramps for a newb like me, but experienced players prob will love it.",
+   "user": "AceGalaxi",
+   "by": [
+    "AceGalaxi"
+   ],
+   "flags": {}
+  }
+ ],
+ "confirmations": 1
+}
