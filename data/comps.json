@@ -1,13 +1,13 @@
 {
- "fetched": "2026-12-28",
+ "fetched": "2026-12-29",
  "report": [
   {
    "query": {
     "country": "Australia"
    },
    "type": "Tournament",
-   "total_results": 109,
-   "rows": 109,
+   "total_results": 110,
+   "rows": 110,
    "keys": [
     "search_filter",
     "total_results",
@@ -2306,6 +2306,27 @@
    "ranking": "MAIN",
    "women": false,
    "link": "https://www.ifpapinball.com/tournaments/view.php?t=125348",
+   "photo": ""
+  },
+  {
+   "id": "127467",
+   "name": "Australian Pinball Museum Group Matchplay",
+   "event": "",
+   "type": "Tournament",
+   "start": "2027-02-27",
+   "end": "2027-02-27",
+   "venue": "",
+   "city": "Nhill",
+   "state": "VIC",
+   "lat": -36.3344,
+   "lon": 141.6682,
+   "zone": "vic",
+   "website": "https://pinballmuseum.com.au/?p=Events",
+   "director": "Lyndon Carter",
+   "format": "Match Play",
+   "ranking": "MAIN",
+   "women": false,
+   "link": "https://www.ifpapinball.com/tournaments/view.php?t=127467",
    "photo": ""
   }
  ]

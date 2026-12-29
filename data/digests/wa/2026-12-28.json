@@ -1,0 +1,49 @@
+{
+ "items": [
+  {
+   "location_id": 25265,
+   "location_name": "Timezone Busselton",
+   "city": "Busselton",
+   "link": "https://pinballmap.com/map?by_location_id=25265",
+   "lat": -33.6511819,
+   "lon": 115.3440686,
+   "ids": {
+    "Jurassic Park (Pro) (Stern, 2019)": 3167
+   },
+   "kind": "condition",
+   "status": "amber",
+   "rank": 5,
+   "date": "2026-12-28",
+   "machine": "Jurassic Park (Pro) (Stern, 2019)",
+   "comment": "As at 28/12/26 it\u2019s back up n running. Still no truck piece. And the ball commonly gets stuck under the right ramp. I\u2019ll inform Timezone. Still highly enjoyable.",
+   "user": "AceGalaxi",
+   "by": [
+    "AceGalaxi"
+   ],
+   "flags": {}
+  },
+  {
+   "location_id": 14892,
+   "location_name": "Timezone Midland",
+   "city": "Midland",
+   "link": "https://pinballmap.com/map?by_location_id=14892",
+   "lat": -31.8912504,
+   "lon": 116.0098032,
+   "ids": {
+    "Ghostbusters (Pro) (Stern, 2016)": 2569
+   },
+   "kind": "condition",
+   "status": "amber",
+   "rank": 5,
+   "date": "2026-12-23",
+   "machine": "Ghostbusters (Pro) (Stern, 2016)",
+   "comment": "Fun, but tough player. The right inner lane slows things down with a sticky solenoid. Tough to achieve ramps for a newb like me, but experienced players prob will love it.",
+   "user": "AceGalaxi",
+   "by": [
+    "AceGalaxi"
+   ],
+   "flags": {}
+  }
+ ],
+ "confirmations": 1
+}
