@@ -1,0 +1,26 @@
+{
+ "items": [
+  {
+   "location_id": 9885,
+   "location_name": "Netherworld",
+   "city": "Fortitude Valley",
+   "link": "https://pinballmap.com/map?by_location_id=9885",
+   "lat": -27.4558148,
+   "lon": 153.0321039,
+   "ids": {
+    "Scared Stiff (Bally, 1996)": 648
+   },
+   "kind": "removed",
+   "rank": 4,
+   "date": "2026-12-24",
+   "machines": [
+    "Scared Stiff (Bally, 1996)"
+   ],
+   "by": [
+    "jimmynails"
+   ],
+   "flags": {}
+  }
+ ],
+ "confirmations": 0
+}

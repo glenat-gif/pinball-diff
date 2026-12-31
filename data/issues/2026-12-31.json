@@ -1,0 +1,1029 @@
+{
+ "date": "2026-12-31",
+ "since": "2026-12-24",
+ "until": "2026-12-30",
+ "zones": [
+  {
+   "zone": "vic",
+   "label": "Victoria",
+   "since": "2026-12-24",
+   "until": "2026-12-30",
+   "items": [
+    {
+     "location_id": 18887,
+     "location_name": "The Pinball Parlour",
+     "city": "Campbellfield",
+     "link": "https://pinballmap.com/map?by_location_id=18887",
+     "lat": -37.6668223,
+     "lon": 144.9558168,
+     "ids": {
+      "Tales of the Arabian Nights (30th Anniversary) (Pedretti, 2026)": 4669,
+      "Tales of the Arabian Nights (Legacy) (Pedretti, 2026)": 4628
+     },
+     "kind": "swap",
+     "rank": 1.95,
+     "date": "2026-12-30",
+     "out": "Tales of the Arabian Nights (Legacy) (Pedretti, 2026)",
+     "in": "Tales of the Arabian Nights (30th Anniversary) (Pedretti, 2026)",
+     "by": [
+      "j_coolstar"
+     ],
+     "flags": {
+      "Tales of the Arabian Nights (30th Anniversary) (Pedretti, 2026)": [
+       "New release"
+      ]
+     },
+     "zone": "vic"
+    },
+    {
+     "location_id": 12586,
+     "location_name": "Peacock Inn Hotel",
+     "city": "Northcote",
+     "link": "https://pinballmap.com/map?by_location_id=12586",
+     "lat": -37.774085,
+     "lon": 144.998227,
+     "ids": {
+      "Avengers: Infinity Quest (Pro) (Stern, 2020)": 3267,
+      "Iron Maiden: Legacy of the Beast (Pro) (Stern, 2018)": 2923
+     },
+     "kind": "rotation",
+     "rank": 2.9,
+     "date": "2026-12-26",
+     "machines": [
+      "Iron Maiden: Legacy of the Beast (Pro) (Stern, 2018)"
+     ],
+     "out": [
+      "Avengers: Infinity Quest (Pro) (Stern, 2020)"
+     ],
+     "by": [
+      "hbelliveau79"
+     ],
+     "flags": {},
+     "zone": "vic"
+    },
+    {
+     "location_id": 22564,
+     "location_name": "General Public Melbourne Corio",
+     "city": "Corio",
+     "link": "https://pinballmap.com/map?by_location_id=22564",
+     "lat": -38.075528,
+     "lon": 144.3561671,
+     "ids": {
+      "Pirates of the Caribbean (Stern, 2006)": 676,
+      "Ghostbusters (Pro) (Stern, 2016)": 2569
+     },
+     "kind": "condition",
+     "status": "amber",
+     "rank": 5,
+     "date": "2026-12-29",
+     "machine": "Pirates of the Caribbean (Stern, 2006)",
+     "comment": "Game missing Pirate ship plus modes activated from sinking the ship (best part of this game imo)",
+     "user": "sc0ttf",
+     "by": [
+      "sc0ttf"
+     ],
+     "flags": {},
+     "zone": "vic"
+    },
+    {
+     "location_id": 12586,
+     "location_name": "Peacock Inn Hotel",
+     "city": "Northcote",
+     "link": "https://pinballmap.com/map?by_location_id=12586",
+     "lat": -37.774085,
+     "lon": 144.998227,
+     "ids": {
+      "Avengers: Infinity Quest (Pro) (Stern, 2020)": 3267,
+      "Iron Maiden: Legacy of the Beast (Pro) (Stern, 2018)": 2923
+     },
+     "kind": "condition",
+     "status": "amber",
+     "rank": 5,
+     "date": "2026-12-26",
+     "machine": "Iron Maiden: Legacy of the Beast (Pro) (Stern, 2018)",
+     "comment": "Turned off per previous report",
+     "user": "hbelliveau79",
+     "by": [
+      "hbelliveau79"
+     ],
+     "flags": {},
+     "zone": "vic"
+    },
+    {
+     "location_id": 22564,
+     "location_name": "General Public Melbourne Corio",
+     "city": "Corio",
+     "link": "https://pinballmap.com/map?by_location_id=22564",
+     "lat": -38.075528,
+     "lon": 144.3561671,
+     "ids": {
+      "Pirates of the Caribbean (Stern, 2006)": 676,
+      "Ghostbusters (Pro) (Stern, 2016)": 2569
+     },
+     "kind": "condition",
+     "status": "note",
+     "rank": 6,
+     "date": "2026-12-29",
+     "machine": "Ghostbusters (Pro) (Stern, 2016)",
+     "comment": "Beautiful machine",
+     "user": "sc0ttf",
+     "by": [
+      "sc0ttf"
+     ],
+     "flags": {}
+    },
+    {
+     "location_id": 28991,
+     "location_name": "The Servo Lakes Entrance",
+     "city": "Lakes Entrance",
+     "link": "https://pinballmap.com/map?by_location_id=28991",
+     "lat": -37.8789418,
+     "lon": 147.9941532,
+     "ids": {
+      "Pok\u00e9mon (Pro) (Stern, 2026)": 4615,
+      "Deadpool (Pro) (Stern, 2018)": 3022,
+      "Stranger Things (Pro) (Stern, 2019)": 3226
+     },
+     "kind": "condition",
+     "status": "note",
+     "rank": 6,
+     "date": "2026-12-28",
+     "machine": "Pok\u00e9mon (Pro) (Stern, 2026)",
+     "comment": "$3 a game, has credit card reader",
+     "user": "Egames",
+     "by": [
+      "Egames"
+     ],
+     "flags": {}
+    },
+    {
+     "location_id": 28991,
+     "location_name": "The Servo Lakes Entrance",
+     "city": "Lakes Entrance",
+     "link": "https://pinballmap.com/map?by_location_id=28991",
+     "lat": -37.8789418,
+     "lon": 147.9941532,
+     "ids": {
+      "Pok\u00e9mon (Pro) (Stern, 2026)": 4615,
+      "Deadpool (Pro) (Stern, 2018)": 3022,
+      "Stranger Things (Pro) (Stern, 2019)": 3226
+     },
+     "kind": "condition",
+     "status": "note",
+     "rank": 6,
+     "date": "2026-12-28",
+     "machine": "Deadpool (Pro) (Stern, 2018)",
+     "comment": "$2 a game, has credit card reader",
+     "user": "Egames",
+     "by": [
+      "Egames"
+     ],
+     "flags": {}
+    },
+    {
+     "location_id": 28991,
+     "location_name": "The Servo Lakes Entrance",
+     "city": "Lakes Entrance",
+     "link": "https://pinballmap.com/map?by_location_id=28991",
+     "lat": -37.8789418,
+     "lon": 147.9941532,
+     "ids": {
+      "Pok\u00e9mon (Pro) (Stern, 2026)": 4615,
+      "Deadpool (Pro) (Stern, 2018)": 3022,
+      "Stranger Things (Pro) (Stern, 2019)": 3226
+     },
+     "kind": "condition",
+     "status": "note",
+     "rank": 6,
+     "date": "2026-12-28",
+     "machine": "Stranger Things (Pro) (Stern, 2019)",
+     "comment": "$2 a game, has note taker but no card reader",
+     "user": "Egames",
+     "by": [
+      "Egames"
+     ],
+     "flags": {}
+    }
+   ],
+   "confirmations": 2
+  },
+  {
+   "zone": "nsw",
+   "label": "New South Wales and the ACT",
+   "since": "2026-12-24",
+   "until": "2026-12-30",
+   "items": [
+    {
+     "location_id": 13299,
+     "location_name": "Astro's Arcade Bar",
+     "city": "Newtown",
+     "link": "https://pinballmap.com/map?by_location_id=13299",
+     "lat": -33.8925779,
+     "lon": 151.186902,
+     "ids": {
+      "Teenage Mutant Ninja Turtles (Pro) (Stern, 2020)": 3255,
+      "Jurassic Park (Pro) (Stern, 2019)": 3167
+     },
+     "kind": "rotation",
+     "rank": 2.9,
+     "date": "2026-12-30",
+     "machines": [
+      "Jurassic Park (Pro) (Stern, 2019)"
+     ],
+     "out": [
+      "Teenage Mutant Ninja Turtles (Pro) (Stern, 2020)"
+     ],
+     "by": [
+      "j_coolstar"
+     ],
+     "flags": {},
+     "zone": "nsw"
+    },
+    {
+     "location_id": 17431,
+     "location_name": "Forest Lodge Hotel",
+     "city": "Forest Lodge",
+     "link": "https://pinballmap.com/map?by_location_id=17431",
+     "lat": -33.8839667,
+     "lon": 151.1846107,
+     "ids": {
+      "Medieval Madness (Williams, 1997)": 642,
+      "Elton John (PE) (Jersey Jack, 2023)": 3785
+     },
+     "kind": "rotation",
+     "rank": 2.9,
+     "date": "2026-12-30",
+     "machines": [
+      "Elton John (PE) (Jersey Jack, 2023)"
+     ],
+     "out": [
+      "Medieval Madness (Williams, 1997)"
+     ],
+     "by": [
+      "j_coolstar"
+     ],
+     "flags": {},
+     "zone": "nsw"
+    },
+    {
+     "location_id": 15747,
+     "location_name": "Koko Amusement",
+     "city": "Sydney",
+     "link": "https://pinballmap.com/map?by_location_id=15747",
+     "lat": -33.875580498245,
+     "lon": 151.206816352683,
+     "ids": {
+      "Stranger Things (Pro) (Stern, 2019)": 3226,
+      "The Uncanny X-Men (Pro) (Stern, 2024)": 4506,
+      "Fallout (Pro) (Stern, 2026)": 4703
+     },
+     "kind": "rotation",
+     "rank": 2.9,
+     "date": "2026-12-24",
+     "machines": [
+      "The Uncanny X-Men (Pro) (Stern, 2024)"
+     ],
+     "out": [
+      "Stranger Things (Pro) (Stern, 2019)"
+     ],
+     "by": [
+      "j_coolstar"
+     ],
+     "flags": {},
+     "zone": "nsw"
+    },
+    {
+     "location_id": 20102,
+     "location_name": "White Cockatoo Hotel",
+     "city": "Petersham",
+     "link": "https://pinballmap.com/map?by_location_id=20102",
+     "lat": -33.8933268,
+     "lon": 151.1557268,
+     "ids": {
+      "Fallout (Pro) (Stern, 2026)": 4703,
+      "Teenage Mutant Ninja Turtles (Pro) (Stern, 2020)": 3255,
+      "Godzilla (Premium) (Stern, 2021)": 3416
+     },
+     "kind": "added",
+     "rank": 2.9,
+     "date": "2026-12-28",
+     "machines": [
+      "Teenage Mutant Ninja Turtles (Pro) (Stern, 2020)"
+     ],
+     "by": [
+      "j_coolstar"
+     ],
+     "flags": {},
+     "zone": "nsw"
+    },
+    {
+     "location_id": 20102,
+     "location_name": "White Cockatoo Hotel",
+     "city": "Petersham",
+     "link": "https://pinballmap.com/map?by_location_id=20102",
+     "lat": -33.8933268,
+     "lon": 151.1557268,
+     "ids": {
+      "Fallout (Pro) (Stern, 2026)": 4703,
+      "Teenage Mutant Ninja Turtles (Pro) (Stern, 2020)": 3255,
+      "Godzilla (Premium) (Stern, 2021)": 3416
+     },
+     "kind": "returned",
+     "rank": 3.5,
+     "date": "2026-12-28",
+     "machines": [
+      "Fallout (Pro) (Stern, 2026)",
+      "Godzilla (Premium) (Stern, 2021)"
+     ],
+     "gone_since": "2026-12-17",
+     "by": [
+      "j_coolstar"
+     ],
+     "flags": {}
+    },
+    {
+     "location_id": 21515,
+     "location_name": "Tasman Holiday Parks - Merimbula",
+     "city": "Merimbula",
+     "link": "https://pinballmap.com/map?by_location_id=21515",
+     "lat": -36.8843204,
+     "lon": 149.9044766,
+     "ids": {
+      "Striker Xtreme (Stern, 2000)": 923
+     },
+     "kind": "removed",
+     "rank": 4,
+     "date": "2026-12-28",
+     "machines": [
+      "Striker Xtreme (Stern, 2000)"
+     ],
+     "by": [
+      "Egames"
+     ],
+     "flags": {},
+     "zone": "nsw"
+    },
+    {
+     "location_id": 25717,
+     "location_name": "Luna Park Sydney",
+     "city": "Milsons Point",
+     "link": "https://pinballmap.com/map?by_location_id=25717",
+     "lat": -33.8491375,
+     "lon": 151.2110128,
+     "ids": {
+      "Abra Ca Dabra (Gottlieb, 1975)": 1263
+     },
+     "kind": "condition",
+     "status": "amber",
+     "rank": 5,
+     "date": "2026-12-27",
+     "machine": "Abra Ca Dabra (Gottlieb, 1975)",
+     "comment": "Out of order",
+     "user": "ontario",
+     "by": [
+      "ontario"
+     ],
+     "flags": {},
+     "zone": "nsw"
+    },
+    {
+     "location_id": 25499,
+     "location_name": "The Beacham",
+     "city": "Darlinghurst",
+     "link": "https://pinballmap.com/map?by_location_id=25499",
+     "lat": -33.8817518,
+     "lon": 151.2189432,
+     "ids": {
+      "Tales of the Arabian Nights (Williams, 1996)": 650
+     },
+     "kind": "condition",
+     "status": "amber",
+     "rank": 5,
+     "date": "2026-12-29",
+     "machine": "Tales of the Arabian Nights (Williams, 1996)",
+     "comment": "Ball got stuck on left side of playfield and couldn\u2019t be nudged out. Another ball was already stuck near the left ramp. So if you start a new game, multiball will only be one ball. Machine is positioned poorly in relation to pool table, so pool players will bump into you while you\u2019re playing.",
+     "user": "ontario",
+     "by": [
+      "ontario"
+     ],
+     "flags": {},
+     "zone": "nsw"
+    },
+    {
+     "location_id": 15747,
+     "location_name": "Koko Amusement",
+     "city": "Sydney",
+     "link": "https://pinballmap.com/map?by_location_id=15747",
+     "lat": -33.875580498245,
+     "lon": 151.206816352683,
+     "ids": {
+      "Stranger Things (Pro) (Stern, 2019)": 3226,
+      "The Uncanny X-Men (Pro) (Stern, 2024)": 4506,
+      "Fallout (Pro) (Stern, 2026)": 4703
+     },
+     "kind": "condition",
+     "status": "green",
+     "rank": 6,
+     "date": "2026-12-26",
+     "machine": "Fallout (Pro) (Stern, 2026)",
+     "comment": "Plays great",
+     "user": "ontario",
+     "by": [
+      "ontario"
+     ],
+     "flags": {},
+     "zone": "nsw"
+    },
+    {
+     "location_id": 15747,
+     "location_name": "Koko Amusement",
+     "city": "Sydney",
+     "link": "https://pinballmap.com/map?by_location_id=15747",
+     "lat": -33.875580498245,
+     "lon": 151.206816352683,
+     "ids": {
+      "Stranger Things (Pro) (Stern, 2019)": 3226,
+      "The Uncanny X-Men (Pro) (Stern, 2024)": 4506,
+      "Fallout (Pro) (Stern, 2026)": 4703
+     },
+     "kind": "condition",
+     "status": "green",
+     "rank": 6,
+     "date": "2026-12-26",
+     "machine": "The Uncanny X-Men (Pro) (Stern, 2024)",
+     "comment": "Game set to 5 balls. Plays great",
+     "user": "ontario",
+     "by": [
+      "ontario"
+     ],
+     "flags": {},
+     "zone": "nsw"
+    },
+    {
+     "location_id": 21606,
+     "location_name": "Mosman Club",
+     "city": "Mosman",
+     "link": "https://pinballmap.com/map?by_location_id=21606",
+     "lat": -33.8283048,
+     "lon": 151.2437577,
+     "ids": {
+      "The Addams Family (Bally, 1992)": 687
+     },
+     "kind": "condition",
+     "status": "note",
+     "rank": 6,
+     "date": "2026-12-28",
+     "machine": "The Addams Family (Bally, 1992)",
+     "comment": "Floaty but plays OK. $2/game or 1 token for 2 games ($3.60 per token)",
+     "user": "ontario",
+     "by": [
+      "ontario"
+     ],
+     "flags": {}
+    },
+    {
+     "location_id": 26670,
+     "location_name": "Mountain Culture Brewery",
+     "city": "Redfern",
+     "link": "https://pinballmap.com/map?by_location_id=26670",
+     "lat": -33.8949317,
+     "lon": 151.1989066,
+     "ids": {
+      "Teenage Mutant Ninja Turtles (Premium) (Stern, 2020)": 3254
+     },
+     "kind": "condition",
+     "status": "note",
+     "rank": 6,
+     "date": "2026-12-26",
+     "machine": "Teenage Mutant Ninja Turtles (Premium) (Stern, 2020)",
+     "comment": "Plays fine. Takes coins and has a credit card reader, but it rejected my card (maybe because it\u2019s American)",
+     "user": "ontario",
+     "by": [
+      "ontario"
+     ],
+     "flags": {}
+    }
+   ],
+   "confirmations": 11
+  },
+  {
+   "zone": "qld",
+   "label": "Queensland",
+   "since": "2026-12-24",
+   "until": "2026-12-30",
+   "items": [
+    {
+     "location_id": 9885,
+     "location_name": "Netherworld",
+     "city": "Fortitude Valley",
+     "link": "https://pinballmap.com/map?by_location_id=9885",
+     "lat": -27.4558148,
+     "lon": 153.0321039,
+     "ids": {
+      "Scared Stiff (Bally, 1996)": 648
+     },
+     "kind": "removed",
+     "rank": 4,
+     "date": "2026-12-24",
+     "machines": [
+      "Scared Stiff (Bally, 1996)"
+     ],
+     "by": [
+      "jimmynails"
+     ],
+     "flags": {},
+     "zone": "qld"
+    }
+   ],
+   "confirmations": 0
+  },
+  {
+   "zone": "sa",
+   "label": "South Australia",
+   "since": "2026-12-24",
+   "until": "2026-12-30",
+   "items": [
+    {
+     "location_id": 28378,
+     "location_name": "JF&C",
+     "city": "Victor Harbor",
+     "link": "https://pinballmap.com/map?by_location_id=28378",
+     "lat": -35.5555807,
+     "lon": 138.62264,
+     "ids": {
+      "Twilight Zone (Bally, 1993)": 697,
+      "Tales of the Arabian Nights (Williams, 1996)": 650
+     },
+     "kind": "rotation",
+     "rank": 2.9,
+     "date": "2026-12-28",
+     "machines": [
+      "Tales of the Arabian Nights (Williams, 1996)"
+     ],
+     "out": [
+      "Twilight Zone (Bally, 1993)"
+     ],
+     "by": [
+      "CNT"
+     ],
+     "flags": {},
+     "zone": "sa"
+    },
+    {
+     "location_id": 23511,
+     "location_name": "The Dunes Mini Golf Park",
+     "city": "Victor Harbor",
+     "link": "https://pinballmap.com/map?by_location_id=23511",
+     "lat": -35.5571574,
+     "lon": 138.6246517,
+     "ids": {
+      "Bram Stoker's Dracula (Williams, 1993)": 659,
+      "Venom (Pro) (Stern, 2023)": 3738
+     },
+     "kind": "removed",
+     "rank": 4,
+     "date": "2026-12-28",
+     "machines": [
+      "Bram Stoker's Dracula (Williams, 1993)",
+      "Venom (Pro) (Stern, 2023)"
+     ],
+     "by": [
+      "CNT"
+     ],
+     "flags": {},
+     "zone": "sa"
+    },
+    {
+     "location_id": 19419,
+     "location_name": "The Windsor Hotel",
+     "city": "Windsor Gardens",
+     "link": "https://pinballmap.com/map?by_location_id=19419",
+     "lat": -34.8657114,
+     "lon": 138.6449186,
+     "ids": {
+      "James Bond 007 (Pro) (Stern, 2022)": 3640
+     },
+     "kind": "condition",
+     "status": "amber",
+     "rank": 5,
+     "date": "2026-12-27",
+     "machine": "James Bond 007 (Pro) (Stern, 2022)",
+     "comment": "Turned off for maintenance",
+     "user": "BTGEHLKEN",
+     "by": [
+      "BTGEHLKEN"
+     ],
+     "flags": {},
+     "zone": "sa"
+    }
+   ],
+   "confirmations": 3
+  },
+  {
+   "zone": "wa",
+   "label": "Western Australia",
+   "since": "2026-12-24",
+   "until": "2026-12-30",
+   "items": [
+    {
+     "location_id": 25265,
+     "location_name": "Timezone Busselton",
+     "city": "Busselton",
+     "link": "https://pinballmap.com/map?by_location_id=25265",
+     "lat": -33.6511819,
+     "lon": 115.3440686,
+     "ids": {
+      "Jurassic Park (Pro) (Stern, 2019)": 3167
+     },
+     "kind": "condition",
+     "status": "amber",
+     "rank": 5,
+     "date": "2026-12-28",
+     "machine": "Jurassic Park (Pro) (Stern, 2019)",
+     "comment": "As at 28/12/26 it\u2019s back up n running. Still no truck piece. And the ball commonly gets stuck under the right ramp. I\u2019ll inform Timezone. Still highly enjoyable.",
+     "user": "AceGalaxi",
+     "by": [
+      "AceGalaxi"
+     ],
+     "flags": {},
+     "zone": "wa"
+    },
+    {
+     "location_id": 25382,
+     "location_name": "Beerfarm",
+     "city": "Metricup",
+     "link": "https://pinballmap.com/map?by_location_id=25382",
+     "lat": -33.7864059,
+     "lon": 115.1487017,
+     "ids": {
+      "The Mandalorian (Pro) (Stern, 2021)": 3288,
+      "Teenage Mutant Ninja Turtles (Pro) (Stern, 2020)": 3255
+     },
+     "kind": "condition",
+     "status": "note",
+     "rank": 6,
+     "date": "2026-12-29",
+     "machine": "The Mandalorian (Pro) (Stern, 2021)",
+     "comment": "Cash only",
+     "user": "AceGalaxi",
+     "by": [
+      "AceGalaxi"
+     ],
+     "flags": {}
+    },
+    {
+     "location_id": 25382,
+     "location_name": "Beerfarm",
+     "city": "Metricup",
+     "link": "https://pinballmap.com/map?by_location_id=25382",
+     "lat": -33.7864059,
+     "lon": 115.1487017,
+     "ids": {
+      "The Mandalorian (Pro) (Stern, 2021)": 3288,
+      "Teenage Mutant Ninja Turtles (Pro) (Stern, 2020)": 3255
+     },
+     "kind": "condition",
+     "status": "note",
+     "rank": 6,
+     "date": "2026-12-29",
+     "machine": "Teenage Mutant Ninja Turtles (Pro) (Stern, 2020)",
+     "comment": "Cash only",
+     "user": "AceGalaxi",
+     "by": [
+      "AceGalaxi"
+     ],
+     "flags": {}
+    }
+   ],
+   "confirmations": 1
+  },
+  {
+   "zone": "tas",
+   "label": "Tasmania",
+   "since": "2026-12-24",
+   "until": "2026-12-30",
+   "items": [],
+   "confirmations": 0
+  },
+  {
+   "zone": "nt",
+   "label": "Northern Territory",
+   "since": "2026-12-24",
+   "until": "2026-12-30",
+   "items": [],
+   "confirmations": 0
+  }
+ ],
+ "comps": [
+  {
+   "id": "121357",
+   "name": "Pinball Station New Year Bash 26-27",
+   "event": "",
+   "type": "Tournament",
+   "start": "2026-12-31",
+   "end": "2027-01-01",
+   "venue": "The Pinball Station  2 Browne St",
+   "city": "Caltowie",
+   "state": "SA",
+   "lat": -33.1828,
+   "lon": 138.4834,
+   "zone": "sa",
+   "website": "https://app.matchplay.events/tournaments/272536",
+   "director": "Raymond Gillett",
+   "format": "Best Game / Fair Strike Knockout",
+   "ranking": "MAIN",
+   "women": false,
+   "link": "https://www.ifpapinball.com/tournaments/view.php?t=121357",
+   "photo": ""
+  },
+  {
+   "id": "123905",
+   "name": "Illawarra Target Matchplay",
+   "event": "",
+   "type": "Tournament",
+   "start": "2027-01-01",
+   "end": "2027-01-01",
+   "venue": "Illawarra Pinball Club",
+   "city": "Wollongong",
+   "state": "NSW",
+   "lat": -34.4346,
+   "lon": 150.8958,
+   "zone": "nsw",
+   "website": "https://www.facebook.com/profile.php?id=100083023758401",
+   "director": "Paul Soutter",
+   "format": "Target Matchplay / Match Play",
+   "ranking": "MAIN",
+   "women": false,
+   "link": "https://www.ifpapinball.com/tournaments/view.php?t=123905",
+   "photo": "",
+   "pbm_id": 27424
+  },
+  {
+   "id": "121358",
+   "name": "Pinball Station 2027 NYD Frenzy!",
+   "event": "",
+   "type": "Tournament",
+   "start": "2027-01-01",
+   "end": "2027-01-01",
+   "venue": "The Pinball Station  2 Browne St",
+   "city": "Caltowie",
+   "state": "SA",
+   "lat": -33.1828,
+   "lon": 138.4834,
+   "zone": "sa",
+   "website": "https://app.matchplay.events/tournaments/272537",
+   "director": "Raymond Gillett",
+   "format": "Flip Frenzy / Fair Strike Knockout",
+   "ranking": "MAIN",
+   "women": false,
+   "link": "https://www.ifpapinball.com/tournaments/view.php?t=121358",
+   "photo": ""
+  },
+  {
+   "id": "124300",
+   "name": "Alligator Silverball January",
+   "event": "",
+   "type": "Tournament",
+   "start": "2027-01-02",
+   "end": "2027-01-02",
+   "venue": "",
+   "city": "Alligator Creek",
+   "state": "QLD",
+   "lat": -19.409,
+   "lon": 146.9468,
+   "zone": "qld",
+   "website": "https://www.pinhead.com.au/tournaments",
+   "director": "Rob Milla",
+   "format": "Match Play",
+   "ranking": "MAIN",
+   "women": false,
+   "link": "https://www.ifpapinball.com/tournaments/view.php?t=124300",
+   "photo": ""
+  },
+  {
+   "id": "124641",
+   "name": "East Brunswick Pin-Golf Masters",
+   "event": "Pin-Golf",
+   "type": "Tournament",
+   "start": "2027-01-02",
+   "end": "2027-01-03",
+   "venue": "",
+   "city": "Brunswick East",
+   "state": "VIC",
+   "lat": -37.7732,
+   "lon": 144.9786,
+   "zone": "vic",
+   "website": "https://events.humanitix.com/east-brunswick-pin-golf-masters",
+   "director": "Luke Marburg",
+   "format": "Pin-Golf Qualifying / PinGolf",
+   "ranking": "MAIN",
+   "women": false,
+   "link": "https://www.ifpapinball.com/tournaments/view.php?t=124641",
+   "photo": ""
+  },
+  {
+   "id": "123993",
+   "name": "SAPA Pinball Wizard XLIX",
+   "event": "",
+   "type": "Tournament",
+   "start": "2027-01-02",
+   "end": "2027-01-02",
+   "venue": "South Australia Pinball and Arcade",
+   "city": "Adelaide",
+   "state": "SA",
+   "lat": -34.7495,
+   "lon": 138.6397,
+   "zone": "sa",
+   "website": "https://sapinballandarcade.com.au/",
+   "director": "Scottie Taylor",
+   "format": "Matchplay Qualifying / Strike Knockout",
+   "ranking": "MAIN",
+   "women": false,
+   "link": "https://www.ifpapinball.com/tournaments/view.php?t=123993",
+   "photo": "",
+   "pbm_id": 23168
+  },
+  {
+   "id": "123814",
+   "name": "Shoalhaven Storm Stern Army Flip Frenzy",
+   "event": "",
+   "type": "Tournament",
+   "start": "2027-01-02",
+   "end": "2027-01-02",
+   "venue": "The Ex Servos",
+   "city": "Nowra",
+   "state": "NSW",
+   "lat": -34.8747,
+   "lon": 150.6052,
+   "zone": "nsw",
+   "website": "https://www.facebook.com/profile.php?id=61591169102649",
+   "director": "Karyn Hunt",
+   "format": "Flip Frenzy / Match Play",
+   "ranking": "MAIN",
+   "women": false,
+   "link": "https://www.ifpapinball.com/tournaments/view.php?t=123814",
+   "photo": "",
+   "pbm_id": 25096
+  },
+  {
+   "id": "125499",
+   "name": "Illawarra Frenzy 030127",
+   "event": "",
+   "type": "Tournament",
+   "start": "2027-01-03",
+   "end": "2027-01-03",
+   "venue": "Illawarra Pinball Club",
+   "city": "Wollongong",
+   "state": "NSW",
+   "lat": -34.4346,
+   "lon": 150.8958,
+   "zone": "nsw",
+   "website": "https://www.facebook.com/profile.php?id=100083023758401",
+   "director": "Paul Soutter",
+   "format": "Flip Frenzy / Match Play",
+   "ranking": "MAIN",
+   "women": false,
+   "link": "https://www.ifpapinball.com/tournaments/view.php?t=125499",
+   "photo": "",
+   "pbm_id": 27424
+  },
+  {
+   "id": "125400",
+   "name": "Yaboola Monthly 2027",
+   "event": "",
+   "type": "Tournament",
+   "start": "2027-01-03",
+   "end": "2027-01-03",
+   "venue": "Kitten D'Amour QueensPlaza",
+   "city": "Brisbane",
+   "state": "QLD",
+   "lat": -27.4678,
+   "lon": 153.0261,
+   "zone": "qld",
+   "website": "https://www.aussiearcade.com/events/",
+   "director": "David Stavleu",
+   "format": "Matchplay Qualifying / Match Play",
+   "ranking": "MAIN",
+   "women": false,
+   "link": "https://www.ifpapinball.com/tournaments/view.php?t=125400",
+   "photo": "",
+   "pbm_id": 18083
+  },
+  {
+   "id": "121566",
+   "name": "Brisbane Pinball Club",
+   "event": "",
+   "type": "Tournament",
+   "start": "2027-01-05",
+   "end": "2027-01-05",
+   "venue": "Netherworld",
+   "city": "Brisbane",
+   "state": "QLD",
+   "lat": -27.4558,
+   "lon": 153.0321,
+   "zone": "qld",
+   "website": "https://www.aussiearcade.com/topic/80701-brisbane-pinball-club/",
+   "director": "Jason Lambert",
+   "format": "Best Game / Fair Strike Knockout",
+   "ranking": "MAIN",
+   "women": false,
+   "link": "https://www.ifpapinball.com/tournaments/view.php?t=121566",
+   "photo": "",
+   "pbm_id": 9885
+  },
+  {
+   "id": "109703",
+   "name": "Gold Coast Pinball Club",
+   "event": "",
+   "type": "Tournament",
+   "start": "2027-01-05",
+   "end": "2027-01-05",
+   "venue": "Timezone Surfers Paradise",
+   "city": "Surfers Paradise",
+   "state": "QLD",
+   "lat": -28.0028,
+   "lon": 153.4297,
+   "zone": "qld",
+   "website": "https://www.facebook.com/profile.php?id=100051782576579",
+   "director": "Matthew Hetherington",
+   "format": "Best Game / Ladder Format",
+   "ranking": "MAIN",
+   "women": false,
+   "link": "https://www.ifpapinball.com/tournaments/view.php?t=109703",
+   "photo": "",
+   "pbm_id": 9968
+  },
+  {
+   "id": "124657",
+   "name": "Railway Hotel CB Pinball Pub 1st Tuesday Jan '27",
+   "event": "",
+   "type": "Tournament",
+   "start": "2027-01-05",
+   "end": "2027-01-05",
+   "venue": "Crystal Brook Hotel",
+   "city": "Crystal Brook",
+   "state": "SA",
+   "lat": -33.3528,
+   "lon": 138.206,
+   "zone": "sa",
+   "website": "https://app.matchplay.events/tournaments/286804",
+   "director": "Raymond Gillett",
+   "format": "Matchplay Qualifying / Strike Knockout",
+   "ranking": "MAIN",
+   "women": false,
+   "link": "https://www.ifpapinball.com/tournaments/view.php?t=124657",
+   "photo": "",
+   "pbm_id": 30241
+  },
+  {
+   "id": "124660",
+   "name": "Caltowie Pinball Group Wednesday Jan #1 '27",
+   "event": "",
+   "type": "Tournament",
+   "start": "2027-01-06",
+   "end": "2027-01-06",
+   "venue": "",
+   "city": "Caltowie",
+   "state": "SA",
+   "lat": -33.1833,
+   "lon": 138.4829,
+   "zone": "sa",
+   "website": "https://app.matchplay.events/tournaments/286797",
+   "director": "Raymond Gillett",
+   "format": "Matchplay Qualifying / Strike Knockout",
+   "ranking": "MAIN",
+   "women": false,
+   "link": "https://www.ifpapinball.com/tournaments/view.php?t=124660",
+   "photo": ""
+  },
+  {
+   "id": "125273",
+   "name": "Pinducation \"On Ice\" 2027 @ THE ICE ARENA # 1",
+   "event": "",
+   "type": "Tournament",
+   "start": "2027-01-06",
+   "end": "2027-01-06",
+   "venue": "The Ice ArenA",
+   "city": "Adelaide",
+   "state": "SA",
+   "lat": -34.9196,
+   "lon": 138.5781,
+   "zone": "sa",
+   "website": "https://www.facebook.com/pinballersaustralia/events",
+   "director": "Cesar Federici",
+   "format": "Match Play",
+   "ranking": "MAIN",
+   "women": false,
+   "link": "https://www.ifpapinball.com/tournaments/view.php?t=125273",
+   "photo": "",
+   "pbm_id": 24505
+  }
+ ],
+ "comps_until": "2027-01-07",
+ "episodes": [],
+ "email": {
+  "status": "draft",
+  "id": "em_0fvv4nv2mr9trva7gxh8azyq8r",
+  "at": "2026-12-31T00:29:56+00:00"
+ }
+}

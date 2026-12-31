@@ -1,0 +1,73 @@
+{
+ "items": [
+  {
+   "location_id": 25265,
+   "location_name": "Timezone Busselton",
+   "city": "Busselton",
+   "link": "https://pinballmap.com/map?by_location_id=25265",
+   "lat": -33.6511819,
+   "lon": 115.3440686,
+   "ids": {
+    "Jurassic Park (Pro) (Stern, 2019)": 3167
+   },
+   "kind": "condition",
+   "status": "amber",
+   "rank": 5,
+   "date": "2026-12-28",
+   "machine": "Jurassic Park (Pro) (Stern, 2019)",
+   "comment": "As at 28/12/26 it\u2019s back up n running. Still no truck piece. And the ball commonly gets stuck under the right ramp. I\u2019ll inform Timezone. Still highly enjoyable.",
+   "user": "AceGalaxi",
+   "by": [
+    "AceGalaxi"
+   ],
+   "flags": {}
+  },
+  {
+   "location_id": 25382,
+   "location_name": "Beerfarm",
+   "city": "Metricup",
+   "link": "https://pinballmap.com/map?by_location_id=25382",
+   "lat": -33.7864059,
+   "lon": 115.1487017,
+   "ids": {
+    "The Mandalorian (Pro) (Stern, 2021)": 3288,
+    "Teenage Mutant Ninja Turtles (Pro) (Stern, 2020)": 3255
+   },
+   "kind": "condition",
+   "status": "note",
+   "rank": 6,
+   "date": "2026-12-29",
+   "machine": "The Mandalorian (Pro) (Stern, 2021)",
+   "comment": "Cash only",
+   "user": "AceGalaxi",
+   "by": [
+    "AceGalaxi"
+   ],
+   "flags": {}
+  },
+  {
+   "location_id": 25382,
+   "location_name": "Beerfarm",
+   "city": "Metricup",
+   "link": "https://pinballmap.com/map?by_location_id=25382",
+   "lat": -33.7864059,
+   "lon": 115.1487017,
+   "ids": {
+    "The Mandalorian (Pro) (Stern, 2021)": 3288,
+    "Teenage Mutant Ninja Turtles (Pro) (Stern, 2020)": 3255
+   },
+   "kind": "condition",
+   "status": "note",
+   "rank": 6,
+   "date": "2026-12-29",
+   "machine": "Teenage Mutant Ninja Turtles (Pro) (Stern, 2020)",
+   "comment": "Cash only",
+   "user": "AceGalaxi",
+   "by": [
+    "AceGalaxi"
+   ],
+   "flags": {}
+  }
+ ],
+ "confirmations": 1
+}
