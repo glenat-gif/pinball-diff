@@ -1,0 +1,262 @@
+{
+ "items": [
+  {
+   "location_id": 31376,
+   "location_name": "Shoppingtown Hotel",
+   "city": "Doncaster",
+   "link": "https://pinballmap.com/map?by_location_id=31376",
+   "lat": -37.7847653,
+   "lon": 145.1234441,
+   "ids": {
+    "The Mandalorian (Pro) (Stern, 2021)": 3288
+   },
+   "kind": "new_venue",
+   "rank": 0,
+   "date": "2026-12-31",
+   "machines": [
+    "The Mandalorian (Pro) (Stern, 2021)"
+   ],
+   "by": [
+    "wayofinfinity"
+   ],
+   "flags": {}
+  },
+  {
+   "location_id": 18887,
+   "location_name": "The Pinball Parlour",
+   "city": "Campbellfield",
+   "link": "https://pinballmap.com/map?by_location_id=18887",
+   "lat": -37.6668223,
+   "lon": 144.9558168,
+   "ids": {
+    "Tales of the Arabian Nights (30th Anniversary) (Pedretti, 2026)": 4669,
+    "Tales of the Arabian Nights (Legacy) (Pedretti, 2026)": 4628
+   },
+   "kind": "swap",
+   "rank": 1.95,
+   "date": "2026-12-30",
+   "out": "Tales of the Arabian Nights (Legacy) (Pedretti, 2026)",
+   "in": "Tales of the Arabian Nights (30th Anniversary) (Pedretti, 2026)",
+   "by": [
+    "j_coolstar"
+   ],
+   "flags": {
+    "Tales of the Arabian Nights (30th Anniversary) (Pedretti, 2026)": [
+     "New release"
+    ]
+   }
+  },
+  {
+   "location_id": 12586,
+   "location_name": "Peacock Inn Hotel",
+   "city": "Northcote",
+   "link": "https://pinballmap.com/map?by_location_id=12586",
+   "lat": -37.774085,
+   "lon": 144.998227,
+   "ids": {
+    "Avengers: Infinity Quest (Pro) (Stern, 2020)": 3267,
+    "Iron Maiden: Legacy of the Beast (Pro) (Stern, 2018)": 2923
+   },
+   "kind": "rotation",
+   "rank": 2.9,
+   "date": "2026-12-26",
+   "machines": [
+    "Iron Maiden: Legacy of the Beast (Pro) (Stern, 2018)"
+   ],
+   "out": [
+    "Avengers: Infinity Quest (Pro) (Stern, 2020)"
+   ],
+   "by": [
+    "hbelliveau79"
+   ],
+   "flags": {}
+  },
+  {
+   "location_id": 23700,
+   "location_name": "Timezone Ballarat",
+   "city": "Ballarat Central",
+   "link": "https://pinballmap.com/map?by_location_id=23700",
+   "lat": -37.5626162,
+   "lon": 143.8608632,
+   "ids": {
+    "Star Wars (Pro) (Stern, 2017)": 2843,
+    "Godzilla (Pro) (Stern, 2021)": 3415
+   },
+   "kind": "added",
+   "rank": 2.9,
+   "date": "2027-01-01",
+   "machines": [
+    "Star Wars (Pro) (Stern, 2017)"
+   ],
+   "by": [
+    "Jamestb0060"
+   ],
+   "flags": {}
+  },
+  {
+   "location_id": 22564,
+   "location_name": "General Public Melbourne Corio",
+   "city": "Corio",
+   "link": "https://pinballmap.com/map?by_location_id=22564",
+   "lat": -38.075528,
+   "lon": 144.3561671,
+   "ids": {
+    "Pirates of the Caribbean (Stern, 2006)": 676,
+    "Ghostbusters (Pro) (Stern, 2016)": 2569
+   },
+   "kind": "condition",
+   "status": "amber",
+   "rank": 5,
+   "date": "2026-12-29",
+   "machine": "Pirates of the Caribbean (Stern, 2006)",
+   "comment": "Game missing Pirate ship plus modes activated from sinking the ship (best part of this game imo)",
+   "user": "sc0ttf",
+   "by": [
+    "sc0ttf"
+   ],
+   "flags": {}
+  },
+  {
+   "location_id": 12586,
+   "location_name": "Peacock Inn Hotel",
+   "city": "Northcote",
+   "link": "https://pinballmap.com/map?by_location_id=12586",
+   "lat": -37.774085,
+   "lon": 144.998227,
+   "ids": {
+    "Avengers: Infinity Quest (Pro) (Stern, 2020)": 3267,
+    "Iron Maiden: Legacy of the Beast (Pro) (Stern, 2018)": 2923
+   },
+   "kind": "condition",
+   "status": "amber",
+   "rank": 5,
+   "date": "2026-12-26",
+   "machine": "Iron Maiden: Legacy of the Beast (Pro) (Stern, 2018)",
+   "comment": "Turned off per previous report",
+   "user": "hbelliveau79",
+   "by": [
+    "hbelliveau79"
+   ],
+   "flags": {}
+  },
+  {
+   "location_id": 22564,
+   "location_name": "General Public Melbourne Corio",
+   "city": "Corio",
+   "link": "https://pinballmap.com/map?by_location_id=22564",
+   "lat": -38.075528,
+   "lon": 144.3561671,
+   "ids": {
+    "Pirates of the Caribbean (Stern, 2006)": 676,
+    "Ghostbusters (Pro) (Stern, 2016)": 2569
+   },
+   "kind": "condition",
+   "status": "note",
+   "rank": 6,
+   "date": "2026-12-29",
+   "machine": "Ghostbusters (Pro) (Stern, 2016)",
+   "comment": "Beautiful machine",
+   "user": "sc0ttf",
+   "by": [
+    "sc0ttf"
+   ],
+   "flags": {}
+  },
+  {
+   "location_id": 28991,
+   "location_name": "The Servo Lakes Entrance",
+   "city": "Lakes Entrance",
+   "link": "https://pinballmap.com/map?by_location_id=28991",
+   "lat": -37.8789418,
+   "lon": 147.9941532,
+   "ids": {
+    "Pok\u00e9mon (Pro) (Stern, 2026)": 4615,
+    "Deadpool (Pro) (Stern, 2018)": 3022,
+    "Stranger Things (Pro) (Stern, 2019)": 3226
+   },
+   "kind": "condition",
+   "status": "note",
+   "rank": 6,
+   "date": "2026-12-28",
+   "machine": "Pok\u00e9mon (Pro) (Stern, 2026)",
+   "comment": "$3 a game, has credit card reader",
+   "user": "Egames",
+   "by": [
+    "Egames"
+   ],
+   "flags": {}
+  },
+  {
+   "location_id": 28991,
+   "location_name": "The Servo Lakes Entrance",
+   "city": "Lakes Entrance",
+   "link": "https://pinballmap.com/map?by_location_id=28991",
+   "lat": -37.8789418,
+   "lon": 147.9941532,
+   "ids": {
+    "Pok\u00e9mon (Pro) (Stern, 2026)": 4615,
+    "Deadpool (Pro) (Stern, 2018)": 3022,
+    "Stranger Things (Pro) (Stern, 2019)": 3226
+   },
+   "kind": "condition",
+   "status": "note",
+   "rank": 6,
+   "date": "2026-12-28",
+   "machine": "Deadpool (Pro) (Stern, 2018)",
+   "comment": "$2 a game, has credit card reader",
+   "user": "Egames",
+   "by": [
+    "Egames"
+   ],
+   "flags": {}
+  },
+  {
+   "location_id": 28991,
+   "location_name": "The Servo Lakes Entrance",
+   "city": "Lakes Entrance",
+   "link": "https://pinballmap.com/map?by_location_id=28991",
+   "lat": -37.8789418,
+   "lon": 147.9941532,
+   "ids": {
+    "Pok\u00e9mon (Pro) (Stern, 2026)": 4615,
+    "Deadpool (Pro) (Stern, 2018)": 3022,
+    "Stranger Things (Pro) (Stern, 2019)": 3226
+   },
+   "kind": "condition",
+   "status": "note",
+   "rank": 6,
+   "date": "2026-12-28",
+   "machine": "Stranger Things (Pro) (Stern, 2019)",
+   "comment": "$2 a game, has note taker but no card reader",
+   "user": "Egames",
+   "by": [
+    "Egames"
+   ],
+   "flags": {}
+  },
+  {
+   "location_id": 23700,
+   "location_name": "Timezone Ballarat",
+   "city": "Ballarat Central",
+   "link": "https://pinballmap.com/map?by_location_id=23700",
+   "lat": -37.5626162,
+   "lon": 143.8608632,
+   "ids": {
+    "Star Wars (Pro) (Stern, 2017)": 2843,
+    "Godzilla (Pro) (Stern, 2021)": 3415
+   },
+   "kind": "condition",
+   "status": "green",
+   "rank": 6,
+   "date": "2027-01-01",
+   "machine": "Godzilla (Pro) (Stern, 2021)",
+   "comment": "On latest update, still not connected to wifi. Physically in great condition also!",
+   "user": "Jamestb0060",
+   "by": [
+    "Jamestb0060"
+   ],
+   "flags": {}
+  }
+ ],
+ "confirmations": 5
+}

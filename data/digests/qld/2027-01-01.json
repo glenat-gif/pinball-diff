@@ -1,0 +1,26 @@
+{
+ "items": [
+  {
+   "location_id": 17389,
+   "location_name": "The Clubhouse Moorooka",
+   "city": "Moorooka",
+   "link": "https://pinballmap.com/map?by_location_id=17389",
+   "lat": -27.5310871,
+   "lon": 153.0277733,
+   "ids": {
+    "Firepower (Williams, 1980)": 924
+   },
+   "kind": "removed",
+   "rank": 4,
+   "date": "2026-12-31",
+   "machines": [
+    "Firepower (Williams, 1980)"
+   ],
+   "by": [
+    "rexeverything"
+   ],
+   "flags": {}
+  }
+ ],
+ "confirmations": 0
+}
